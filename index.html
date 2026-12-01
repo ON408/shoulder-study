@@ -420,6 +420,9 @@ canvas.gl3d{position:absolute;inset:0;margin:0;width:100%;height:100%;pointer-ev
 .mnote{margin:10px 0 0;font-size:14px;color:var(--mut)}
 .mlab line{stroke:#fff;stroke-width:1.2;opacity:.8}.mlab circle.dot{fill:#fff;stroke:none}.mlab circle{fill:#d23b33;stroke:#fff;stroke-width:1.5}.mlab text{fill:#fff;font-size:11px;font-weight:800;text-anchor:middle;pointer-events:none}
 .mlab.hi circle{fill:#14b87a;r:12}.mlab.hi line{stroke:#5ff0bd;stroke-width:2;opacity:1}.mlab.hi text{font-size:12px}
+
+.supp{display:inline-block;vertical-align:middle;margin-left:6px;font-size:11px;font-weight:800;letter-spacing:.02em;padding:2px 8px;border-radius:999px;background:light-dark(#e8f3ff,#1b2f45);color:light-dark(#1d5fa8,#8cc4ff);border:1px solid light-dark(#bcd8f5,#2c4b6c)}
+ul.mini{padding-left:1.2em}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -666,6 +669,37 @@ canvas.gl3d{position:absolute;inset:0;margin:0;width:100%;height:100%;pointer-ev
       </ul>
     </div>
   </div>
+  <div class="grid2 mt">
+    <div class="card">
+      <h3>各關節的休息位、緊密位、capsular pattern <span class="supp">課本補充</span></h3>
+      <table class="stack mini">
+        <thead><tr><th>關節</th><th>Resting（最鬆）</th><th>Close packed（最緊）</th><th>Capsular pattern</th></tr></thead>
+        <tbody>
+          <tr><td>GH</td><td>40–55° ABD＋30° 水平 ADD（scapular plane）</td><td>完全 ABD＋ER</td><td><b>ER &gt; ABD &gt; IR</b></td></tr>
+          <tr><td>AC</td><td>手臂自然垂在身側</td><td>90° ABD</td><td>動作末端痛，特別是水平 ADD 與完全 elevation</td></tr>
+          <tr><td>SC</td><td>手臂自然垂在身側</td><td>完全 elevation＋protraction</td><td>同 AC</td></tr>
+          <tr><td>ST</td><td>同 AC</td><td>沒有（不是真關節）</td><td>沒有</td></tr>
+        </tbody>
+      </table>
+      <p class="mini">用途：<b>joint play／mobilization 通常在 resting position 做</b>（關節囊最鬆、最好推）；close packed 時關節面最貼合、韌帶最緊，比較不會動。</p>
+      <p class="mini">其他重點：coracoclavicular lig.（conoid 在內、trapezoid 在外）是 <b>AC joint 的主要支撐</b>，看到 step deformity 代表它斷了；coracoacromial lig. 在肱骨頭上方形成拱，擋住肱骨頭往上；transverse humeral lig. 把 biceps 長頭壓在溝裡。肩胛約從 <b>T2 到 T7–T9</b>，平面比冠狀面<b>往前 20–30°</b>（所以 scaption 才是肩胛平面）。</p>
+    </div>
+    <div class="card">
+      <h3>Brachial plexus 怎麼記 <span class="supp">課本補充</span></h3>
+      <p><b>Roots → Trunks → Divisions → Cords → Branches</b>（口訣 <b>R</b>andy <b>T</b>ravis <b>D</b>rinks <b>C</b>old <b>B</b>eer）：C5–T1 五條根 → 上中下 3 條 trunk → 各分前後 6 條 division → lateral／posterior／medial 3 條 cord → 5 條終末神經。</p>
+      <table class="stack mini">
+        <thead><tr><th>從哪裡分出</th><th>神經</th><th>支配（肩相關）</th></tr></thead>
+        <tbody>
+          <tr><td>Roots</td><td>Dorsal scapular（C5）、Long thoracic（C5–C7）</td><td>Rhomboids、levator；serratus anterior</td></tr>
+          <tr><td>Upper trunk</td><td>Suprascapular（C5, C6）</td><td>Supraspinatus、infraspinatus</td></tr>
+          <tr><td>Lateral cord</td><td>Lateral pectoral、<b>Musculocutaneous</b></td><td>Pec major 鎖骨部；coracobrachialis、biceps、brachialis</td></tr>
+          <tr><td>Medial cord</td><td>Medial pectoral、Ulnar（＋median 一半）</td><td>Pec minor、pec major 胸肋部</td></tr>
+          <tr><td>Posterior cord</td><td>Upper／lower subscapular、Thoracodorsal、<b>Axillary</b>、<b>Radial</b></td><td>Subscapularis、teres major；lat；deltoid、teres minor；triceps</td></tr>
+        </tbody>
+      </table>
+      <p class="mini">肩膀附近要另外記：<b>Trapezius 是 CN XI（spinal accessory）</b>，不是 brachial plexus。GH 關節本身由 posterior cord、suprascapular、axillary、lateral pectoral 神經支配。<a href="#muscles">到肌肉表切「依神經」看 3D ▸</a></p>
+    </div>
+  </div>
 </div></section>
 
 <!-- ============ MUSCLE TABLE ============ -->
@@ -861,7 +895,98 @@ canvas.gl3d{position:absolute;inset:0;margin:0;width:100%;height:100%;pointer-ev
 <text x="80" y="178" class="lb sm" text-anchor="middle">Type III：太早上提</text><text x="80" y="194" class="lb sm" text-anchor="middle">／rotation 節律異常</text></g>
 <g transform="translate(465,0)"><rect x="20" y="30" width="120" height="130" rx="30" class="back"/><path d="M62 54 L110 60 L86 136 Z" class="bone"/>
 <text x="80" y="178" class="lb sm" text-anchor="middle">Type IV：正常</text></g>
-</svg><figcaption>紅色是異常突出的部位。這些用眼睛看，特別是在<b>放下手臂（離心）</b>時最明顯，所以 Kibler test 要觀察放下的過程。</figcaption></figure><div class="eli"><p class="eli-h">白話說：幾個評估名詞</p><ul><li><b>Capsular pattern</b>：關節囊整體縮緊時，各方向受限的比例是固定的。肩是 <b>ER 受限最多 &gt; ABD &gt; IR</b>。看到 ER 明顯不夠，要先想到關節囊（frozen shoulder、OA）。</li><li><b>End feel</b>：被動推到底時手感覺到的「停止感」。關節囊緊是有彈性的硬（capsular）；痛到病人擋住是空的或肌肉保護（empty／guarding），表示急性、激躁度高。</li><li><b>Painful arc</b>：只在某一段角度痛，過了就不痛，表示那一段時有東西被夾住。60–120° 是肩峰下空間最窄的時候；最後 10–20° 是 AC joint 被擠壓。</li><li><b>Reverse SHR</b>：抬手時肩胛先聳起來代償，常見於 GH 太緊（frozen）或 rotator cuff 無力。</li></ul></div></div>  <h3 class="mt">功能性問卷</h3>
+</svg><figcaption>紅色是異常突出的部位。這些用眼睛看，特別是在<b>放下手臂（離心）</b>時最明顯，所以 Kibler test 要觀察放下的過程。</figcaption></figure><div class="eli"><p class="eli-h">白話說：幾個評估名詞</p><ul><li><b>Capsular pattern</b>：關節囊整體縮緊時，各方向受限的比例是固定的。肩是 <b>ER 受限最多 &gt; ABD &gt; IR</b>。看到 ER 明顯不夠，要先想到關節囊（frozen shoulder、OA）。</li><li><b>End feel</b>：被動推到底時手感覺到的「停止感」。關節囊緊是有彈性的硬（capsular）；痛到病人擋住是空的或肌肉保護（empty／guarding），表示急性、激躁度高。</li><li><b>Painful arc</b>：只在某一段角度痛，過了就不痛，表示那一段時有東西被夾住。60–120° 是肩峰下空間最窄的時候；最後 10–20° 是 AC joint 被擠壓。</li><li><b>Reverse SHR</b>：抬手時肩胛先聳起來代償，常見於 GH 太緊（frozen）或 rotator cuff 無力。</li></ul></div></div><div class="grid2 mt">
+    <div class="card">
+      <h3>正常 AROM 與 end feel <span class="supp">課本補充</span></h3>
+      <table class="stack mini">
+        <thead><tr><th>動作</th><th>正常 AROM</th><th>正常 end feel</th></tr></thead>
+        <tbody>
+          <tr><td>Elevation through flexion</td><td>160–180°</td><td>Tissue stretch</td></tr>
+          <tr><td>Elevation through abduction</td><td>170–180°</td><td>Bone-to-bone 或 tissue stretch</td></tr>
+          <tr><td>Scaption（肩胛平面）</td><td>170–180°</td><td>—</td></tr>
+          <tr><td>Lateral rotation（ER）</td><td>80–90°</td><td>Tissue stretch</td></tr>
+          <tr><td>Medial rotation（IR）</td><td>60–100°</td><td>Tissue stretch</td></tr>
+          <tr><td>Extension</td><td>50–60°</td><td>Tissue stretch</td></tr>
+          <tr><td>Adduction</td><td>50–75°</td><td>Tissue approximation</td></tr>
+          <tr><td>水平 ADD／ABD</td><td>共 130°</td><td>水平 ADD：tissue stretch 或 approximation；水平 ABD：tissue stretch</td></tr>
+          <tr><td>Circumduction</td><td>200°</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <ul class="mini">
+        <li><b>兩側比較</b>比絕對角度重要：GIRD（兩側 IR 差）<b>≤ 20°</b>、GH ER 兩側差 <b>≤ 5°</b>、慣用側 total rotation 差 <b>≤ 8°</b>；超過就要考慮介入。</li>
+        <li>手臂在身側 ER <b>&gt; 85°</b> → anterior hyperlaxity。</li>
+        <li><b>分辨關節囊緊還是肌肉緊</b>：關節囊緊的 end feel 比較硬、有彈性、出現得早。不確定時，請病人往反方向出 10–20% MVC 再放鬆，如果角度變多 → 是肌肉，不是關節囊。</li>
+        <li>鎖骨不動 → GH abduction 最多到 120°；GH 不動 → 只剩 ST 的 60°；肱骨沒有 ER → 總共只有 120°（GH 60°＋ST 60°）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Joint play 要做哪些 <span class="supp">課本補充</span></h3>
+      <p class="mini">通常病人<b>仰躺</b>，跟健側比較可動量、end feel，以及會不會引出症狀。</p>
+      <ul class="mini">
+        <li>肱骨：<b>backward glide</b>、<b>forward glide</b>、<b>lateral distraction</b>、<b>caudal glide</b>（long arm traction）；以及在 ABD 下的 backward glide、lateral distraction。</li>
+        <li>鎖骨在 AC、SC joint：前後（AP）與上下（cephalocaudal）滑動。</li>
+        <li>肩胛整體活動度；肋骨的 AP glide、springing。</li>
+        <li>胸椎：PACVP、PAUVP、TVP。</li>
+      </ul>
+      <p class="mini">對照疾病：frozen shoulder → <b>前與下</b>的滑動最受限；posterior capsule 緊（impingement、GIRD）→ backward glide 受限，所以治療做 <b>posterior humeral glide</b>。</p>
+      <h3 class="mt">別漏掉：從別處轉移來的肩痛 <span class="supp">課本補充</span></h3>
+      <ul class="mini">
+        <li><b>頸椎</b>（C4–C6）：先做 upper quarter scanning 排除。</li>
+        <li><b>心臟</b>：左肩、左上臂（心肌梗塞）。</li>
+        <li><b>橫膈</b>（C4 神經）：肩膀上方。</li>
+        <li><b>膽囊</b>：右肩、右肩胛。</li>
+        <li><b>脾臟</b>：左肩（Kehr's sign，常見於外傷後脾破裂）。</li>
+        <li><b>肺</b>（例如肺尖腫瘤）：肩部與上肢。</li>
+      </ul>
+      <p class="mini">紅旗：休息痛、夜間痛跟動作無關、合併呼吸喘、胸悶、冒冷汗、發燒、體重減輕 → 先轉介，不要當成單純肩痛。</p>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <h3>Upper quarter scanning（實作課投影片 6）<span class="supp">課本補充</span></h3>
+    <p class="mini">什麼時候做：沒有外傷史、有神經根症狀、外傷合併神經根症狀、肢體感覺改變、有脊髓（long tract）徵象、症狀分布奇怪、懷疑心因性疼痛。目的是確認問題在<b>頸椎</b>還是<b>肩關節本身</b>。順序：周邊關節快速掃描 → <b>myotomes</b> → <b>感覺（dermatomes）＋反射</b> → 需要時做 <b>ULNT</b>。Myotome 測試時每個等長收縮要<b>維持至少 5 秒</b>，看是不是會越來越無力。</p>
+    <table class="stack mini">
+      <thead><tr><th>神經根</th><th>Myotome（測試動作）</th><th>Dermatome</th><th>反射</th></tr></thead>
+      <tbody>
+        <tr><td>C1–C2</td><td>Neck flexion</td><td>頭頂、太陽穴、前額、枕部</td><td>—</td></tr>
+        <tr><td>C3</td><td>Neck side flexion</td><td>整個頸部、臉頰後側</td><td>—</td></tr>
+        <tr><td>C4</td><td>Shoulder elevation（聳肩）</td><td>肩上方、鎖骨、肩胛上部</td><td>—</td></tr>
+        <tr><td>C5</td><td><b>Shoulder abduction</b></td><td>Deltoid 區、上臂外側</td><td><b>Biceps</b>（C5–C6）</td></tr>
+        <tr><td>C6</td><td><b>Elbow flexion、wrist extension</b></td><td>前臂外側、拇指、食指</td><td><b>Brachioradialis</b>（C5–C6）</td></tr>
+        <tr><td>C7</td><td><b>Elbow extension、wrist flexion</b></td><td>中指（食、中、無名指）</td><td><b>Triceps</b>（C7–C8）</td></tr>
+        <tr><td>C8</td><td>Thumb extension、ulnar deviation</td><td>前臂內側、無名指、小指</td><td>（Triceps）</td></tr>
+        <tr><td>T1</td><td>Hand intrinsics（手指外展／內收）</td><td>前臂內側到肘內側</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <h4 class="mt">ULNT（upper limb neurodynamic／tension test）</h4>
+    <table class="stack mini">
+      <thead><tr><th></th><th>肩</th><th>肘</th><th>前臂</th><th>腕／指</th><th>偏向的神經</th></tr></thead>
+      <tbody>
+        <tr><td>ULNT1</td><td>Depression＋ABD 110°</td><td>Ext</td><td>Supination</td><td>Ext／ext</td><td><b>Median</b>、AIN、C5–C7</td></tr>
+        <tr><td>ULNT2</td><td>Depression＋ABD 10°＋ER</td><td>Ext</td><td>Supination</td><td>Ext／ext</td><td><b>Median</b>、musculocutaneous、axillary</td></tr>
+        <tr><td>ULNT3</td><td>Depression＋IR＋ABD 40°＋ext 25°</td><td>Ext</td><td>Pronation</td><td>Flex＋ulnar dev／flex</td><td><b>Radial</b></td></tr>
+        <tr><td>ULNT4</td><td>Depression＋ABD 10–90°＋ER（手到耳朵）</td><td><b>Flex</b></td><td>Sup 或 pron</td><td>Ext＋radial dev／ext</td><td><b>Ulnar</b>、C8–T1</td></tr>
+      </tbody>
+    </table>
+    <p class="mini">最後都加<b>頸椎對側側彎</b>增加張力。肘的動作常放在最後做，用肘的角度追蹤進步或退步。</p>
+  </div>
+
+  <div class="card mt">
+    <h3>Kinetic chain：投擲的 6 個 phase <span class="supp">課本補充</span></h3>
+    <table class="stack mini">
+      <thead><tr><th>Phase</th><th>發生什麼</th><th>肩膀容易出的問題</th></tr></thead>
+      <tbody>
+        <tr><td>1 Wind-up</td><td>單腳站穩、下肢提供穩定基礎</td><td>髖外展／伸直、股四頭無力 → 基礎不穩，力量要靠後面的關節「追趕」（catch-up）</td></tr>
+        <tr><td>2 Early cocking</td><td>雙手分開、肩 ABD＋開始 ER，跨步腳落地</td><td>肩胛控制差、軀幹太早打開</td></tr>
+        <tr><td>3 Late cocking</td><td>肩 <b>最大 ER</b>（ABD 90°）</td><td><b>前側不穩</b>、<b>internal impingement</b>、<b>SLAP（peel-back）</b>、GIRD 有關</td></tr>
+        <tr><td>4 Acceleration</td><td>從最大 ER 快速 IR 到出手</td><td>Subscapularis、pec、lat 大力 IR；肘外翻壓力</td></tr>
+        <tr><td>5 Deceleration</td><td>出手後手臂減速</td><td><b>後側 rotator cuff 離心過載</b>、後側關節囊、biceps 長頭與上 labrum 受拉</td></tr>
+        <tr><td>6 Follow-through</td><td>身體跟上、把力量散掉</td><td>收尾不完整 → 力量留在肩膀</td></tr>
+      </tbody>
+    </table>
+    <p class="mini">重點：力量是<b>從腳、髖、軀幹往上傳</b>到手。下面任何一節弱，肩膀就要多出力補償，所以過頭運動員的治療一定要看整條 kinetic chain。</p>
+  </div>
+  <h3 class="mt">功能性問卷</h3>
   <table class="stack">
     <thead><tr><th>對象</th><th>問卷</th><th>數值</th></tr></thead>
     <tbody>
@@ -976,6 +1101,17 @@ canvas.gl3d{position:absolute;inset:0;margin:0;width:100%;height:100%;pointer-ev
         </ul>
       </div>
     </div>
+    <h4>SLAP 分型（Snyder）<span class="supp">課本補充</span></h4>
+    <table class="stack mini">
+      <thead><tr><th>Type</th><th>內容</th></tr></thead>
+      <tbody>
+        <tr><td>I</td><td>上 labrum 明顯磨損，但附著還在</td></tr>
+        <tr><td><b>II</b></td><td>上 labrum 小撕裂，labrum-biceps 複合體不穩（<b>最常見</b>）。過頭運動員常是 posterior peel-back 機轉：ER 多、IR 少、後側關節囊緊 → 最大 ER 時肱骨頭往後上跑，把後上 labrum 撕開</td></tr>
+        <tr><td>III</td><td>Bucket-handle 撕裂，碎片可能掉進關節；biceps 附著完整</td></tr>
+        <tr><td>IV</td><td>Bucket-handle 撕裂延伸到 biceps 肌腱，肌腱可能半脫位進關節</td></tr>
+      </tbody>
+    </table>
+    <p class="mini">Labral tests <b>敏感度還可以、特異度不夠</b>，而且常合併其他病變；臨床上用組合（見 7 推理下方的「測試組合」）。</p>
     <h4>介入（投影片 37）</h4>
     <div class="grid2">
       <ul>
@@ -1133,6 +1269,7 @@ canvas.gl3d{position:absolute;inset:0;margin:0;width:100%;height:100%;pointer-ev
 <line x1="98" y1="52" x2="104" y2="68" class="lg2 torn"/><line x1="70" y1="52" x2="80" y2="80" class="lg2 torn"/><line x1="90" y1="110" x2="100" y2="132" class="lg2 torn"/>
 <text x="100" y="176" class="lb sm" text-anchor="middle">AC＋CC 都斷，鎖骨明顯翹起</text></g>
 </svg><figcaption>左：鎖骨外端；右：肩峰；下方的勾＝喙突。藍綠線＝韌帶（上方短的是 AC lig.，往下的是 coracoclavicular lig.），紅色斷線＝撕裂。CC 韌帶是把鎖骨「往下拴住」的主力，所以斷了鎖骨才會明顯翹起（piano key sign）。</figcaption></figure>
+    <p class="mini"><b>Type IV–VI</b>（Rockwood 分類，<span class="supp">課本補充</span>）都屬於嚴重型、通常要手術：<b>IV</b> 鎖骨往<b>後</b>移位卡進斜方肌；<b>V</b> 鎖骨往<b>上</b>移位很多（deltoid、trapezius 筋膜撕裂）；<b>VI</b> 鎖骨往<b>下</b>卡到 coracoid 或肩峰下方（很少見）。</p>
     <div class="chips" data-dz="acsep"></div>
   </article>
 
@@ -1242,6 +1379,22 @@ canvas.gl3d{position:absolute;inset:0;margin:0;width:100%;height:100%;pointer-ev
     <div class="chips" data-dz="dysk"></div>
   </article>
 
+  <article class="dz" id="dz-nerve">
+    <h3>周邊神經損傷（課本補充）</h3>
+    <p class="mini">投影片的鑑別診斷有「weakness／paresthesias → peripheral nerve injury」，但沒有展開。肩膀附近最常考的是下面五條，搭配 <a href="#muscles">2 肌肉表的「依神經」模式</a>一起看。</p>
+    <table class="stack">
+      <thead><tr><th>神經</th><th>常見原因</th><th>會看到什麼</th></tr></thead>
+      <tbody>
+        <tr><td><b>Axillary</b>（C5, C6）</td><td><b>最常受傷</b>；前脫位（脫位當下或復位時）、肱骨外科頸骨折；quadrilateral space 壓迫；拐杖壓迫</td><td>Deltoid 無力 → 外展困難（會用 ER＋biceps 長頭的 trick movement）；teres minor → ER 變弱；deltoid 萎縮、肩外側變平；<b>deltoid 止點上一小塊（約 2–3 cm）感覺消失</b>（regimental badge area）</td></tr>
+        <tr><td><b>Suprascapular</b>（C5, C6）</td><td>跌倒撞到肩後、牽拉、反覆微創傷（排球扣殺、投擲）、肩胛骨折；在 <b>suprascapular notch</b>（transverse scapular lig. 下）或 <b>spinoglenoid notch</b> 被壓</td><td>肩後持續痛；notch 處壓迫 → supraspinatus＋infraspinatus 都弱（外展、外旋無力）；spinoglenoid 處 → 只有 <b>infraspinatus</b>。肩胛上方肌肉萎縮。<b>很像 rotator cuff 病變</b>，要靠病史分辨</td></tr>
+        <tr><td><b>Long thoracic</b>（C5–C7）</td><td>過頭用力的反覆微創傷、背包壓迫、鏟、劈、拉扯等劇烈上肢動作、傷口</td><td>Serratus anterior 麻痺 → <b>medial winging</b>（內緣翹起）；手伸直往前推（推牆）時痛又弱；外展超過 90° 困難，<b>PT 幫忙固定肩胛就抬得上去</b>；恢復可能長達 2 年</td></tr>
+        <tr><td><b>Spinal accessory</b>（CN XI，C3, C4）</td><td>經過頸部 posterior triangle 時受傷（手術、外傷、背包壓）</td><td>Trapezius 無力 → <b>肩下垂</b>、肩胛往外移並下旋、<b>lateral winging</b>（內上角翹、下角往內轉，外展時明顯，前屈時不明顯）；鎖骨上窩變深；外展 &gt; 90° 困難；SCM 不受影響</td></tr>
+        <tr><td><b>Musculocutaneous</b>（C5–C7）</td><td>少見；肱骨脫位或骨折、合併 brachial plexus／axillary artery 受傷</td><td>肘屈曲（biceps、brachialis）、肩前屈（biceps、coracobrachialis）、旋後變弱；前臂前外側感覺改變</td></tr>
+      </tbody>
+    </table>
+    <div class="eli"><p class="eli-h">白話說：Winging 怎麼分</p><ul><li><b>Medial winging</b>（內緣整條翹起）＝ <b>serratus anterior／long thoracic</b>：推牆最明顯。</li><li><b>Lateral winging</b>（肩下垂、下角往內轉）＝ <b>trapezius／accessory</b>：外展最明顯。</li><li>過頭投擲的運動員出現手臂 ABD＋ER 時才有的症狀，也要想到 <b>thoracic outlet syndrome</b>（神經還沒分支前就被壓）。</li></ul></div>
+  </article>
+
   <article class="dz" id="dz-adhesive">
     <h3>Adhesive capsulitis（Frozen shoulder）</h3>
     <div class="grid2">
@@ -1338,6 +1491,23 @@ canvas.gl3d{position:absolute;inset:0;margin:0;width:100%;height:100%;pointer-ev
     <div class="rlist" id="rlist" role="tablist"></div>
     <div class="msel rmsel"><select id="rsel" aria-label="選擇懷疑的診斷"></select></div>
     <div class="rpanel" id="rpanel" aria-live="polite"></div>
+  </div>
+  <div class="card mt">
+    <h3>測試組合（cluster）：單一測試不夠準時怎麼辦 <span class="supp">課本補充</span></h3>
+    <p class="mini">大部分肩部 special test 單獨看都不夠敏感或不夠專一，所以 Magee 建議用組合。LR+（positive likelihood ratio）越大，「全部陽性」時越能確定診斷；一般 &gt; 10 就算很有說服力。</p>
+    <table class="stack mini">
+      <thead><tr><th>懷疑</th><th>組合（全部陽性）</th><th>LR+</th></tr></thead>
+      <tbody>
+        <tr><td>Rotator cuff 夾擠／tendinopathy</td><td><button class="chip" data-test="hawkins">Hawkins-Kennedy</button>＋painful arc＋<button class="chip" data-test="infra">Infraspinatus test</button>（3 個中 2 個陽性：LR+ 5.03）</td><td>10.56</td></tr>
+        <tr><td>Full-thickness RC tear</td><td>年齡 &gt; 60＋painful arc＋<button class="chip" data-test="droparm">Drop arm</button>＋<button class="chip" data-test="infra">Infraspinatus test</button></td><td>28.0</td></tr>
+        <tr><td>RC tear</td><td>年齡 &gt; 65＋ER 無力＋夜間痛</td><td>9.84</td></tr>
+        <tr><td>外傷性前側不穩</td><td><button class="chip" data-test="crank">Apprehension</button>＋<button class="chip" data-test="fowler">Relocation</button></td><td>39.68</td></tr>
+        <tr><td>Labral tear</td><td>Relocation＋<button class="chip" data-test="obrien">Active compression（O'Brien）</button></td><td>4.56</td></tr>
+        <tr><td>Bankart／前 labrum</td><td>Crank（不安或 click）＋apprehension＋relocation 後不安消失＋load-and-shift 過度位移＋sulcus（五個都要）</td><td>6.0</td></tr>
+        <tr><td>AC joint</td><td><button class="chip" data-test="crossbody">Cross-body adduction</button>＋AC resisted extension＋O'Brien（特異度 97%、敏感度 25%）</td><td>8.3</td></tr>
+      </tbody>
+    </table>
+    <p class="mini">怎麼用：病史先縮小範圍，再挑能「確認」的組合；考試時說得出「為什麼要做這幾個」比背 LR 數字重要。</p>
   </div>
 </div></section>
 
@@ -3187,6 +3357,16 @@ function qSign(tt) {
   return { q: `哪一個測試的陽性表現是：「${esc(tt.sign)}」？`, opts: shuffle([tt.name, ...pool]), ans: tt.name, ex: `代表：${tt.ind}`, test: tt.id };
 }
 const LQ = [
+  ['Upper quarter scanning 中，C5 的 myotome 測試動作是？', ['Shoulder abduction', 'Shoulder elevation（聳肩）', 'Elbow flexion', 'Elbow extension'], 0, 'C4 聳肩、C5 肩外展、C6 肘屈＋腕伸、C7 肘伸＋腕屈、C8 拇指伸＋尺偏、T1 手內在肌。'],
+  ['Triceps 反射主要檢查哪個神經根？', ['C7（C7–C8）', 'C5', 'C6', 'T1'], 0, 'Biceps、brachioradialis：C5–C6；triceps：C7–C8。'],
+  ['ULNT3（Magee）偏向測試哪一條神經？', ['Radial', 'Median', 'Ulnar', 'Axillary'], 0, 'ULNT1、2：median；ULNT3：radial（IR、pronation、腕屈）；ULNT4：ulnar（肘屈、手到耳朵）。'],
+  ['Medial winging（肩胛內緣整條翹起、推牆最明顯）最可能是哪條神經受傷？', ['Long thoracic', 'Spinal accessory', 'Suprascapular', 'Axillary'], 0, 'Long thoracic → serratus anterior；spinal accessory → trapezius，造成肩下垂與 lateral winging。'],
+  ['前脫位之後 deltoid 無力、上臂外側一小塊感覺消失，最可能是？', ['Axillary nerve 損傷', 'Musculocutaneous nerve 損傷', 'Long thoracic nerve 損傷', 'Radial nerve 損傷'], 0, 'Axillary nerve 是肩膀最常受傷的神經，常見於前脫位或肱骨外科頸骨折。'],
+  ['GH joint 的 close packed position 是？', ['完全 ABD＋ER', '55° ABD＋30° 水平 ADD', '手臂垂在身側', '90° flex＋IR'], 0, 'Resting：40–55° ABD＋30° 水平 ADD（scapular plane）；close packed：完全 ABD＋ER。'],
+  ['最常見的 SLAP lesion 是哪一型？', ['Type II', 'Type I', 'Type III', 'Type IV'], 0, 'Type II：上 labrum 小撕裂、labrum-biceps 複合體不穩；過頭運動員常為 peel-back 機轉。'],
+  ['投擲時哪個 phase 肩膀在最大 ER、最容易造成前側不穩與 internal impingement？', ['Late cocking', 'Wind-up', 'Deceleration', 'Follow-through'], 0, 'Late cocking：最大 ER；deceleration 則是後側 rotator cuff 離心過載。'],
+  ['右肩痛、但合併右上腹不適，要想到哪個器官的轉移痛？', ['膽囊', '脾臟', '心臟', '胰臟'], 0, '膽囊 → 右肩；脾臟 → 左肩（Kehr\'s sign）；心臟 → 左肩左臂；橫膈 → 肩上方。'],
+  ['懷疑外傷性前側不穩，哪個組合全部陽性時 LR+ 最高？', ['Apprehension＋Relocation', 'Hawkins＋Neer', "O'Brien＋Speed's", 'Sulcus＋Jerk'], 0, 'Apprehension＋relocation：LR+ 約 39.68（Magee cluster）。'],
   ['肩關節的 capsular pattern 是？', ['ER > ABD > IR', 'ABD > ER > IR', 'IR > ER > ABD', 'Flex > ABD > ER'], 0, '肩關節 capsular pattern：ER 受限最多，其次 ABD，再來 IR。'],
   ['ABD 時 painful arc 出現在 60–120°，最可能是？', ['Subacromial impingement', 'AC joint 病變', 'Adhesive capsulitis', 'Posterior instability'], 0, '60–120° → subacromial（impingement）；最後 10–20° → AC joint。'],
   ['肱骨頭與 glenoid fossa 的大小比例約為？', ['2:1', '1:1', '3:1', '1:2'], 0, '所以需要 labrum 加深關節窩、concavity compression。'],
