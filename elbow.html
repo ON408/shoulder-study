@@ -1,0 +1,2786 @@
+<!DOCTYPE html>
+    <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>肘關節 Elbow｜骨科物治自學</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>/*
+VOICE: a calm, exact study companion for one PT student before a practical exam.
+IDEA: a skills-lab station — printed atlas notes above, a dark exam-room stage below where the patient figure moves.
+PICTURE: the geometric patient performing tests on a dark teal stage, looping live in the hero and scrubbable in the player.
+COLOUR and TYPE: white paper and deep teal stage; coral = therapist's force, blue = patient's effort, red = pain. IBM Plex Sans + Noto Sans TC.
+LAYOUT: hero split text/stage; sticky chapter bar; reading column with two-up cards; lesions as tabs; player = list | stage + phase rail.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1517);--bg2:light-dark(#f2f6f6,#111d20);--ink:light-dark(#0f2a30,#e3eef0);--mut:light-dark(#566b71,#97adb2);
+--teal:light-dark(#0b6b73,#5cc3cb);--deep:#0a2a2f;--deep2:#0f3a40;--line:light-dark(#dde7e8,#24363a);--card:light-dark(#ffffff,#152427);
+--tint:light-dark(rgba(11,107,115,.13),rgba(92,195,203,.2));
+--pt:#ff6a3d;--pat:#5b97ff;--pain:#ff4766;--thumb:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(4vw,16px)}
+.band.alt{background:var(--bg2)}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;margin:.15em 0 .4em;text-wrap:balance;font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.12;margin:0 0 .7em;font-weight:900;letter-spacing:-.01em}
+h3{font-size:19px;line-height:1.35;margin:0 0 .5em;font-weight:800}
+h4{font-size:15px;margin:1em 0 .35em;color:var(--teal);font-weight:800}
+.mt{margin-top:26px}
+ul,ol{padding-left:1.15em;margin:.3em 0}li{margin:.25em 0}li::marker{color:var(--teal)}
+b{font-weight:700;background:linear-gradient(transparent 62%,var(--tint) 62%)}
+th b,.stats b,.qq b,.ic b,.phases b{background:none}
+a{color:var(--teal)}
+/* hero */
+.hero{background:var(--deep);color:#eaf6f7;padding:clamp(34px,5vw,64px) max(4vw,16px) clamp(30px,4vw,48px);position:relative;overflow:hidden}
+.heroin{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kicker{margin:0;font-size:14px;color:#8fd3d8;font-weight:600}
+.lede{max-width:560px;font-size:17px;color:#cfe4e6;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none}
+.btn.pri{background:var(--pt);color:#fff}.btn.pri:hover{filter:brightness(1.07)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.stats{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:8px 26px;color:#a9c7ca;font-size:14px}
+.stats li{margin:0}.stats b{display:block;font-size:30px;line-height:1.1;color:#fff;font-weight:800}
+.hstage{position:relative;overflow:hidden;height:clamp(300px,40vw,440px);border-radius:20px;background:radial-gradient(ellipse 70% 60% at 50% 45%,#17505a,#0b2f35 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 30px 60px -30px rgba(0,0,0,.6)}
+.hstage svg{position:absolute;inset:0;width:100%;height:100%}
+.hname{position:absolute;left:18px;top:14px;margin:0;font-weight:800;font-size:15px;color:#fff;background:rgba(0,0,0,.25);padding:3px 10px;border-radius:8px}
+.hcap{position:absolute;left:18px;right:18px;bottom:14px;margin:0;font-size:14px;color:#d9eef0;min-height:1.6em}
+@media(max-width:820px){.heroin{grid-template-columns:minmax(0,1fr)}.hstage{height:300px}}
+/* toc */
+.toc{display:flex;gap:4px;overflow-x:auto;padding:8px max(4vw,16px);position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toc a{flex:none;color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:10px;font-size:15px;font-weight:600;min-height:40px;display:flex;align-items:center}
+.toc a:hover{color:var(--ink);background:var(--bg2)}
+.toc a.cur{color:var(--teal);background:var(--tint)}
+.toc a.hot{background:var(--pt);color:#fff;font-weight:800}.toc a.hot2{background:var(--tint);color:var(--teal);font-weight:800}.tsep{flex:none;width:1px;background:var(--line);margin:6px 6px}
+.lede2{max-width:860px;color:var(--mut);margin:-.4em 0 1.4em}
+/* cards & tables */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:960px){.tri{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.tip{border-left:4px solid var(--teal);background:var(--tint);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:14px;font-size:15px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--teal);font-weight:800;background:var(--bg2);font-size:14px}
+td:first-child{font-weight:600}
+.mini{font-size:14px;margin-top:12px}
+/* lesions */
+.dzintro{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:center;margin-bottom:18px}
+.dzintro p{margin:0;color:var(--mut);font-size:16px}
+@media(max-width:760px){.dzintro{grid-template-columns:minmax(0,1fr)}}
+.pent{width:100%;height:auto}.pent .pl line{stroke:var(--teal);stroke-width:1.5;opacity:.45}.pent .pn circle{fill:var(--pt)}.pent text{font-size:12.5px;font-weight:700;fill:var(--ink);text-anchor:middle}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.tabs button{flex:none;font:inherit;font-size:15px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}.tabs button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.dz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.dz .card{background:var(--bg2);border:0}
+.dz>h3{font-size:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.chips span{font-weight:800;color:var(--teal);font-size:14px;margin-right:4px}
+.chip{font:inherit;font-size:14px;font-weight:600;border:0;color:#fff;background:var(--pt);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px;margin:2px 4px}
+.chip:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--pat);outline-offset:2px}
+/* SHR */
+.shr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px}
+@media(max-width:760px){.shr{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.fig.dark{background:radial-gradient(ellipse 70% 60% at 50% 42%,#164a53,#0a2a2f 72%);border-radius:16px;overflow:hidden}
+.fig.small{min-height:320px}
+.rng{display:block;margin-top:12px}.rng span{display:block;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--pt);height:32px}
+.meters>div{display:grid;grid-template-columns:2.4em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:8px 0;font-weight:800}
+.bar{height:14px;background:var(--bg2);border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:7px;transition:width .1s}
+.meters>div:nth-child(2) .bar i{background:var(--pat)}
+.phase{margin:.6em 0}.arc{min-height:1.7em;margin:0;font-weight:800;color:var(--pain)}
+/* ---- SVG figure (always on dark stage) ---- */
+.floor{fill:rgba(255,255,255,.035)}.shadow{fill:rgba(0,0,0,.28)}
+.furn{fill:#24474e;stroke:#2f5a62;stroke-width:1.5}
+.torso{fill:#7f9ea7;stroke:#a9c3ca;stroke-width:1.5}
+.head{fill:#8eabb3;stroke:#b4cbd1;stroke-width:1.5}
+.nose{fill:#5e7d86}
+.cue{stroke:#5e7d86;stroke-linecap:round;opacity:.9}
+.body{stroke:#8eabb3;stroke-linecap:round}
+.leg{stroke:#5f7e87;stroke-linecap:round}
+.ol{stroke:#0a2a2f;stroke-linecap:round;opacity:.55}
+.scap{fill:#c9dde1;stroke:#eaf4f6;stroke-width:1.5;stroke-linejoin:round}
+.scap.bad{fill:#ffb3c0;stroke:var(--pain)}
+.clav{stroke:#dbe9ec;stroke-linecap:round}
+line.arm{stroke:#6c8b94;stroke-linecap:round}
+line.arm.test{stroke:#eaf8f9}
+circle.arm{fill:#6c8b94}circle.arm.test{fill:#ffffff}
+.thumb{stroke:var(--thumb);stroke-linecap:round}
+.wt{stroke:#1b1b1b;stroke-linecap:round}
+.glenoid{fill:none;stroke:var(--pat);stroke-width:2.5;stroke-dasharray:5 4}
+.pth{fill:var(--pt);stroke:#fff;stroke-width:2}
+.ptarm{stroke:#ff8a5c;stroke-linecap:round;opacity:.8}
+.pthg{fill:none;stroke:var(--pt);stroke-width:1.6;stroke-dasharray:3 3;opacity:.8}
+.palp{fill:none;stroke:var(--pt);stroke-width:2.5;stroke-dasharray:2 3}
+.trail{fill:none;stroke:#ffffff;stroke-width:2;stroke-dasharray:1 6;stroke-linecap:round;opacity:.55}
+.arw{stroke-width:5;stroke-linecap:round}.arw.pt{stroke:var(--pt)}.arw.pat{stroke:var(--pat)}
+.mpt{fill:var(--pt)}.mpat{fill:var(--pat)}
+.atxt{font-size:13px;font-weight:800;paint-order:stroke;stroke:#0a2a2f;stroke-width:4px}.atxt.pt{fill:#ffb59c}.atxt.pat{fill:#b6d0ff}
+.pain{fill:var(--pain);stroke:#fff;stroke-width:1.5}
+.ptxt{font-size:13px;font-weight:800;fill:#ffd0d8;paint-order:stroke;stroke:#0a2a2f;stroke-width:4px}
+.facering{fill:none;stroke:var(--pain);stroke-width:3;stroke-dasharray:6 4}
+/* ---- player ---- */
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.lg{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.lg.pat0{background:#f2d3be;border:2px solid #fff;box-shadow:0 0 0 1px #6c8b94}.lg.thumbL{background:var(--thumb);height:4px;width:16px;border-radius:2px}
+.lg.pt{background:var(--pt)}.lg.ptA,.lg.patA{height:5px;width:20px;border-radius:2px}.lg.ptA{background:var(--pt)}.lg.patA{background:var(--pat)}
+.lg.pain{background:var(--pain);border-radius:3px;transform:rotate(45deg);width:12px;height:12px}
+.lg.trailL{width:20px;height:0;border-top:2.5px dotted var(--mut);border-radius:0}
+.testband{background:var(--bg2)}
+.player{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;position:sticky;top:66px;max-height:calc(100vh - 80px);overflow:auto}
+.list input{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:6px}
+.gl{margin:14px 6px 4px;font-size:13px;font-weight:800;color:var(--teal);display:flex;justify-content:space-between}
+.gl span{color:var(--mut);font-weight:600}
+.ti{display:block;width:100%;text-align:left;font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:7px 10px;border-radius:9px;cursor:pointer;min-height:38px;line-height:1.35}
+.ti:hover{background:var(--bg2)}.ti.on{background:var(--deep);color:#fff;font-weight:700}
+.msel{display:none;margin-bottom:12px}
+.msel select{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+@media(max-width:900px){.player{grid-template-columns:minmax(0,1fr)}.list{display:none}.msel{display:block}}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.stagehead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-end;margin-bottom:12px}
+.tg{margin:0;font-size:13px;color:var(--pt);font-weight:800}.stagehead h3{font-size:clamp(21px,2.4vw,26px);margin:0;line-height:1.2}.ta{margin:2px 0 0;color:var(--mut);font-size:15px}
+.nav2{display:flex;gap:6px}
+.nav2 button,select,.views button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;min-height:40px;cursor:pointer}
+.nav2 button:hover{border-color:var(--teal)}
+.stagebody{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px}
+@media(max-width:1080px){.stagebody{grid-template-columns:minmax(0,1fr)}}
+.stage .fig{min-height:clamp(340px,56vh,540px);cursor:grab}
+.stage .fig svg.grab{cursor:grabbing}
+.posTag{position:absolute;top:12px;right:12px;background:var(--pain);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:4px 14px;opacity:0;transform:translateY(-4px);transition:.2s}
+.posTag.on{opacity:1;transform:none}
+.hud{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.hud span{background:rgba(0,0,0,.32);color:#e7f5f6;font-size:13px;font-weight:700;border-radius:7px;padding:2px 9px;width:max-content;font-variant-numeric:tabular-nums}
+.views{position:absolute;right:12px;bottom:60px;display:flex;flex-direction:column;gap:4px}
+.views button{background:rgba(255,255,255,.1);color:#e7f5f6;border-color:rgba(255,255,255,.18);min-height:34px;padding:4px 10px;font-size:13px;backdrop-filter:blur(4px)}
+.views button:hover{background:rgba(255,255,255,.2)}
+.cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:28px 16px 14px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(transparent,rgba(5,25,29,.85));min-height:3.4em;pointer-events:none;text-wrap:balance}
+.phases{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:clamp(340px,56vh,540px);overflow:auto}
+.phases li{margin:0}
+.phases button{display:flex;gap:10px;width:100%;text-align:left;font:inherit;font-size:14px;line-height:1.45;border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:12px;padding:9px 11px;cursor:pointer}
+.phases button span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--bg2);color:var(--ink)}
+.phases button.pos span{background:#ffe1e6;color:var(--pain)}
+.phases button.on{border-color:var(--teal);color:var(--ink);background:var(--tint);font-weight:700}
+.phases button.on span{background:var(--teal);color:#fff}.phases button.pos.on{border-color:var(--pain)}.phases button.pos.on span{background:var(--pain);color:#fff}
+@media(max-width:1080px){.phases{max-height:none;flex-direction:row;overflow-x:auto}.phases li{flex:none;width:220px}}
+.ctrl{display:flex;align-items:center;gap:12px;margin-top:12px}
+.pbtn{flex:none;width:52px;height:48px;font-size:18px;background:var(--pt);color:#fff;border:0;border-radius:14px;cursor:pointer}
+.track{flex:1;position:relative;padding-bottom:16px}
+.marks{position:absolute;left:9px;right:9px;bottom:0;height:14px}
+.mk{position:absolute;top:0;width:13px;height:13px;margin-left:-6px;border-radius:50%;border:2px solid var(--teal);background:var(--bg);padding:0;cursor:pointer}
+.mk.on{background:var(--teal)}.mk.pos{border-color:var(--pain)}.mk.pos.on{background:var(--pain)}
+.clock{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mut);width:3.4em;text-align:right}
+.loop{font-size:14px;white-space:nowrap}
+@media(max-width:640px){.ctrl{flex-wrap:wrap}.track{flex-basis:100%;order:-1}.views{bottom:auto;top:12px;right:12px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-width:60%}.posTag{top:auto;bottom:70px}}
+.info3{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+@media(max-width:900px){.info3{grid-template-columns:minmax(0,1fr)}}
+.ic{background:var(--bg2);border-radius:14px;padding:14px 16px}
+.ic h4{margin-top:0}.ic p{margin:.2em 0}
+.ic ol{padding-left:1.2em}.ic li b{display:block;font-size:13px;color:var(--teal)}
+.ic.pos{background:light-dark(#fff1f3,#2b171b)}.ic.pos h4{color:var(--pain)}
+.more{color:var(--mut);font-size:14px;margin-top:.8em!important}
+.dzl{font-size:14px;margin-top:.6em!important}
+.selfq{margin-top:16px}
+.selfq h4{margin-top:0}
+/* quiz */
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:820px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.big{font:inherit;font-weight:800;background:var(--pt);color:#fff;border:0;border-radius:12px;padding:10px 24px;min-height:46px;cursor:pointer}
+#qscore{font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
+.qq{font-size:17px;font-weight:700;line-height:1.55}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;font:inherit;font-size:15px;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:46px;line-height:1.5}
+.opt span{flex:none;width:24px;height:24px;border-radius:7px;background:var(--bg2);display:grid;place-items:center;font-size:13px;font-weight:800}
+.opt:hover{border-color:var(--teal)}
+.opt.right{border-color:#1f9d55;background:light-dark(#e6f7ed,#143222)}.opt.right span{background:#1f9d55;color:#fff}
+.opt.wrong{border-color:var(--pain);background:light-dark(#fde8ec,#3a1820)}.opt.wrong span{background:var(--pain);color:#fff}
+.qex{margin-top:12px;font-size:15px}.qex .ok{color:#1f9d55;background:none}.qex .no{color:var(--pain);background:none}
+.muted{color:var(--mut)}
+.foot{font-size:14px;color:var(--mut);background:var(--bg2)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800;color:var(--teal)}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+
+.wall{fill:#1d4249;stroke:#2c5a62;stroke-width:1.5;opacity:.85}
+.prop{stroke:#e2b979;stroke-linecap:round}
+.ball{fill:#ffb347;stroke:#fff;stroke-width:1.5;opacity:.9}
+.rope{stroke:#e8e8e8;stroke-dasharray:4 3}
+.pulley{fill:#d0d7d9;stroke:#fff;stroke-width:2}
+.clockf{fill:rgba(255,255,255,.08);stroke:#9fd3d8;stroke-width:2}
+.clockt{fill:#cfeef0;font-size:12px;font-weight:800;text-anchor:middle}
+/* ---- own diagrams ---- */
+.dgf{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.card .dgf,.dz .dgf{border:0;padding:6px 0;margin:8px 0;background:transparent}
+.dgf.sm{max-width:340px;margin-inline:auto}
+.dgf figcaption{font-size:14px;color:var(--mut);margin-top:6px;line-height:1.65}
+.dg{width:100%;height:auto;display:block;overflow:visible}
+.dg .bone{fill:light-dark(#efe8da,#4a4f4c);stroke:light-dark(#9c8f78,#9a9184);stroke-width:2;stroke-linejoin:round}
+.dg .bone.back{fill:light-dark(#e3dccd,#3c403e);stroke-dasharray:5 4}
+.dg .bone.thick{fill:none;stroke-width:12;stroke-linecap:round}
+.dg .bone.thick3{fill:none;stroke-width:9;stroke-linecap:round}
+.dg .bonel{stroke:light-dark(#9c8f78,#9a9184);stroke-width:8;stroke-linecap:round;fill:none}
+.dg .bonel.thick2{stroke-width:14}
+.dg .faint2{opacity:.35}
+.dg .clav{fill:none;stroke:light-dark(#9c8f78,#9a9184);stroke-width:13;stroke-linecap:round}
+.dg .clav.f2{opacity:.4}
+.dg .ribs{fill:light-dark(#f1f5f5,#1b2a2d);stroke:light-dark(#cfdcdd,#2c3f43);stroke-width:2}
+.dg .ribl{fill:none;stroke:light-dark(#d6e2e3,#2c3f43);stroke-width:2}
+.dg .rib1{fill:none;stroke:light-dark(#b9a98e,#8a8070);stroke-width:5;stroke-linecap:round}
+.dg .jt{stroke:#fff;stroke-width:2}.dg .j1{fill:#0b6b73}.dg .j2{fill:#ff6a3d}.dg .j3{fill:#5b6ee1}.dg .j4{fill:#9b59b6}
+.dg .jn{fill:#fff;font-size:12px;font-weight:800;text-anchor:middle}
+.jt-k{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;margin:0 4px 0 10px}
+.jt-k.j1{background:#0b6b73}.jt-k.j2{background:#ff6a3d}.jt-k.j3{background:#5b6ee1}.jt-k.j4{background:#9b59b6}
+.dg .sas{fill:none;stroke:#f2b705;stroke-width:5;stroke-linecap:round}
+.dg .sas-t{fill:#c99700}
+.dg .lb{fill:var(--ink);font-size:13.5px;font-weight:700;font-family:inherit}
+.dg .lb.sm{font-size:12px;font-weight:600;fill:var(--mut)}
+.dg .lbs line,.dg .ld{stroke:var(--mut);stroke-width:1;opacity:.7}
+.dg .dir{font-size:18px;fill:var(--teal)}
+.dg .glen{fill:light-dark(#f3eee3,#3f4542);stroke:none}
+.dg .glen2{fill:light-dark(#efe8da,#4a4f4c);stroke:light-dark(#9c8f78,#9a9184);stroke-width:2}
+.dg .glen3{fill:none;stroke:light-dark(#9c8f78,#9a9184);stroke-width:10;stroke-linecap:round}
+.dg .labrum{fill:none;stroke:#8b6fd6;stroke-width:14;opacity:.75}
+.dg .labrum.thin{stroke-width:6;opacity:.9}.dg .labrum.tear{stroke:var(--pain);stroke-dasharray:3 3}
+.dg .lab-line{fill:none;stroke:#8b6fd6;stroke-width:6;stroke-linecap:round}.dg .labrum-t{fill:#8b6fd6}
+.dg .biceps{stroke:#d9534f;stroke-width:7;stroke-linecap:round;fill:none}
+.dg .lesion{fill:none;stroke:var(--pain);stroke-width:4;stroke-dasharray:7 5}
+.dg .les-t{fill:var(--pain)}
+.dg .ligs path{fill:none;stroke:#139aa3;stroke-width:5;stroke-linecap:round}
+.dg .ligs .pouch{stroke-width:6}
+.dg .lig-t{fill:#0f8a93}
+.dg .spine{stroke:light-dark(#9c8f78,#9a9184);stroke-width:7;stroke-linecap:round}
+.dg .mus{stroke:#fff;stroke-width:1.5;opacity:.9}
+.dg .m1{fill:#e46a5e}.dg .m2{fill:#e98d4f}.dg .m3{fill:#d9a441}.dg .m4{fill:#c4577a}
+.dg .mus.f{opacity:.55}.dg .mus.line{fill:none;stroke:#e46a5e;stroke-width:10;stroke-linecap:round}
+.dg .mu1{fill:#d1453a}.dg .mu2{fill:#cf6c22}.dg .mu3{fill:#b48419}.dg .mu4{fill:#b03c66}
+.dg .ri{fill:none;stroke:#0b6b73;stroke-width:2;stroke-dasharray:4 3}.dg .ri-t{fill:var(--teal)}
+.dg .back{fill:light-dark(#e9eff0,#1d2c2f);stroke:light-dark(#cfdcdd,#2c3f43)}
+.dg .ribside{fill:none;stroke:light-dark(#cfdcdd,#3a5055);stroke-width:10;stroke-linecap:round}
+.dg .ar{stroke:var(--teal);stroke-width:3;fill:none}
+.dg .ahf{fill:var(--teal)}
+.dg .ar.dl{stroke:#ff6a3d}.dg .dl-t{fill:#e0552b}.dg .ar.rc{stroke:#5b97ff}.dg .rc-t{fill:#3f78d8}
+.dg .bursa{fill:#8ec5ff;opacity:.7}.dg .bursa-t{fill:#3f78d8}
+.dg .acr{fill:none;stroke:light-dark(#9c8f78,#9a9184);stroke-width:12;stroke-linecap:round}
+.dg .hit{fill:var(--pain);opacity:.35}
+.dg .dent{fill:none;stroke:var(--pain);stroke-width:4}
+.dg .lg2{stroke:#139aa3;stroke-width:4;stroke-linecap:round}.dg .lg2.torn{stroke:var(--pain);stroke-dasharray:3 4}.dg .lg2.sprain{stroke:#f2b705}
+.dg .st1{fill:light-dark(#fde3e6,#3a1d22)}.dg .st2{fill:light-dark(#fbeee0,#382a1c)}.dg .st3{fill:light-dark(#e6eef6,#1c2838)}.dg .st4{fill:light-dark(#e3f4ec,#18302a)}
+.dg .axis{stroke:var(--mut);stroke-width:1.5}
+.dg .cpain{fill:none;stroke:var(--pain);stroke-width:4}.dg .cstiff{fill:none;stroke:#0b6b73;stroke-width:4;stroke-dasharray:8 5}
+.dg .cpain-t{fill:var(--pain)}.dg .cstiff-t{fill:#0b6b73}
+.dg .bad2{fill:var(--pain)}.dg .bad3{stroke:var(--pain);stroke-width:6;stroke-linecap:round}
+.dg .ly1{fill:light-dark(#efe8da,#4a4f4c)}.dg .ly2{fill:light-dark(#e7e0fb,#2e2747)}.dg .ly3{fill:light-dark(#fde3df,#3a221f)}
+.dg .ball2{fill:light-dark(#f6f1e7,#55594f)}
+.figrow{align-items:start}
+.figrow .dgf{margin:0}
+/* plain-language box */
+.eli{background:light-dark(#fff8e6,#2a2414);border:1px solid light-dark(#f2dfa8,#4a3e1f);border-radius:14px;padding:14px 18px;margin:16px 0;font-size:15.5px}
+.eli-h{margin:0 0 6px;font-weight:800;color:light-dark(#8a6100,#f2c55c)}
+.eli p{margin:.35em 0}.eli ul{margin:.2em 0}
+.logic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.logic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.logic{grid-template-columns:minmax(0,1fr)}}
+.logic>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.logic p{margin:.2em 0}.logic .lh{font-weight:900;font-size:17px;color:var(--teal)}
+.logic .lt{font-weight:700;margin-top:.5em}.logic .lt span{font-weight:500;color:var(--mut);font-size:14px}
+.sm2{font-size:14px}
+.intro{background:var(--bg)}
+.exchips{border-top:0;margin-top:6px}
+
+.dgf>svg{max-width:820px;margin-inline:auto}
+
+.ptb{fill:rgba(255,154,118,.16);stroke:rgba(255,170,140,.75);stroke-width:1.5;stroke-dasharray:5 4}
+.ptl{stroke:rgba(255,154,118,.42);stroke-linecap:round}
+.ptlabel{fill:#ffb59c;font-size:13px;font-weight:800;text-anchor:middle;paint-order:stroke;stroke:#0a2a2f;stroke-width:4px}
+.views button.on{background:rgba(255,106,61,.35);border-color:rgba(255,154,118,.8)}
+.lg.ptfig{background:rgba(255,154,118,.25);border:1.5px dashed #ff9a76;border-radius:4px}
+
+.palm{fill:#ffc7b3;stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
+.dorsum{fill:#6c8b94;stroke:#a9c3ca;stroke-width:1.2;stroke-linejoin:round}.dorsum.t{fill:#d7eaec;stroke:#fff}
+.fing{stroke:#6c8b94;stroke-linecap:round}.fing.t{stroke:#eaf8f9}
+.lg.palmL{background:#ffc7b3;border-radius:3px}
+
+.guess{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:10px}
+@media(max-width:860px){.guess{grid-template-columns:minmax(0,1fr)}}
+.gstage{min-height:clamp(320px,50vh,480px);cursor:grab}
+.gviews{bottom:12px}
+.gside{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.gside .qtop{align-items:flex-start}.gside .qq{margin:0}
+#gscore{font-weight:800;color:var(--teal);white-space:nowrap;font-variant-numeric:tabular-nums}
+.gctrl{display:flex;gap:10px;align-items:center;margin-top:14px}
+.gctrl input{flex:1}
+.gbot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+@media(max-width:640px){.gviews{bottom:auto}}
+
+.rsn{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.rsn{grid-template-columns:minmax(0,1fr);gap:0}.rlist{display:none}.rmsel{display:block}}
+.rlist{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;position:sticky;top:66px}
+.rlist button{display:block;width:100%;text-align:left;font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:8px 10px;border-radius:9px;cursor:pointer;min-height:40px;line-height:1.35}
+.rlist button:hover{background:var(--bg2)}.rlist button.on{background:var(--deep);color:#fff;font-weight:700}
+.rpanel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.rpanel>h3{font-size:24px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px}
+@media(max-width:1000px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.rtests{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rtests li{background:var(--bg2);border-radius:12px;padding:10px 12px;margin:0}
+.rt{display:flex;align-items:center;gap:8px}.rt .chip{margin:0}
+.rn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.rwhy{margin:.4em 0 .1em;font-weight:600}.rpos{margin:0;font-size:14px;color:var(--mut)}.rpos b{color:var(--pain);background:none}
+.soap{margin-top:18px;border-top:1px dashed var(--line);padding-top:6px}
+.soaph{display:flex;justify-content:space-between;align-items:center}
+.soap pre{background:var(--deep);color:#e3f2f3;border-radius:12px;padding:14px 16px;font:14px/1.7 ui-monospace,"SF Mono",Menlo,"Noto Sans TC",monospace;white-space:pre-wrap;margin:6px 0}
+
+.part{margin:0 0 4px;font-weight:800;color:var(--pt);font-size:15px}
+.bigh{font-size:clamp(32px,4.4vw,48px);margin-bottom:.4em}
+.gjump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.gj{font:inherit;font-size:15px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.gj span{font-size:12px;color:var(--mut);font-weight:600}
+.gj:hover{border-color:var(--pt);color:var(--pt)}
+.gj.ex{background:var(--tint);border-color:transparent}
+
+.htitle{display:flex;align-items:flex-end;gap:clamp(10px,1.6vw,22px);margin:.1em 0 .35em;flex-wrap:nowrap}
+.ht{display:inline-block;padding-bottom:.14em;margin-bottom:-.1em;font-size:clamp(52px,7.6vw,100px);line-height:1.02;font-weight:700;letter-spacing:-.025em;background:linear-gradient(180deg,#ffffff 30%,#9fd8dd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gonio{flex:none;width:clamp(90px,13vw,160px);height:auto;margin-bottom:.4em;overflow:visible}
+.garc{fill:none;stroke:rgba(255,255,255,.35);stroke-width:2}
+.gpa{fill:none;stroke:#ff6a3d;stroke-width:5;stroke-linecap:round;opacity:.0}
+.gonio .tk{stroke:rgba(255,255,255,.35);stroke-width:1.5}.gonio .tk2{stroke:rgba(255,255,255,.7);stroke-width:2.5}
+.gl0{fill:#8fd3d8;font-size:12px;font-weight:700}
+.needle line{stroke:#ff6a3d;stroke-width:4;stroke-linecap:round}.needle circle{fill:#ff6a3d}
+.needle{transform-origin:110px 110px;animation:sweep 6s ease-in-out infinite}
+.pivot{fill:#fff}
+@keyframes sweep{0%,8%{transform:rotate(0)}45%,55%{transform:rotate(180deg)}92%,100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.needle{animation:none;transform:rotate(90deg)}}
+
+/* refined figure */
+.limb{stroke:rgba(8,30,34,.55);stroke-width:1.2;stroke-linejoin:round}
+.limb.t{stroke:#ffffff;stroke-width:2}
+.torso{stroke:rgba(200,225,230,.55);stroke-width:1.5}
+.face{fill:url(#gFace);stroke:rgba(80,50,35,.35);stroke-width:1}
+.hair{fill:#2c2a33;stroke:none}
+.ear{fill:#d8b196;stroke:rgba(80,50,35,.35);stroke-width:1}
+.eye{fill:#2b2b33}
+.nose{fill:#c9977a}
+.scap{fill:rgba(255,255,255,.14);stroke:rgba(235,245,247,.75);stroke-width:1.5}
+.scap.bad{fill:rgba(255,120,140,.45);stroke:var(--pain)}
+.clav{stroke:rgba(235,245,247,.5);stroke-linecap:round}
+.cue{stroke:rgba(30,60,68,.5)}
+.dorsum{fill:#c99f85;stroke:rgba(8,30,34,.5)}.dorsum.t{fill:#f2d3be;stroke:#fff}
+.fing{stroke:#c99f85}.fing.t{stroke:#f2d3be}
+
+/* skeleton mode */
+.ghost{fill:rgba(160,205,212,.07);stroke:rgba(190,225,230,.22);stroke-width:1.5;stroke-dasharray:6 5}
+.bonec,.skull{fill:#e6dcc6;stroke:#9c8f78;stroke-width:1.2}
+.socket{fill:#3a3a40}
+.vert{fill:#d9ceb6;stroke:#8f836c;stroke-width:1}
+.rib{fill:none;stroke:#d2c7ae;stroke-linecap:round;opacity:.85}
+.bonep{fill:rgba(221,210,187,.85);stroke:#9c8f78;stroke-width:1.2;stroke-linejoin:round}
+.scapb{fill:rgba(240,232,214,.92);stroke:#9c8f78;stroke-width:1.4;stroke-linejoin:round}
+.scapb.bad{fill:#ffb3c0;stroke:var(--pain)}
+.hhead{fill:#efe6d0;stroke:#9c8f78;stroke-width:1.4}.hhead.t{fill:#fff6e2;stroke:#fff;stroke-width:2.2}
+.carp{fill:#e6dcc6;stroke:#9c8f78;stroke-width:1}.carp.t{fill:#fff4dc;stroke:#fff}
+.palm.bn{fill:rgba(255,170,150,.55)}.dorsum.bn{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.25)}
+.fing.bn{stroke:#ddd2bb}.fing.bn.t{stroke:#fff4dc}
+.views button.mode{background:rgba(255,106,61,.32);border-color:rgba(255,154,118,.7);font-weight:700}
+
+canvas.gl3d{position:absolute;inset:0;margin:0;width:100%;height:100%;pointer-events:none}
+.loadtxt{fill:#cfe8ea;font-size:15px;font-weight:700;text-anchor:middle}
+.thumbdot{fill:#ffd23f;stroke:#0a2a2f;stroke-width:1}.thumbdot.t{stroke:#fff;stroke-width:1.5}
+.lg.pat0{background:#efe3c8;border:2px solid #fff4dc;box-shadow:0 0 0 1px #9c8f78}
+.lg.thumbL{width:10px;height:10px;border-radius:50%;background:#ffd23f}
+/* ---- muscle table section ---- */
+.src{font-size:14px;font-weight:600;color:var(--mut);margin-left:8px}
+.mtabs{display:inline-flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin:6px 0 12px}
+.mtabs button{border:0;border-radius:999px;padding:7px 16px;font-weight:700;background:transparent;min-height:36px}
+.mtabs button.on{background:var(--teal);color:#fff}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.mchips button{border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px;line-height:1.2;text-align:left}
+.mchips button small{display:block;font-size:11px;color:var(--mut);font-weight:500}
+.mchips button.on{background:#d23b33;border-color:#d23b33;color:#fff}.mchips button.on small{color:#ffd9d4}
+.mchips .msep{flex-basis:100%;height:0}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.mfig{min-height:clamp(340px,58vh,560px)}
+.mctrl{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.mctrl input[type=range]{flex:1;min-width:140px}
+.mghost{font-size:14px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.mside{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mside h3{margin:0 0 10px;font-size:20px}
+.mtab{width:100%;border-collapse:collapse;font-size:14px}
+.mtab th{text-align:left;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line);padding:6px 6px}
+.mtab td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.mtab tr.mr{cursor:pointer}.mtab tr.mr:hover{background:rgba(20,184,122,.10)}.mtab tr.mr.hi{background:rgba(20,184,122,.2);box-shadow:inset 4px 0 0 #14b87a}.mtab tr.mr.hi .num{background:#14b87a}
+.mtab .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#d23b33;color:#fff;font-weight:800;font-size:12px}
+.mtab .mn{font-weight:700}.mtab .mrt{color:var(--mut);font-size:13px;white-space:nowrap}
+@media(max-width:520px){.mtab .mrt{white-space:normal}}
+.mnote{margin:10px 0 0;font-size:14px;color:var(--mut)}
+.mlab line{stroke:#fff;stroke-width:1.2;opacity:.8}.mlab circle.dot{fill:#fff;stroke:none}.mlab circle{fill:#d23b33;stroke:#fff;stroke-width:1.5}.mlab text{fill:#fff;font-size:11px;font-weight:800;text-anchor:middle;pointer-events:none}
+.mlab.hi circle{fill:#14b87a;r:12}.mlab.hi line{stroke:#5ff0bd;stroke-width:2;opacity:1}.mlab.hi text{font-size:12px}
+
+.supp{display:inline-block;vertical-align:middle;margin-left:6px;font-size:11px;font-weight:800;letter-spacing:.02em;padding:2px 8px;border-radius:999px;background:light-dark(#e8f3ff,#1b2f45);color:light-dark(#1d5fa8,#8cc4ff);border:1px solid light-dark(#bcd8f5,#2c4b6c)}
+ul.mini{padding-left:1.2em}
+
+/* ---- cartoon figure theme ---- */
+.fig.dark.toon{background:radial-gradient(ellipse 75% 65% at 50% 40%,#fff7f5,#f7e6e4 75%)}
+.toon .ptarmO{stroke:#4f74b0;stroke-linecap:round}
+.toon .ptarm{stroke:#b4cdef;opacity:1}
+.toon .pth{fill:#b4cdef;stroke:#4f74b0;stroke-width:2.5}
+.toon .arw.pt{stroke:#e0569b}.toon .mpt{fill:#e0569b}
+.toon .arw.pat{stroke:#2f8f8a}.toon .mpat{fill:#2f8f8a}
+.toon .pain{fill:#e2453c;stroke:#fff}
+.toon .trail{stroke:#7b5a64;opacity:.5}
+.toon .loadtxt{fill:#7b5a64}
+.toon .ptxt,.toon .atxt{paint-order:stroke;stroke:#fff;stroke-width:3px}
+.toon .clockf{fill:rgba(255,255,255,.6);stroke:#b58f98}.toon .clockt{fill:#6b4a52}
+.toon .glenoid{stroke:#2f8f8a}
+.toon .facering{stroke:#e2453c}
+.ptarmO{display:none}.toon .ptarmO{display:inline}
+.stylesw{display:inline-flex;gap:2px;background:rgba(0,0,0,.25);border-radius:999px;padding:3px}
+.stylesw button{border:0;background:transparent;color:inherit;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;min-height:32px}
+.stylesw button.on{background:#fff;color:#1f2a33}
+.toon .ptxt{fill:#c23a3a}.toon .atxt.pt{fill:#c2357d}.toon .atxt.pat{fill:#1f6f6b}
+.toon .views button{background:rgba(255,255,255,.75);color:#4a3a40;border-color:rgba(90,60,70,.2)}
+.toon .views button:hover{background:#fff}
+
+.homel{color:#8fd3d8;text-decoration:none;font-weight:800}.homel:hover{text-decoration:underline}
+.toc a.homea{font-size:18px;padding:4px 10px}
+.toc .stylesw{flex:none;background:var(--bg2);color:var(--mut);align-self:center}
+.toc .stylesw button.on{background:var(--teal);color:#fff}
+.hstage.toon{background:radial-gradient(ellipse 75% 65% at 50% 40%,#fff7f5,#f0dcd8 92%);border-radius:24px}
+.hstage.toon .hcap{color:#5a3e46}
+</style>
+    <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+    </head><body>
+    <header class="hero">
+  <div class="wrap heroin">
+    <div class="htxt">
+      <p class="kicker"><a class="homel" href="index.html">← 選關節</a> · 骨科物理治療 · UE2 Elbow</p>
+      <h1 class="htitle"><span class="ht">Elbow joint</span></h1>
+      <p class="lede">先把 UE2-1 正課從生物力學讀到治療，再用動畫看懂 UE2-2 的 elbow special tests：能拖進度條、能轉視角、能抽考。</p>
+      <div class="cta"><a class="btn pri" href="#intro">從正課開始</a><a class="btn ghost" href="#tests">直接看動畫</a></div>
+      <ul class="stats"><li><b>6</b>章正課</li><li><b>6</b>類常見問題</li><li><b>16</b>個測試動畫</li><li><b>12</b>個治療動畫</li></ul>
+    </div>
+    <div class="hstage" aria-hidden="true">
+      <svg id="heroSvg"></svg>
+      <p class="hname" id="heroName"></p>
+      <p class="hcap" id="heroCap"></p>
+    </div>
+  </div>
+</header>
+<nav class="toc scroll" id="toc" aria-label="章節"><a href="index.html" class="homea" aria-label="回到選關節">⌂</a><a href="#tests" class="hot">▶ Special tests 動畫</a><a href="#tests" class="hot2" data-test="hrdist">▶ 治療動畫</a><span class="tsep"></span><a href="#intro">0 入門</a><a href="#anatomy">1 解剖與生物力學</a><a href="#exam">2 評估</a><a href="#lesions">3 常見疾病</a><a href="#ddx">4 鑑別診斷</a><a href="#reason">5 推理</a><a href="#tx">6 治療</a><a href="#quiz">7 小測驗</a><span class="tsep"></span><span class="stylesw" role="group" aria-label="人物樣式"><button data-s="toon">插畫</button><button data-s="skel">骨架</button></span></nav>
+
+<main>
+<!-- ============ 0 INTRO ============ -->
+<section class="band intro" id="intro"><div class="wrap">
+  <h2>0 新手先看：手肘的三個大觀念</h2>
+  <p class="lede2">手肘的題目幾乎都繞著三件事：<b>外側</b>（伸腕肌、橈神經、PLRI）、<b>內側</b>（屈腕肌、MCL、尺神經）、<b>前臂旋轉</b>（橈骨頭、PIN、AIN）。先把這張地圖記住。</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>① 三個關節、一個關節囊</h3>
+      <p>手肘其實是 <b>HU（肱尺）</b>、<b>HR（肱橈）</b>、<b>proximal RU（近端橈尺）</b> 三個關節包在同一個關節囊裡。HU、HR 負責屈伸；proximal RU（加上遠端 RU）負責前臂 supination／pronation。</p>
+      <p>所以前臂轉不動，不一定是手腕的問題；橈骨頭、annular lig. 也要看。</p>
+    </div>
+    <div class="card">
+      <h3>② 內側被拉、外側被擠</h3>
+      <figure class="dgf sm"><svg class="dg" viewBox="0 0 300 200" role="img" aria-label="投擲時 valgus：內側張力、外側壓力、後方剪力">
+<path d="M150 20 L150 100" class="bonel thick2"/><path d="M150 100 L205 175" class="bonel thick2"/>
+<circle cx="150" cy="100" r="13" class="bone"/>
+<path d="M120 112 Q108 100 120 88" class="lesion"/><text x="18" y="96" class="lb les-t">內側：被拉</text><text x="18" y="112" class="lb sm">MCL、內上髁、ulnar n.</text>
+<path d="M178 92 L188 104 L176 114" class="ld"/><text x="196" y="84" class="lb">外側：被擠</text><text x="196" y="100" class="lb sm">radiocapitellar、OCD</text>
+<text x="160" y="140" class="lb sm">後方：olecranon 剪力</text>
+<line x1="240" y1="150" x2="215" y2="168" class="ar" marker-end="url(#ah)"/><text x="232" y="146" class="lb sm">valgus</text>
+</svg><figcaption>投擲（valgus overload）時內側張力、外側壓力、後方剪力。所以投手會同時有 MCL、ulnar n.、外側軟骨、olecranon 骨刺的問題。</figcaption></figure>
+    </div>
+    <div class="card">
+      <h3>③ 很多「手肘痛」其實是神經</h3>
+      <p>手肘附近有三條神經被肌肉、筋膜、纖維帶包住：<b>ulnar n.</b>（cubital tunnel，最常見）、<b>radial n.</b>（radial tunnel／PIN／RSN）、<b>median n.</b>（pronator teres／AIN）。它們的症狀很容易被當成肌腱炎（例如 radial tunnel syndrome 很像 tennis elbow）。</p>
+    </div>
+    <div class="card">
+      <h3>④ 主動、被動、阻抗：一起看</h3>
+      <table class="mini stack">
+        <thead><tr><th>主動</th><th>被動</th><th>阻抗</th><th>最可能</th></tr></thead>
+        <tbody>
+          <tr><td>痛</td><td>拉長時痛</td><td><b>痛</b></td><td>肌腱（epicondylitis）</td></tr>
+          <tr><td>受限</td><td><b>也受限</b>（屈 &gt; 伸）</td><td>有力、不痛</td><td>關節（OA、固定後僵硬）</td></tr>
+          <tr><td>無力</td><td>正常</td><td><b>無力</b>（不一定痛）</td><td>肌腱斷裂或神經（PIN、AIN）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <h3 class="mt">Elbow special tests 只有幾種邏輯</h3>
+  <div class="logic">
+    <div><p class="lh">阻抗或拉長肌腱</p><p>讓伸腕或屈腕肌出力、或被拉長。</p><p class="lt">→ Epicondylitis<br><span>Cozen's、Mill's、Maudsley's、Golfer's</span></p></div>
+    <div><p class="lh">壓或拉神經</p><p>維持會讓通道變窄的姿勢，或直接壓、敲。</p><p class="lt">→ 神經壓迫<br><span>Wadsworth、Tinel、Pronator compression</span></p></div>
+    <div><p class="lh">看手的功能</p><p>神經壞了，特定動作做不出來。</p><p class="lt">→ AIN、PIN<br><span>Pinch grip、Maudsley 無力</span></p></div>
+    <div><p class="lh">給 valgus／varus</p><p>把關節往一側打開，看韌帶鬆不鬆、痛不痛。</p><p class="lt">→ MCL、LCL<br><span>Valgus、Moving valgus、Varus</span></p></div>
+    <div><p class="lh">讓橈骨頭往後外滑</p><p>推前臂或撐起身體，看會不會不安、出現凹陷。</p><p class="lt">→ PLRI<br><span>PL rotary drawer、Chair push-up</span></p></div>
+    <div><p class="lh">擠、摸肌腱</p><p>直接觸診或擠壓肌腹。</p><p class="lt">→ 肌腱斷裂<br><span>Bicipital aponeurosis flex、Triceps squeeze</span></p></div>
+  </div>
+</div></section>
+
+<!-- ============ 1 ANATOMY & BIOMECH ============ -->
+<section class="band" id="anatomy"><div class="wrap">
+  <h2>1 解剖與生物力學 Biomechanics</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Stability of elbow joint（投影片 3）</h3>
+      <ul>
+        <li><b>關節囊</b>：在手肘<b>伸直</b>時提供穩定。</li>
+        <li><b>HU joint 的骨性結構</b>：coronoid process（尺骨的冠狀突，擋住往後脫位）。</li>
+        <li><b>Collateral ligaments</b>
+          <ul>
+            <li><b>Medial（UCL／MCL）</b>：<b>anterior</b>、posterior、transverse 三束；anterior bundle 在<b>屈曲 20°–120°</b> 時繃緊。</li>
+            <li><b>Lateral（RCL／LCL）</b>：radial collateral lig. 與 lateral ulnar collateral lig.（LUCL）。</li>
+          </ul>
+        </li>
+        <li><b>屈腕與旋前肌的近端纖維</b>：限制過度 valgus，<b>最主要是 flexor carpi ulnaris</b>。</li>
+      </ul>
+      <figure class="dgf"><svg class="dg" viewBox="0 0 560 190" role="img" aria-label="肘內側與外側韌帶示意">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ahf"/></marker></defs>
+<g><text x="130" y="18" class="lb" text-anchor="middle">內側 Medial</text>
+<path d="M30 60 L120 60 Q150 60 150 85 Q150 105 125 108 L30 108 Z" class="bone"/><text x="60" y="88" class="lb sm">humerus</text>
+<path d="M150 112 L250 120 L250 140 L146 132 Z" class="bone"/><text x="200" y="152" class="lb sm">ulna</text>
+<circle cx="132" cy="90" r="9" class="bone"/><text x="118" y="44" class="lb sm">內上髁</text><line x1="128" y1="48" x2="132" y2="80" class="ld"/>
+<g class="ligs"><path d="M134 96 L176 120"/><path d="M128 100 L150 132"/><path d="M160 128 L196 124"/></g>
+<text x="182" y="104" class="lb lig-t">anterior</text><text x="104" y="160" class="lb lig-t">posterior</text><text x="206" y="112" class="lb sm">transverse</text>
+</g>
+<g transform="translate(290,0)"><text x="130" y="18" class="lb" text-anchor="middle">外側 Lateral</text>
+<path d="M30 60 L120 60 Q150 60 150 85 Q150 105 125 108 L30 108 Z" class="bone"/><text x="60" y="88" class="lb sm">humerus</text>
+<rect x="152" y="96" width="100" height="18" rx="6" class="bone"/><text x="200" y="92" class="lb sm">radius</text>
+<path d="M146 118 L250 126 L250 144 L142 138 Z" class="bone"/><text x="200" y="160" class="lb sm">ulna</text>
+<ellipse cx="166" cy="105" rx="12" ry="14" class="lesion" style="stroke:#139aa3;stroke-dasharray:none;stroke-width:5"/><text x="168" y="186" class="lb lig-t">annular lig.</text><line x1="170" y1="174" x2="166" y2="120" class="ld"/>
+<g class="ligs"><path d="M136 92 L160 104"/><path d="M134 98 Q150 128 176 136"/></g>
+<text x="40" y="132" class="lb lig-t">radial collateral</text><text x="40" y="148" class="lb lig-t">LUCL</text>
+</g>
+</svg><figcaption>示意圖（不是比例）。MCL 的 <b>anterior bundle</b> 是抵抗 valgus 的主力；外側的 LUCL 斷了，橈骨頭會往後外側滑（PLRI）。</figcaption></figure>
+    </div>
+    <div class="card">
+      <h3>Kinematics（投影片 4）</h3>
+      <ul>
+        <li><b>Flexion／extension</b>：不是單純的 hinge（屈伸時尺骨會一點點旋轉）。</li>
+        <li><b>Olecranon 的排列</b>
+          <ul><li><b>伸直</b>：olecranon 和內、外上髁成<b>一直線</b>，尺骨輕微 pronated。</li>
+          <li><b>屈曲</b>：三點成<b>等腰三角形</b>（triangle sign），尺骨輕微 supinated。</li></ul></li>
+        <li><b>Carrying angle</b>：正常約 <b>5°–25°</b>；<b>女 &gt; 男</b>、<b>慣用側 &gt; 非慣用側</b>。
+          <ul><li><b>Cubitus valgus</b>（角度變大）：職業棒球投手。</li><li><b>Cubitus varus</b>（gunstock deformity，槍托畸形）。</li></ul></li>
+      </ul>
+      <figure class="dgf"><svg class="dg" viewBox="0 0 560 210" role="img" aria-label="Carrying angle 與 triangle sign">
+<g><text x="90" y="16" class="lb" text-anchor="middle">Carrying angle</text>
+<line x1="90" y1="26" x2="90" y2="110" class="bonel thick2"/><line x1="90" y1="110" x2="118" y2="196" class="bonel thick2"/>
+<line x1="90" y1="110" x2="90" y2="196" class="ld" stroke-dasharray="4 4"/>
+<path d="M90 160 A50 50 0 0 0 106 158" class="ri"/><text x="102" y="178" class="lb ri-t">5°–25°</text>
+<text x="20" y="200" class="lb sm">（前面觀，手掌朝前）</text></g>
+<g transform="translate(190,0)"><text x="80" y="16" class="lb" text-anchor="middle">Cubitus valgus</text>
+<line x1="80" y1="26" x2="80" y2="110" class="bonel"/><line x1="80" y1="110" x2="128" y2="190" class="bonel"/><text x="40" y="206" class="lb sm">角度變大（投手）</text></g>
+<g transform="translate(300,0)"><text x="70" y="16" class="lb" text-anchor="middle">Cubitus varus</text>
+<line x1="70" y1="26" x2="70" y2="110" class="bonel"/><line x1="70" y1="110" x2="58" y2="190" class="bonel"/><text x="20" y="206" class="lb sm">gunstock deformity</text></g>
+<g transform="translate(420,0)"><text x="65" y="16" class="lb" text-anchor="middle">Triangle sign（後面觀）</text>
+<circle cx="25" cy="60" r="7" class="jt j1"/><circle cx="65" cy="60" r="7" class="jt j2"/><circle cx="105" cy="60" r="7" class="jt j1"/><line x1="25" y1="60" x2="105" y2="60" class="ld"/>
+<text x="65" y="86" class="lb sm" text-anchor="middle">伸直：一直線</text>
+<circle cx="25" cy="120" r="7" class="jt j1"/><circle cx="65" cy="168" r="7" class="jt j2"/><circle cx="105" cy="120" r="7" class="jt j1"/><path d="M25 120 L105 120 L65 168 Z" class="ld" fill="none"/>
+<text x="65" y="196" class="lb sm" text-anchor="middle">屈曲：等腰三角形</text></g>
+</svg><figcaption>藍綠點＝內、外上髁；橘點＝olecranon。骨折或脫位時三角形會變形。</figcaption></figure>
+    </div>
+  </div>
+  <div class="grid2 mt">
+    <div class="card">
+      <h3>Proximal RU joint（投影片 5）</h3>
+      <ul>
+        <li><b>Stability</b>：<b>annular lig.</b>（包住橈骨頭，佔關節的五分之四）、quadrate lig.、interosseous membrane、oblique cord。</li>
+        <li><b>Kinematics</b>：supination／pronation（橈骨繞著尺骨轉）。</li>
+      </ul>
+      <div class="eli"><p class="eli-h">白話說</p><p>Annular lig. 像一個套環，把橈骨頭套在尺骨旁邊。小朋友（1–4 歲）手被大人突然往上拉，橈骨頭會從套環滑出一點 → <b>pulled elbow</b>（radial head subluxation），用 HR compression 復位。</p></div>
+    </div>
+    <div class="card">
+      <h3>關節位置與 capsular pattern <span class="supp">課本補充</span></h3>
+      <table class="stack mini">
+        <thead><tr><th>關節</th><th>Resting</th><th>Close packed</th><th>Capsular pattern</th></tr></thead>
+        <tbody>
+          <tr><td>HU</td><td>70° 屈曲、10° supination</td><td>伸直</td><td><b>屈曲 &gt; 伸直</b></td></tr>
+          <tr><td>HR</td><td>完全伸直＋完全 supination</td><td>90° 屈曲、5° supination</td><td>屈 &gt; 伸 &gt; sup = pron</td></tr>
+          <tr><td>Proximal RU</td><td>70° 屈曲、35° supination</td><td>5° supination</td><td>Sup 與 pron 一樣受限</td></tr>
+        </tbody>
+      </table>
+      <p class="mini">關節積水時手肘會停在 <b>resting position（約 70° 屈曲）</b>，因為這時關節囊空間最大、最不痛。</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 2 EXAM ============ -->
+<section class="band alt" id="exam"><div class="wrap">
+  <h2>2 評估 Examinations</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>History taking (I)（投影片 7）</h3>
+      <ul>
+        <li><b>年齡</b>：約 35 歲 → tennis elbow；1–4 歲 → radial head 脫位（pulled elbow）。</li>
+        <li><b>全身性疾病</b>：RA、痛風。</li>
+        <li><b>過去受傷</b>：小時候骨折 → HU、HR 關節退化。</li>
+        <li><b>受傷機轉</b>：跌倒；valgus 過載 → ① MCL 被拉 ② 內上髁生長板受壓（pitcher's／little leaguer's elbow）③ RH joint 擠壓 ④ 骨刺、loose body。</li>
+        <li><b>投擲過度使用</b>要問：年齡、每天投幾球、球種（快速球、曲球）、投球動作。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>History taking (II)（投影片 8）</h3>
+      <ul>
+        <li><b>症狀的位置、性質、時間</b>
+          <ul>
+            <li>關節內問題：<b>catching、clicking、locking</b>（機械性症狀）。</li>
+            <li>頸椎轉移痛。</li>
+            <li><b>Elbow tendinopathy</b>：痛在內／外上髁，常轉移到 <b>C7</b> 節段。</li>
+            <li><b>Radial tunnel syndrome</b>：很像 tennis elbow，但<b>最痛點在外上髁遠端約 4 橫指</b>。</li>
+            <li><b>Wartenberg syndrome</b>：前臂遠端橈側痛＋手背橈側麻。</li>
+          </ul></li>
+        <li><b>和活動的關係</b>：拉（traction）、扭（torque）、推（compression）。
+          <ul>
+            <li>外側 tendinopathy：<b>抓握</b>（手指屈肌出力時，伸腕肌要收縮穩住手腕）。</li>
+            <li>內側 tendinopathy：重複屈腕、抓握。</li>
+            <li>Radial tunnel syndrome：伸肘＋前臂 pronation；阻抗 supination 與中指伸直會痛。</li>
+          </ul></li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2 mt">
+    <div class="card">
+      <h3>Objective：觀察（投影片 9）</h3>
+      <ul>
+        <li><b>骨頭與軟組織</b>：carrying angle（cubitus valgus／varus）；前後輪廓；肌肉肥大（投手慣用側前臂明顯較大）；triangle sign。</li>
+        <li><b>腫脹</b>
+          <ul>
+            <li><b>Olecranon bursitis</b>（student's elbow）：olecranon 滑囊局部腫，像鵝蛋（goose egg）。</li>
+            <li><b>關節積水</b>：腫在外側的三角形區域；手肘停在 resting position（約 70° 屈曲）。</li>
+          </ul></li>
+      </ul>
+      <h3 class="mt">功能性問卷（投影片 10）</h3>
+      <ul>
+        <li>DASH／臺灣中文版上肢功能問卷；QuickDASH（簡短版）</li>
+        <li>Mayo Elbow Performance Score</li>
+        <li>ASES-E（American Shoulder and Elbow Surgeons—Elbow）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Assessment：STTT（實作課投影片 2）</h3>
+      <ul>
+        <li><b>Active movements（坐姿）</b>：elbow、forearm、wrist。
+          <ul>
+            <li>伸直 <b>10° 過伸</b>：兩側一樣、沒有外傷史就算正常。</li>
+            <li>排除骨折：做 elbow flex／ext tests。</li>
+          </ul></li>
+        <li><b>Passive movements</b>：elbow、forearm、wrist。
+          <ul><li>Supination：<b>tissue stretch</b>；Pronation：tissue stretch（瘦的人可能 <b>bone-to-bone</b>）。</li></ul></li>
+        <li><b>Resisted isometric movements</b>
+          <ul><li><b>Popeye sign</b>：biceps 肌腱斷裂（肌腹往上縮成一團）。</li><li>Bicipital aponeurosis flex test。<button class="chip" data-test="bicapo">看動畫</button></li></ul></li>
+      </ul>
+      <p class="mini"><b>正常 AROM</b> <span class="supp">課本補充</span>：屈曲 140°–150°、伸直 0°（可到 10° 過伸）、supination 90°、pronation 80°–90°。前臂旋轉其實只有約 75° 在前臂關節，剩下約 15° 來自手腕。<b>伸直受限是關節內病變很敏感的指標</b>（受傷後第一個失去、恢復時第一個回來）。</p>
+      <p class="mini"><b>End feel</b> <span class="supp">課本補充</span>：屈曲 tissue approximation（瘦的人 bone-to-bone）、伸直 bone-to-bone、supination／pronation tissue stretch。</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 3 LESIONS ============ -->
+<section class="band" id="lesions"><div class="wrap">
+  <h2>3 常見疾病 Common lesions</h2>
+  <div class="tabs scroll" id="dztabs" role="tablist"></div>
+  <div id="dzwrap">
+
+  <article class="dz" id="dz-epi">
+    <h3>Tendinopathy（epicondylitis／epicondylosis）</h3>
+    <div class="grid2">
+      <div>
+        <h4>常見位置與機轉（投影片 12）</h4>
+        <ul>
+          <li><b>Lateral epicondylitis（tennis elbow）</b>：common wrist extensor origin，特別是 <b>ECRB</b>。</li>
+          <li><b>Medial epicondylitis（golfer's elbow）</b>：common wrist flexor &amp; pronator origin，特別是 <b>pronator teres、FCR</b>。</li>
+          <li>多在<b>慣用側</b>。</li>
+          <li>機轉：重複微創傷，伸腕肌（ECRB 等）或屈腕肌<b>離心與向心過載</b>。</li>
+        </ul>
+        <h4>臨床表現（投影片 13）</h4>
+        <ul>
+          <li>手腕、手大量活動後，手肘附近漸進性疼痛；肌肉<b>被拉長或阻抗收縮</b>時痛。</li>
+          <li>上髁局部壓痛，偶爾轉移到前臂。</li>
+          <li>肌力與耐力下降；握力因痛下降（tennis elbow 在<b>手肘伸直</b>時特別明顯）。</li>
+          <li>功能受限：無法打球拍類運動、投擲、高爾夫；重複的前臂／手腕工作有困難。</li>
+          <li>Special tests：Cozen's、Mill's（也拉到 radial n.）、Maudsley's；golfer's elbow test。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tennis elbow 的介入（投影片 14）</h4>
+        <ul>
+          <li><b>活動調整</b>：中度激躁的網球選手短期內 ✓ 正拍、正拍截擊；✗ 反拍、發球。技術錯誤：正拍為了上旋過度 pronation、發球時手腕過度快速屈曲。</li>
+          <li><b>症狀調控</b>；<b>漸進負荷</b>（VAS &lt; 5）。</li>
+          <li><b>Counterforce brace</b>：立即減輕活動時的症狀。</li>
+          <li><b>衛教</b>：central sensitization（工作相關症狀特別有幫助）；說明 <b>hurt ≠ harm</b>、自然恢復的過程。</li>
+          <li><b>伸腕肌伸展</b>：改善延展性；可改變橈偏／尺偏角度。<button class="chip" data-test="wexstr">看動畫</button></li>
+          <li><b>神經肌肉控制運動</b>：palm-slide exercise（減少輔助肌代償）。</li>
+          <li>器械輔助軟組織鬆動、深層橫向按摩。</li>
+          <li><b>Mobilization</b>：varus／valgus tilts；<b>lateral elbow MWM</b>（改善不痛的握力）。<button class="chip" data-test="mwm">看動畫</button></li>
+        </ul>
+        <h4>預後（投影片 15）</h4>
+        <ul>
+          <li>大部分<b>一年內</b>完全、持續緩解；<b>6–12 個月</b>沒改善 → 轉介。</li>
+          <li>類固醇注射：短期可能減輕症狀，<b>長期可能有害</b>。</li>
+          <li>PRP 注射、關節鏡 ECRB 清創：結果一致為正向。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="chips" data-dz="epi"></div>
+  </article>
+
+  <article class="dz" id="dz-nerve">
+    <h3>Neural entrapment（tunnel syndrome／neuritis）</h3>
+    <p>（投影片 16）手肘附近三條神經：<b>ulnar n.</b>（cubital tunnel）、<b>median n.</b>、<b>radial n.</b>（運動支 PIN、感覺支 RSN，RSN 從 brachioradialis 肌腱下方穿出）。<b>Double-crush</b>：同一條神經不只一個地方被壓（例如頸椎＋手肘）。</p>
+    <figure class="dgf"><svg class="dg" viewBox="0 0 640 230" role="img" aria-label="手肘附近神經壓迫位置">
+<path d="M40 30 L40 120 Q40 140 60 150 L300 200" class="bonel thick2 faint2"/>
+<text x="54" y="26" class="lb sm">上臂</text><text x="230" y="214" class="lb sm">前臂 → 手</text>
+<path d="M20 40 Q30 90 48 120 Q120 150 200 160 Q260 168 300 186" fill="none" stroke="#e0a030" stroke-width="4"/>
+<circle cx="26" cy="64" r="9" class="jt j2"/><text x="26" y="68" class="jn">1</text>
+<circle cx="92" cy="140" r="9" class="jt j2"/><text x="92" y="144" class="jn">2</text>
+<circle cx="140" cy="150" r="9" class="jt j2"/><text x="140" y="154" class="jn">3</text>
+<circle cx="268" cy="174" r="9" class="jt j2"/><text x="268" y="178" class="jn">4</text>
+<g transform="translate(330,0)">
+<text x="0" y="24" class="lb" style="fill:#c97f00">Radial n.</text>
+<text x="0" y="46" class="lb sm">1 Spiral groove → Saturday night palsy（垂腕）</text>
+<text x="0" y="66" class="lb sm">2 Radial tunnel（橈骨頭前、ECRB 筋膜）</text>
+<text x="0" y="86" class="lb sm">3 Arcade of Frohse（supinator）→ PIN syndrome</text>
+<text x="0" y="106" class="lb sm">4 前臂遠端 RSN → Wartenberg syndrome</text>
+<text x="0" y="136" class="lb" style="fill:#5b6ee1">Median n.</text>
+<text x="0" y="156" class="lb sm">Pronator teres 兩頭之間 → pronator teres syndrome、AIN</text>
+<text x="0" y="186" class="lb" style="fill:#0b6b73">Ulnar n.</text>
+<text x="0" y="206" class="lb sm">Cubital tunnel（伸肘寬、屈肘窄）→ 最常見</text>
+</g></svg><figcaption>示意圖，位置是相對順序，不是精確解剖。</figcaption></figure>
+    <div class="grid2">
+      <div>
+        <h4>Ulnar n. entrapment（投影片 17–18）</h4>
+        <ul>
+          <li><b>手肘最常見</b>的神經壓迫；在 <b>cubital tunnel</b> 被壓。</li>
+          <li>受壓力與張力：cubital tunnel <b>伸肘時寬、屈肘時窄</b>；手肘骨折或脫位後。</li>
+          <li>危險因子：男性、重複屈肘、手肘直接受壓、<b>cubitus valgus 增加</b>。</li>
+          <li>臨床：神經分布區痛或麻，可能往上傳到手肘甚至肩膀；手笨拙；無力、感覺過敏或麻、抽筋；<b>手指交叉困難</b>、捏／握力下降（interossei 無力）；活動後或休息時鈍痛；重複工作容易累。</li>
+          <li>加重：重複屈伸；<b>肩 ABD＋肘屈＋腕伸</b>（cubital tunnel 壓力最大，神經內壓可達正常 6 倍）。</li>
+          <li>Tests：Wadsworth elbow flexion test、Tinel's sign。</li>
+        </ul>
+        <h4>Median n. entrapment（投影片 23–24）</h4>
+        <ul>
+          <li><b>Pronator teres syndrome</b>：median n. 從 lacertus fibrosus 下方、pronator teres 兩頭之間穿過。職業勞損（提購物袋、彈吉他、放導管）。Pronator teres 本身正常，其他 median n. 支配肌受影響；前臂近端掌側痠痛（疲累、沉重）、median 分布麻。重複肘部動作加重；<b>像 carpal tunnel，但不受手腕姿勢影響</b>。Test：pronator compression test。</li>
+          <li><b>Anterior interosseous syndrome</b>：AIN 是<b>純運動</b>分支。直接外傷、前臂骨折、肘窩注射或抽血、FDS／FDP 相關纖維帶；發作前有用力出力。臨床：<b>pinch deformity</b>（食指和拇指屈肌麻痺）、AIN 支配肌無力、理論上<b>沒有感覺症狀</b>。Test：pinch grip。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Radial n.（投影片 19–22）</h4>
+        <ul>
+          <li><b>Saturday night palsy</b>：手臂掛在椅子扶手上睡著；壓在 <b>spiral（radial）groove</b>。</li>
+          <li><b>Radial tunnel syndrome</b>：壓迫點在橈骨頭前方、ECRB 與其筋膜之間、supinator 內與遠端的纖維增厚（<b>Arcade of Frohse</b>）。前臂近端前外側（橈骨頸附近）痛；<b>阻抗 supination 痛</b>；非常像 tennis elbow；常見於需要重複伸肘或前臂旋轉的工作。</li>
+          <li><b>PIN syndrome</b>：運動支。手腕和手指伸肌無力或麻痺；<b>ECU 麻痺 → 手腕往橈側偏</b>；痛可能有，但通常不是主要症狀。</li>
+          <li><b>Wartenberg syndrome</b>：RSN（感覺支）；外傷、太緊的石膏、局部腫脹。前臂遠端橈側痛＋手背橈側麻；RSN 上 Tinel (+)、局部壓痛；理學檢查很像 <b>de Quervain tenosynovitis</b>。</li>
+        </ul>
+        <h4>處理（投影片 39）</h4>
+        <ul><li>症狀控制；副木擺位與保護（例如限制屈肘的夜間副木）；<b>神經鬆動術</b>；通道減壓（軟組織放鬆，必要時手術釋放）；適當的肌力訓練。</li></ul>
+      </div>
+    </div>
+    <div class="chips" data-dz="nerve"></div>
+  </article>
+
+  <article class="dz" id="dz-throw">
+    <h3>Throwing injuries of the elbow</h3>
+    <div class="grid2">
+      <div>
+        <h4>受傷類型（投影片 25）</h4>
+        <ul>
+          <li><b>急性</b>：肌肉拉傷、MCL 扭傷、內上髁撕脫骨折。</li>
+          <li><b>慢性</b>：<b>屈曲攣縮</b>（50% 職業投手）；骨病變（loose bodies、olecranon 周圍骨刺、traction spurs）；反覆小牽拉或慢性結痂造成 <b>ulnar n. neuritis</b>；olecranon 疲勞骨折。</li>
+        </ul>
+        <p class="mini">投擲動作：wind-up → early cocking → late cocking（最大 ER）→ acceleration → deceleration → follow-through。Late cocking 到 acceleration 時手肘承受最大的 valgus。</p>
+      </div>
+      <div>
+        <h4>Little leaguer's elbow</h4>
+        <ul>
+          <li>反覆投球造成<b>內上髁生長板</b>的骨骺炎。</li>
+          <li>投<b>曲球和其他變化球</b>（手腕要更用力 pronation）風險更高。</li>
+          <li>現在泛指<b>骨骼未成熟</b>投手所有投球造成的應力變化。</li>
+          <li>臨床：痛、壓痛，<b>伸直不完全</b>。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="chips" data-dz="throw"></div>
+  </article>
+
+  <article class="dz" id="dz-inst">
+    <h3>Elbow dislocation and instability</h3>
+    <p>（投影片 26）常見類型：脫位、MCL 扭傷與 valgus instability、<b>PLRI</b>。原因：外傷、過度使用、骨發育不良、Ehlers-Danlos syndrome、RA、手術後。單獨 RCL 扭傷遠少於尺側受傷；常見機轉是 <b>FOOSH</b>。</p>
+    <div class="grid2">
+      <div>
+        <h4>Elbow dislocation（投影片 27）</h4>
+        <ul>
+          <li><b>全身第 2 常脫位</b>的關節；常合併骨折、韌帶斷裂、神經血管損傷。</li>
+          <li>處理：復位；復位後沒有不穩 → <b>第一週</b>就可以開始復健（hinged brace 內做 AAROM）。</li>
+          <li><b>脫位後僵硬</b>是保守治療最常見的併發症；必要時轉介手術。</li>
+        </ul>
+        <h4>MCL sprain &amp; valgus instability（投影片 28–30）</h4>
+        <ul>
+          <li>MCL（特別是 <b>anterior bundle</b>）受傷；棒壘球、標槍、水球、網球、高爾夫、摔角、美式足球四分衛。</li>
+          <li>病史：過頭投擲時肘內側急性痛，可能有「啵」一聲；或漸進性內側痛，合併準度、耐力、球速下降；手肘緊。</li>
+          <li>相關問題：valgus 增加 → <b>ulnar n.</b> 被拉；外側被擠 → <b>capitellum OCD</b>；後方剪力 → 後方痛、骨刺。</li>
+          <li>嚴重度：扭傷（痛、不鬆）、部分撕裂（痛＋輕微鬆，年輕運動員）、完全斷裂（明顯鬆）。</li>
+          <li>PE：MCL 壓痛；常有屈曲攣縮與明顯 <b>GIRD</b>；屈腕旋前肌無力或耐力差；握力弱（ulnar n.）；檢查上肢感覺。</li>
+          <li>介入：保守治療 3–6 個月失敗才考慮手術；PRP 可能有幫助；業餘選手可能不需手術（內側不穩不太影響日常和大部分運動）。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Posterolateral rotatory instability（投影片 31）</h4>
+        <ul>
+          <li>RCL 斷裂，橈骨頭往後外側半脫位（可能合併關節囊受傷）。</li>
+          <li><b>最常見的慢性手肘不穩</b>；機轉：FOOSH 合併 <b>varus 與 supination</b>。</li>
+          <li><b>Terrible triad</b>：手肘脫位＋LCL 斷裂＋radial head 與 coronoid 骨折。</li>
+          <li>機械性症狀：clunking、clicking、不穩感；肘外側痛、壓痛（特別是 RCL）；<b>通常不會失去 ROM 或握力</b>。</li>
+          <li>Tests：PL rotary drawer、chair push-up、push-up。</li>
+          <li>保守治療很少有效 → 轉介；手術修補或重建；<b>術後復發可達 25%</b>。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="chips" data-dz="inst"></div>
+  </article>
+
+  <article class="dz" id="dz-plica">
+    <h3>Elbow synovial fold syndrome（plica）</h3>
+    <div class="grid2">
+      <div>
+        <h4>Radiohumeral synovial fold（投影片 32）</h4>
+        <ul>
+          <li>由關節囊組織形成，位在 annular lig. 的近端邊緣；分 4 部分：anterior、lateral、posterolateral、lateral olecranon。</li>
+          <li>組織學：半月板樣的三角形結構；纖維脂肪組織、中度血管；周邊有神經末梢（所以會痛）。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Synovial fold syndrome（投影片 33–34）</h4>
+        <ul>
+          <li>機轉：直接撞擊；重複微創傷與過載（重複屈伸：投擲、高爾夫）；扭轉力拉到 plica；發炎反應。</li>
+          <li>臨床：肘外側痛（先於 locking、catching 出現）；<b>屈曲 90°–110° 時 snapping</b>；伸直受限（olecranon impingement）。</li>
+          <li>Tests：plica 問題或 radiocapitellar chondromalacia → extension-supination plica test；anterior radiocapitellar plica → flexion-pronation plica test；可能有 loose body → radiohumeral joint plica compression test。</li>
+          <li>介入：休息、NSAIDs；保守治療失敗 → 關節鏡。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="chips" data-dz="plica"></div>
+  </article>
+
+  <article class="dz" id="dz-rupt">
+    <h3>肌腱斷裂（distal biceps／triceps）</h3>
+    <ul>
+      <li><b>Popeye sign</b>：biceps 肌腱斷裂，肌腹往上縮成一團（實作課投影片 2）。</li>
+      <li><b>Distal biceps</b> 斷裂（3° strain）時，bicipital aponeurosis 可能還完整，病人還能屈肘，所以要用 bicipital aponeurosis flex test 摸。</li>
+      <li><b>Triceps</b>：triceps squeeze test，痛＝部分撕裂；完全不動（或動了不痛）＝完全斷裂。</li>
+    </ul>
+    <div class="chips" data-dz="rupt"></div>
+  </article>
+  </div>
+</div></section>
+
+<!-- ============ 4 DDX ============ -->
+<section class="band alt" id="ddx"><div class="wrap">
+  <h2>4 鑑別診斷 Differential diagnosis</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>症狀位置（投影片 36）</h3>
+      <figure class="dgf"><svg class="dg" viewBox="0 0 560 250" role="img" aria-label="肘部症狀位置與可能診斷">
+<g><text x="120" y="18" class="lb" text-anchor="middle">前面觀（右手、手掌朝前）</text>
+<path d="M120 30 L120 120 L135 230" class="bonel thick2 faint2"/>
+<ellipse cx="95" cy="122" rx="26" ry="34" fill="#9b59b6" opacity=".25" stroke="#9b59b6" stroke-width="2"/><text x="20" y="80" class="lb" style="fill:#7d3c98">外側</text>
+<ellipse cx="122" cy="122" rx="18" ry="30" fill="#e46a5e" opacity=".25" stroke="#e46a5e" stroke-width="2"/><text x="108" y="176" class="lb" style="fill:#c0392b">前方</text>
+<ellipse cx="150" cy="124" rx="24" ry="32" fill="#2e86c1" opacity=".22" stroke="#2e86c1" stroke-width="2"/><text x="182" y="80" class="lb" style="fill:#1f6aa5">內側</text></g>
+<g transform="translate(280,0)"><text x="120" y="18" class="lb" text-anchor="middle">後面觀</text>
+<path d="M120 30 L120 120 L110 230" class="bonel thick2 faint2"/>
+<ellipse cx="120" cy="70" rx="22" ry="40" fill="#27ae60" opacity=".22" stroke="#27ae60" stroke-width="2"/><text x="150" y="62" class="lb" style="fill:#1e8449">triceps</text>
+<circle cx="120" cy="124" r="16" fill="#e46a5e" opacity=".25" stroke="#e46a5e" stroke-width="2"/><text x="146" y="128" class="lb" style="fill:#c0392b">olecranon</text>
+<circle cx="120" cy="124" r="7" fill="#2e86c1" opacity=".35"/></g>
+</svg></figure>
+      <table class="stack mini">
+        <thead><tr><th>位置</th><th>可能的診斷</th></tr></thead>
+        <tbody>
+          <tr><td>外側</td><td>Lateral epicondylalgia、PLRI、osteochondritis dissecans、internal derangement、elbow synovial fold syndrome</td></tr>
+          <tr><td>前方</td><td>Biceps pathology、pronator pathology、capsular stiffness</td></tr>
+          <tr><td>內側</td><td>UCL sprain／valgus instability、medial epicondylalgia、flexor-pronator syndrome、medial apophysitis</td></tr>
+          <tr><td>後方</td><td>Triceps pathology、olecranon bursitis、osteoarthritis</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>主訴 → 鑑別（投影片 37）</h3>
+      <table class="stack mini">
+        <thead><tr><th>主訴</th><th>鑑別診斷</th></tr></thead>
+        <tbody>
+          <tr><td>僵硬 stiffness</td><td>Osteoarthritis；固定後（post immobilization）</td></tr>
+          <tr><td>無力 weakness</td><td>Strain；tendon rupture；epicondylalgia；周邊神經壓迫</td></tr>
+          <tr><td>不穩 instability</td><td>Instability／ligament sprain</td></tr>
+          <tr><td>Clicking、locking、catching</td><td>Osteoarthritis；internal derangement；instability</td></tr>
+          <tr><td>麻 paresthesias</td><td>頸椎問題；thoracic outlet syndrome；周邊神經壓迫</td></tr>
+        </tbody>
+      </table>
+      <div class="eli"><p class="eli-h">白話說：外側痛三選一</p><ul><li>壓痛在<b>外上髁本身</b>、阻抗伸腕痛 → tennis elbow。</li><li>壓痛在外上髁<b>遠端約 4 橫指</b>、阻抗 supination 痛 → radial tunnel syndrome。</li><li><b>clunk、不穩</b>、撐起身體會怕 → PLRI。</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 5 REASON ============ -->
+<section class="band" id="reason"><div class="wrap">
+  <h2>5 臨床推理：懷疑某個疾病時，要做什麼？</h2>
+  <p class="lede2">選一個你懷疑的診斷，看病史線索、理學檢查會看到什麼、該做哪些 special tests（以及為什麼），最後產生 SOAP 的 O 範本。</p>
+  <div class="rsn">
+    <div class="rlist" id="rlist" role="tablist"></div>
+    <div class="msel rmsel"><select id="rsel" aria-label="選擇懷疑的診斷"></select></div>
+    <div class="rpanel" id="rpanel" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<!-- ============ 6 TREATMENT ============ -->
+<section class="band alt" id="tx"><div class="wrap">
+  <h2>6 治療 Specified management</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>關節鬆動（投影片 40–42）</h3>
+      <ul>
+        <li><b>HR distraction</b>：增加 HR joint 活動度、處理 pushed elbow（橈骨往近端移位）。病人仰躺或坐，手臂放在床上；PT 站在病人髖部和上肢之間，上方的手穩定肱骨，下方的手握橈骨遠端（<b>不要握到尺骨</b>），把橈骨往遠端拉。<button class="chip" data-test="hrdist">看動畫</button></li>
+        <li><b>HR compression</b>：復位 <b>pulled elbow</b>。一手從後方穩定手肘（仰躺時墊在肘下），另一手 thenar 頂住病人 thenar（拇指互扣）；<b>同時</b>伸腕、推 thenar、沿橈骨長軸擠壓並 supination。<button class="chip" data-test="hrcomp">看動畫</button></li>
+        <li><b>RU joint tracking：MWM</b>（Fig 18.6）：(A) 對近端前臂 lateral glide 並主動伸腕；(B) 擠球；(C) 用彈力帶自己做。<button class="chip" data-test="mwm">看動畫</button></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>伸展（投影片 43）</h3>
+      <ul>
+        <li><b>L3D stretch</b>（low load–long duration）：也叫 collagen creep 或 plastic flow stretch；用輕重量長時間拉，改善屈曲攣縮。<button class="chip" data-test="l3d">看動畫</button></li>
+        <li><b>Biceps</b>（Fig 18.7）：仰躺手垂床邊，或站姿肩伸直＋肘伸直＋前臂 pronation，連長頭一起拉。<button class="chip" data-test="bicstr">看動畫</button></li>
+        <li><b>Triceps</b>（Fig 18.8）：肩完全屈曲＋肘完全屈曲，另一手拉手肘。<button class="chip" data-test="tristr">看動畫</button></li>
+        <li><b>Forearm supination</b>（Fig 18.9）：前臂放桌上或身側，<b>手肘維持屈曲</b>避免肩旋轉代償，力量施在<b>橈骨</b>，不是手。<button class="chip" data-test="supstr">看動畫</button></li>
+        <li><b>Wrist extensors</b>（Fig 18.10）：手肘伸直、前臂 pronation、手腕屈曲。<button class="chip" data-test="wexstr">看動畫</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2 mt">
+    <div class="card">
+      <h3>肌力（投影片 44）</h3>
+      <ul>
+        <li><b>阻抗屈肘</b>（Fig 18.11）：從 biceps 被拉長的姿勢開始。</li>
+        <li><b>阻抗伸肘</b>（Fig 18.12）：從 triceps 長頭被拉長（手臂舉過頭）開始。<button class="chip" data-test="triext">看動畫</button></li>
+        <li><b>不對稱重量棒</b>（Fig 18.13）：強化 pronation／supination；握的位置離重量越遠越重。<button class="chip" data-test="prosup">看動畫</button></li>
+        <li><b>伸腕肌</b>：彈力帶（不用握，Fig 18.14）或手持啞鈴（Fig 18.15）。<button class="chip" data-test="wexdb">看動畫</button></li>
+        <li><b>Wrist roller</b>（Fig 18.16）：強化握力與伸腕肌；手肘屈曲或前臂 supination 可加強屈肘肌或內上髁肌群。<button class="chip" data-test="roller">看動畫</button></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Thrower's Ten program（投影片 45）</h3>
+      <p>一系列投擲專項運動，強化前臂、手肘、肩、肩胛肌與軀幹；用於預防受傷與手肘復健。</p>
+      <ul class="mini">
+        <li>Diagonal pattern D2 extension／flexion</li>
+        <li>ER／IR at 0° 與 90° ABD</li>
+        <li>Shoulder ABD to 90°；Scaption</li>
+        <li>Prone horizontal ABD（neutral、full ER at 100° ABD）</li>
+        <li>Press-up（坐在椅子或桌上）</li>
+        <li>Prone rowing；scapular retraction</li>
+        <li>Push-ups</li>
+        <li>Elbow flex／ext</li>
+        <li>Wrist flex／ext／supination／pronation</li>
+      </ul>
+      <p class="mini">肩的部分可以到 <a href="shoulder.html#tests">肩關節頁</a> 看 ER／IR、scaption、prone row 等動畫。</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ TESTS ============ -->
+<section class="band testband" id="tests"><div class="wrap">
+  <p class="part">第二部分</p>
+  <h2 class="bigh">Special tests ＆ 治療動畫</h2>
+  <div class="gjump" id="gjump"></div>
+  <p class="lede2 legend"><span><i class="lg pt"></i>PT 的手</span><span><i class="lg ptA"></i>PT 施力</span><span><i class="lg patA"></i>病人用力</span><span><i class="lg pain"></i>疼痛／陽性</span><span><i class="lg trailL"></i>手的移動軌跡</span><span>受測的是病人的<b>右手</b>；上方可切換「插畫／骨架」</span></p>
+  <div class="player">
+    <aside class="list">
+      <input id="q" type="search" placeholder="搜尋測試或疾病…" aria-label="搜尋測試">
+      <div id="tlist"></div>
+    </aside>
+    <div class="stage">
+      <div class="msel"><select id="tsel" aria-label="選擇測試"></select></div>
+      <div class="stagehead">
+        <div class="tt"><p id="tg" class="tg"></p><h3 id="tn"></h3><p id="ta" class="ta"></p></div>
+        <div class="nav2"><button id="prevT" aria-label="上一個測試">‹ 上一個</button><button id="nextT" aria-label="下一個測試">下一個 ›</button></div>
+      </div>
+      <div class="stagebody">
+        <div class="fig dark">
+          <svg id="figSvg" role="img" aria-label="測試動作動畫"></svg>
+          <span id="posTag" class="posTag">陽性表現</span>
+          <div class="hud" id="hud"></div>
+          <div class="views" role="group" aria-label="視角"><button data-v="def">預設</button><button data-v="front">正面</button><button data-v="back">背面</button><button data-v="side">側面</button><button data-v="top">上方</button></div>
+          <p id="cap" class="cap" aria-live="polite"></p>
+        </div>
+        <ol class="phases" id="phases"></ol>
+      </div>
+      <div class="ctrl">
+        <button id="play" class="pbtn" aria-label="播放">▶</button>
+        <div class="track"><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="進度"><div id="marks" class="marks"></div></div>
+        <span id="clock" class="clock">0.0s</span>
+        <select id="spd" aria-label="速度"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+        <label class="loop"><input type="checkbox" id="loop" checked> 重播</label>
+      </div>
+      <div class="info3">
+        <div class="ic"><h4>步驟</h4><ol id="steps"></ol></div>
+        <div class="ic pos"><h4 id="signH">陽性表現（+）</h4><p id="sign"></p></div>
+        <div class="ic ind"><h4 id="indH">代表 Indication</h4><p id="ind"></p><p id="more" class="more"></p><p id="dzlinks" class="dzl"></p></div>
+      </div>
+      <div class="selfq" id="selfq"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ QUIZ ============ -->
+<section class="band" id="quiz"><div class="wrap">
+  <h2>7 小測驗</h2>
+  <h3>看動畫猜測試</h3>
+  <p class="lede2">動畫會循環播放，名稱、步驟說明和提示文字都藏起來了。看動作判斷是哪個測試。</p>
+  <div class="guess">
+    <div class="fig dark gstage">
+      <svg id="gSvg" role="img" aria-label="猜測試動畫"></svg>
+      <div class="views gviews" role="group" aria-label="視角"><button data-gv="def">預設</button><button data-gv="front">正面</button><button data-gv="back">背面</button><button data-gv="side">側面</button><button data-gv="top">上方</button></div>
+    </div>
+    <div class="gside">
+      <div class="qtop"><p class="qq">這是哪一個測試？</p><span id="gscore">答對 0／0</span></div>
+      <div id="gopts" class="opts"></div>
+      <p id="gex" class="qex"></p>
+      <div class="gctrl">
+        <button id="gplay" class="pbtn" aria-label="暫停">❚❚</button>
+        <input id="gscrub" type="range" min="0" max="1000" value="0" aria-label="進度">
+      </div>
+      <div class="gbot">
+        <label class="loop"><input type="checkbox" id="ghard" checked> 選項都用同一類測試（比較難）</label>
+        <button id="gnext" class="big">下一題 ›</button>
+      </div>
+    </div>
+  </div>
+  <h3 class="mt">文字題</h3>
+  <p class="lede2">隨機出題：一半是 special test，一半是正課觀念。</p>
+  <div class="qbox">
+    <div class="qtop"><button id="qnext" class="big">抽一題</button><span id="qscore">答對 0／0</span></div>
+    <div id="qarea"><p class="muted">按「抽一題」開始。</p></div>
+  </div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap"><p>內容整理自 UE2-1 PT for elbow、UE2-2 PT for elbow Practice（China Medical University 物治系），並對照 Magee &amp; Manske, <i>Orthopedic Physical Assessment</i> 7th ed. Ch.6；標「課本補充」的是投影片以外的課本內容。動畫角度為近似值，實際操作以老師示範為準。3D 骨骼模型：「Human skeleton」by <a href="https://sketchfab.com/aplanva">aplanva</a>（Sketchfab），授權 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；本站已將模型減面、依骨頭重新分組並重新上色。</p></div></footer>
+
+    <script>
+    const MJ = {"shR": [-0.1737, 1.4804, -0.0005], "shrR": 0.024, "elbR": [-0.4632, 1.4471, -0.0096], "radPR": [-0.4646, 1.4569, -0.0047], "ulnPR": [-0.4558, 1.4386, -0.0235], "radDR": [-0.6741, 1.4326, 0.0966], "ulnDR": [-0.6859, 1.4255, 0.0797], "wriR": [-0.68, 1.4291, 0.0882], "scInfR": [-0.0878, 1.3305, -0.0218], "scLatR": [-0.178, 1.5131, -0.0025], "scSupR": [-0.0611, 1.4959, -0.0422], "clMR": [-0.0206, 1.4984, 0.0976], "clLR": [-0.156, 1.529, 0.0499], "hipR": [-0.0974, 0.9723, 0.0465], "kneeR": [-0.1123, 0.5282, 0.136], "ankR": [-0.1461, 0.066, 0.0901], "toeR": [-0.1445, 0.0025, 0.2906], "shL": [0.1737, 1.4804, -0.0005], "shrL": 0.024, "elbL": [0.4632, 1.4471, -0.0096], "radPL": [0.4646, 1.4569, -0.0047], "ulnPL": [0.4558, 1.4386, -0.0235], "radDL": [0.6741, 1.4326, 0.0966], "ulnDL": [0.6859, 1.4255, 0.0797], "wriL": [0.68, 1.4291, 0.0882], "scInfL": [0.0878, 1.3305, -0.0218], "scLatL": [0.178, 1.5131, -0.0025], "scSupL": [0.0611, 1.4959, -0.0422], "clML": [0.0206, 1.4984, 0.0976], "clLL": [0.156, 1.529, 0.0499], "hipL": [0.0974, 0.9723, 0.0465], "kneeL": [0.1123, 0.5282, 0.136], "ankL": [0.1461, 0.066, 0.0901], "toeL": [0.1196, 0.0096, 0.2912]};
+
+const MJX = {"thumbR": [-0.7411, 1.4011, 0.1963], "palmR": [-0.7226, 1.4214, 0.123], "tipR": [-0.85, 1.4107, 0.1759], "thumbL": [0.7412, 1.4015, 0.196], "palmL": [0.7214, 1.4215, 0.1238], "tipL": [0.8496, 1.411, 0.1766], "head": [-0.0001, 1.6431, 0.1493], "scapFR": [-0.1102, 1.476, -0.0454], "scapFL": [0.1037, 1.4716, -0.0486]};
+
+const BODY = [[0.88, 0.1, 0.053, 0.063], [0.9, 0.109, 0.05, 0.074], [0.92, 0.127, 0.048, 0.076], [0.94, 0.137, 0.045, 0.079], [0.96, 0.141, 0.068, 0.102], [0.98, 0.153, 0.065, 0.105], [1.0, 0.154, 0.062, 0.108], [1.02, 0.154, 0.062, 0.108], [1.04, 0.154, 0.062, 0.108], [1.06, 0.154, 0.062, 0.108], [1.08, 0.154, 0.062, 0.108], [1.1, 0.154, 0.062, 0.108], [1.12, 0.154, 0.062, 0.108], [1.14, 0.152, 0.062, 0.108], [1.16, 0.152, 0.065, 0.105], [1.18, 0.147, 0.072, 0.098], [1.2, 0.149, 0.07, 0.102], [1.22, 0.149, 0.072, 0.113], [1.24, 0.152, 0.073, 0.117], [1.26, 0.152, 0.074, 0.12], [1.28, 0.155, 0.073, 0.121], [1.3, 0.155, 0.073, 0.121], [1.32, 0.155, 0.069, 0.124], [1.34, 0.155, 0.069, 0.124], [1.36, 0.155, 0.069, 0.124], [1.38, 0.155, 0.069, 0.124], [1.4, 0.159, 0.063, 0.13], [1.42, 0.166, 0.061, 0.128], [1.44, 0.185, 0.058, 0.125], [1.46, 0.185, 0.056, 0.123], [1.48, 0.185, 0.053, 0.119], [1.5, 0.185, 0.047, 0.114]];
+
+/* ---------- pseudo-3D geometric figure engine ---------- */
+const D2R = Math.PI / 180;
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const vlen = a => Math.hypot(a[0], a[1], a[2]);
+const norm = a => { const l = vlen(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+function rotv(v, k, a) {
+  const c = Math.cos(a), s = Math.sin(a), kv = cross(k, v), kd = dot(k, v);
+  return [v[0] * c + kv[0] * s + k[0] * kd * (1 - c), v[1] * c + kv[1] * s + k[1] * kd * (1 - c), v[2] * c + kv[2] * s + k[2] * kd * (1 - c)];
+}
+const DN = [0, -1, 0];
+const UA = 0.2916, FA = 0.2385;
+
+/* arm params: [plane, elevation, rotation(ER+), elbowFlex, forearm(0 sup,90 neutral,180 pron)] */
+const VVS = -1; // + = valgus (forearm away from midline)
+function armCanon(p) {
+  const [pl, el, ro, eb, su] = p;
+  const h = [Math.cos(pl * D2R), 0, Math.sin(pl * D2R)];
+  const k = norm(cross(DN, h));
+  const d = rotv(DN, k, el * D2R);
+  const f1 = rotv([0, 0, 1], k, el * D2R);
+  const f = rotv(f1, d, -ro * D2R);
+  const u = norm(add(mul(d, Math.cos(eb * D2R)), mul(f, Math.sin(eb * D2R))));
+  const e = norm(cross(d, f));
+  let t = rotv(mul(e, -1), u, su * D2R);
+  let uu = u;
+  if (p[7]) { const ax = norm(cross(d, e)); uu = rotv(u, ax, p[7] * D2R * VVS); t = rotv(t, ax, p[7] * D2R * VVS); }
+  const n = norm(cross(uu, t));
+  return { d, u: uu, t, n, e };
+}
+const mir = v => [-v[0], v[1], v[2]];
+
+/* ---------- body model (dimensions measured from the 3D skeleton) ---------- */
+const SHX = 0.1737, SHY = 1.4804, HIPY = 0.9723;
+const POST = {
+  stand: { hip: HIPY, sh: SHY }, sit: { hip: 0.53, sh: SHY - HIPY + 0.53 },
+  supine: { hip: HIPY, sh: SHY }, prone: { hip: HIPY, sh: SHY }, side: { hip: HIPY, sh: SHY }, sideR: { hip: HIPY, sh: SHY },
+  lean: { hip: HIPY, sh: SHY }, plank: { hip: HIPY, sh: SHY }
+};
+const TILT = { lean: { piv: [0, HIPY, 0], a: 72, legs: false }, plank: { piv: [0, 0, 0], a: 64, legs: true } };
+function tilt(q, cfg) {
+  const a = cfg.a * D2R, y = q[1] - cfg.piv[1], z = q[2] - cfg.piv[2];
+  return [q[0], cfg.piv[1] + y * Math.cos(a) - z * Math.sin(a), cfg.piv[2] + y * Math.sin(a) + z * Math.cos(a)];
+}
+/* trunk collider: body envelope (ellipse per height) measured from the skeleton mesh */
+function bodyAt(y) {
+  if (y < BODY[0][0] || y > 1.42) return null;
+  const i = Math.min(BODY.length - 2, Math.floor((y - BODY[0][0]) / 0.02)), A = BODY[i], B = BODY[i + 1], s = (y - A[0]) / 0.02;
+  return [A[1] + (B[1] - A[1]) * s, A[2] + (B[2] - A[2]) * s, A[3] + (B[3] - A[3]) * s];
+}
+const ZC = 0.07;
+function pushOut(p, off) {
+  const B = bodyAt(p[1] - off); if (!B) return null;
+  const [hw, zc, c] = B, x = p[0] / hw, z = (p[2] - zc) / c, r = Math.hypot(x, z);
+  if (r >= 1) return null;
+  if (r < 1e-3) return [0, 0, c * 1.04];
+  const k = 1.04 / r; return [p[0] * k - p[0], 0, zc + (p[2] - zc) * k - p[2]];
+}
+function collide(elb, wri, u, hip, shY) {
+  const off = hip - HIPY;
+  elb = elb.slice(); wri = wri.slice();
+  const pe = pushOut(elb, off); if (pe) elb = add(elb, pe);
+  for (let it = 0; it < 10; it++) {
+    const dir = norm(sub(wri, elb)); let hit = null;
+    for (const f of [1, 1.3, 1.6, 0.75, 0.5]) { const p = add(elb, mul(dir, FA * f)); const v = pushOut(p, off); if (v) { hit = mul(v, 1 / Math.max(0.5, f)); break; } }
+    if (!hit) break;
+    wri = add(elb, mul(norm(sub(add(wri, hit), elb)), FA));
+  }
+  const head = [0, shY + 0.163, 0.149], hv = sub(wri, head), hl = vlen(hv);
+  if (hl < 0.13) wri = add(head, mul(hv, 0.13 / (hl || 1)));
+  const nu = norm(sub(wri, elb));
+  return { elb, wri: add(elb, mul(nu, FA)), u: nu };
+}
+/* scapula triangle (lateral/acromial, superior angle, inferior angle) from the model, at "arm by side" */
+const UPREST = (90 - 30) * 0.38;
+const SCAP0 = (() => {
+  const P = [MJ.scLatL, MJ.scSupL, MJ.scInfL].map(p => [p[0], p[1] - SHY, p[2]]);
+  const c = mul(add(add(P[0], P[1]), P[2]), 1 / 3), a = -UPREST * D2R;
+  return { c, pts: P.map(p => { const x = p[0] - c[0], y = p[1] - c[1]; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a), p[2] - c[2]]; }) };
+})();
+function scapPts(side, sc, shY) {
+  sc = sc || {};
+  const up = (sc.up || 0) * D2R, c = SCAP0.c;
+  const cen = [c[0] + (sc.pro || 0), shY + c[1] + (sc.elev || 0), c[2] + (sc.pro || 0) * 0.4];
+  const pts = SCAP0.pts.map(([x, y, z], i) => {
+    const xr = x * Math.cos(up) - y * Math.sin(up), yr = x * Math.sin(up) + y * Math.cos(up);
+    const zw = i > 0 ? -(sc.wing || 0) * (i === 2 ? 1 : 0.6) : 0;
+    return [cen[0] + xr, cen[1] + yr, cen[2] + z + zw + (sc.tilt || 0) * (i === 2 ? 1 : -0.3)];
+  });
+  return side === 'R' ? pts.map(mir) : pts;
+}
+function skeleton(pose, posture) {
+  const P = POST[posture]; const S = {}; const shY = P.sh;
+  for (const side of ['R', 'L']) {
+    const pre = side === 'R' ? '' : 'L';
+    const ap = side === 'R' ? pose.R : pose.L, sc = side === 'R' ? pose.sc : pose.scL;
+    let { d, u, t, n, e } = armCanon(ap);
+    if (side === 'R') { d = mir(d); u = mir(u); t = mir(t); n = mir(n); e = mir(e); }
+    const lat = side === 'R' ? -1 : 1;
+    const base = [lat * SHX, shY + ((sc && sc.elev) || 0), (sc && sc.pro) ? sc.pro * 0.5 : 0];
+    const tr = side === 'R' ? (pose.tr || [0, 0, 0]) : [0, 0, 0];
+    const sh = add(base, tr);
+    let elb = add(sh, mul(d, UA)), wri = add(elb, mul(u, FA));
+    ({ elb, wri, u } = collide(elb, wri, u, P.hip, shY));
+    t = norm(sub(t, mul(u, dot(t, u)))); n = norm(sub(n, mul(u, dot(n, u))));
+    S[pre + 'nom'] = base; S[pre + 'sh'] = sh; S[pre + 'elb'] = elb; S[pre + 'wri'] = wri;
+    S[pre + 'hand'] = add(wri, mul(u, 0.07));
+    S[pre + 'thumb'] = add(add(wri, mul(u, 0.06)), mul(t, 0.045));
+    S[pre + 't'] = t; S[pre + 'n'] = n; S[pre + 'e'] = e; S[pre + 'd'] = d; S[pre + 'u'] = u;
+    S[pre + 'hum'] = add(sh, mul(d, UA * 0.5)); S[pre + 'hp'] = add(sh, mul(d, UA * 0.22)); S[pre + 'fa'] = add(elb, mul(u, FA * 0.45));
+    S[pre + 'acr'] = add(base, [lat * -0.005, 0.05, 0.035]);
+    S[pre + 'ant'] = add(sh, [lat * 0.01, 0.0, 0.06]);
+    S[pre + 'post'] = add(sh, [0, 0.0, -0.065]);
+    S[pre + 'clav'] = [lat * 0.09, shY + 0.035, 0.09];
+    const sp = scapPts(side, sc, shY);
+    S[pre + 'scap'] = sp; S[pre + 'scapS'] = sp[1]; S[pre + 'scapI'] = sp[2];
+    S[pre + 'scapM'] = mul(add(sp[1], sp[2]), 0.5);
+    S[pre + 'scapF'] = add(mul(add(add(sp[0], sp[1]), sp[2]), 1 / 3), [0, 0.01, -0.012]);
+  }
+  S.head = [0, shY + 0.163, 0.149]; S.face = S.head;
+  S.mouth = add(S.head, [0, -0.07, 0.1]); S.nose = add(S.head, [0, -0.02, 0.11]);
+  S.neck = [0, shY + 0.03, 0.06];
+  S.belly = [0, P.hip + 0.2, 0.2]; S.lumbar = [0, P.hip + 0.15, -0.03];
+  S.hipY = P.hip; S.shY = shY;
+  if (typeof MJX !== 'undefined') fitLandmarks(S, pose, posture);
+  return S;
+}
+/* overlay landmarks = model points carried by the bone matrices (body frame) */
+const apM = (m, p) => [m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]];
+function fitLandmarks(S, pose, posture) {
+  const M = boneMats(pose, posture, S, true), off = [0, POST[posture].hip - HIPY, 0];
+  for (const sd of ['R', 'L']) {
+    const pre = sd === 'R' ? '' : 'L', lat = sd === 'R' ? -1 : 1;
+    const rad = M['rad' + sd], uln = M['ulna' + sd], hum = M['hum' + sd], scp = M['scap' + sd], clv = M['clav' + sd];
+    S[pre + 'wri'] = apM(rad, MJ['wri' + sd]);
+    const hnd = M['hand' + sd];
+    S[pre + 'hand'] = apM(hnd, MJX['palm' + sd]);
+    S[pre + 'thumb'] = apM(hnd, MJX['thumb' + sd]);
+    S[pre + 'tip'] = apM(hnd, MJX['tip' + sd]);
+    S[pre + 'dorsum'] = apM(hnd, MJX['palm' + sd]);
+    S[pre + 'epiL'] = apM(M['hum' + sd], add(MJ['elb' + sd], mul(sub(MJ['radP' + sd], MJ['ulnP' + sd]), 1.15)));
+    S[pre + 'epiM'] = apM(M['hum' + sd], add(MJ['elb' + sd], mul(sub(MJ['ulnP' + sd], MJ['radP' + sd]), 1.25)));
+    S[pre + 'olec'] = apM(uln, add(MJ['elb' + sd], [0, 0.0, 0]));
+    S[pre + 'radh'] = apM(rad, MJ['radP' + sd]);
+    S[pre + 'fa'] = apM(uln, add(mul(MJ['elb' + sd], 0.55), mul(MJ['wri' + sd], 0.45)));
+    S[pre + 'acr'] = apM(scp, add(MJ['scLat' + sd], [0, 0.012, 0]));
+    const sp = [MJ['scLat' + sd], MJ['scSup' + sd], MJ['scInf' + sd]].map(q => apM(scp, q));
+    S[pre + 'scapS'] = sp[1]; S[pre + 'scapI'] = sp[2]; S[pre + 'scapM'] = mul(add(sp[1], sp[2]), 0.5);
+    S[pre + 'scapF'] = apM(scp, MJX['scapF' + sd]);
+    S[pre + 'clav'] = apM(clv, mul(add(MJ['clM' + sd], MJ['clL' + sd]), 0.5));
+    S[pre + 'ant'] = add(S[pre + 'sh'], [lat * 0.005, 0, 0.04]);
+    S[pre + 'post'] = add(S[pre + 'sh'], [0, 0, -0.04]);
+  }
+  { // right-arm landmarks in bone frames: humerus (along, medial, anterior), radius (along, lateral, posterior)
+    const H = (l) => apM(mm(M.humR, rigidInv(REST3.humR)), l), U = (l) => apM(mm(M.ulnaR, rigidInv(REST3.ulnaR)), l), Rr = (l) => apM(mm(M.radR, rigidInv(REST3.radR)), l);
+    const wx = REST3.waxR, hp = (k) => apM(M.handR, add(MJX.palmR, k));
+    Object.assign(S, {
+      epiL: H([0.285, -0.034, 0.0]), epiM: H([0.283, 0.04, -0.005]), triT: H([0.235, 0.0, -0.032]), cubT: H([0.29, 0.022, -0.024]),
+      acf: H([0.27, 0.0, 0.036]), acfM: H([0.272, 0.022, 0.03]), acfL: H([0.272, -0.022, 0.03]), mcl: H([0.3, 0.032, 0.0]), lcl: H([0.3, -0.03, 0.0]),
+      humD: H([0.2, 0, 0]), hum3: H([0.12, 0, -0.03]), hum4: H([0.17, 0, -0.03]),
+      olec: U([-0.028, 0.0, -0.018]), ptm: Rr([0.05, -0.005, -0.03]), faD: Rr([0.19, 0, 0]), faP: Rr([0.07, 0, 0]),
+      ulnH: hp(mul(wx.t, -0.032)), radH: hp(add(mul(wx.t, 0.026), mul(wx.u, -0.01))), thenar: hp(add(mul(wx.t, 0.022), mul(wx.u, -0.025)))
+    });
+  }
+  S.head = add(MJX.head, off); S.face = S.head;
+  S.mouth = add(S.head, [0, -0.075, 0.05]); S.nose = add(S.head, [0, -0.025, 0.06]);
+  S.neck = add([0, 1.49, 0.03], off);
+}
+function toWorld(p, posture, leg) {
+  if (posture === 'supine') return [p[0], p[2] + 0.795, -(p[1] - 0.9)];
+  if (posture === 'prone') return [-p[0], -p[2] + 0.934, -(p[1] - 0.9)];
+  if (posture === 'side') return [p[1] - 0.9, -p[0] + 0.92, p[2]];
+  if (posture === 'sideR') return [-(p[1] - 0.9), p[0] + 0.92, p[2]];
+  if (TILT[posture]) { const c = TILT[posture]; return (leg && !c.legs) ? p : tilt(p, c); }
+  return p;
+}
+function dirWorld(v, posture) {
+  if (posture === 'supine') return [v[0], v[2], -v[1]];
+  if (posture === 'prone') return [-v[0], -v[2], -v[1]];
+  if (posture === 'side') return [v[1], -v[0], v[2]];
+  if (posture === 'sideR') return [-v[1], v[0], v[2]];
+  if (TILT[posture]) { const c = TILT[posture]; return tilt(v, { piv: [0, 0, 0], a: c.a }); }
+  return v;
+}
+
+function boxPts(x0, x1, y0, y1, z0, z1) {
+  const r = [];
+  for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) r.push([x, y, z]);
+  return r;
+}
+function hull(pts) {
+  const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (p.length < 3) return p;
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+
+class Cam {
+  constructor(yaw, pitch) { this.yaw = yaw; this.pitch = pitch; }
+  p(w) {
+    const a = this.yaw * D2R, b = this.pitch * D2R;
+    const x1 = w[0] * Math.cos(a) + w[2] * Math.sin(a);
+    const z1 = -w[0] * Math.sin(a) + w[2] * Math.cos(a);
+    const y2 = w[1] * Math.cos(b) - z1 * Math.sin(b);
+    const z2 = w[1] * Math.sin(b) + z1 * Math.cos(b);
+    return [x1, -y2, z2];
+  }
+}
+
+/* ---------- build scene primitives ---------- */
+
+/* ---------- furniture & props ---------- */
+function propsScene(test, S, W0) {
+  const pos = test.pos, W = W0 || (p => toWorld(p, pos));
+  const boxes = [], lines = [], balls = [];
+  if (pos === 'sit') boxes.push({ b: [-0.22, 0.22, 0, 0.5, -0.12, 0.34], k: 'furn' });
+  if (pos === 'supine') boxes.push({ b: [-0.33, 0.33, 0.05, 0.75, -0.98, 1.0], k: 'furn' });
+  if (pos === 'side') boxes.push({ b: [-0.98, 1.0, 0.05, 0.72, -0.3, 0.42], k: 'furn' });
+  if (pos === 'sideR') boxes.push({ b: [-1.0, 0.98, 0.05, 0.72, -0.3, 0.42], k: 'furn' });
+  if (pos === 'prone') boxes.push({ b: [-0.15, 0.15, 0.05, 0.75, -0.98, 1.0], k: 'furn' });
+  const floor = ['stand', 'lean', 'plank'].includes(pos);
+  const pr = test.props || {};
+  if (pr.wall) boxes.push({ b: [-0.75, 0.75, 0.0, 2.05, pr.wall + 0.1, pr.wall + 0.13], k: 'wall' });
+  if (pr.table) boxes.push({ b: [pr.table[0], pr.table[1], 0, pr.table[2], pr.table[3] + 0.06, pr.table[4] + 0.06], k: 'furn' });
+  if (pr.wand) { const a = S.hand, b = S.Lhand, d = norm(sub(a, b)); lines.push({ a: W(add(a, mul(d, 0.12))), b: W(add(b, mul(d, -0.12))), w: 0.022, cls: 'prop' }); }
+  if (pr.ball) balls.push({ c: W(add(S.hand, pr.ball)), r: 0.065 });
+  if (pr.cane) lines.push({ a: W(S.hand), b: W([S.hand[0], 0.02, S.hand[2]]), w: 0.022, cls: 'prop' });
+  if (pr.pulley) { const pw = pr.pulley; lines.push({ a: W(S.hand), b: pw, w: 0.008, cls: 'rope' }, { a: W(S.Lhand), b: pw, w: 0.008, cls: 'rope' }); balls.push({ c: pw, r: 0.045, k: 'pulley' }); }
+  if (pr.armrest) for (const sg of [-1, 1]) boxes.push({ b: sg < 0 ? [-0.37, -0.25, 0, 0.675, -0.3, 0.12] : [0.25, 0.37, 0, 0.675, -0.3, 0.12], k: 'furn' });
+  if (test.wt) for (const pre of (test.wt === 'R' ? [''] : ['', 'L'])) lines.push({ a: W(add(S[pre + 'hand'], [-0.05, 0, 0])), b: W(add(S[pre + 'hand'], [0.05, 0, 0])), w: 0.04, cls: 'wt' });
+  return { boxes, lines, balls, floor, clock: pr.clock ? add(pr.clock, [0, 0, 0.1]) : null };
+}
+function lmk(S, name, off) {
+  if (name === 'face') name = 'head';
+  const p = S[name]; if (!p) return null;
+  return off ? add(p, off) : p;
+}
+const normH = h => typeof h === 'string' ? { at: h } : (Array.isArray(h) ? { at: h[0], o: h[1] } : h);
+
+/* ---------- bone matrices for the 3D model ---------- */
+const perp = (v, x) => norm(sub(v, mul(x, dot(v, x))));
+function frameM(o, X, Y) { const Z = cross(X, Y); return [X[0], X[1], X[2], 0, Y[0], Y[1], Y[2], 0, Z[0], Z[1], Z[2], 0, o[0], o[1], o[2], 1]; }
+function mm(a, b) { const r = new Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; r[i * 4 + j] = s; } return r; }
+function rigidInv(m) { const R = [m[0], m[1], m[2], m[4], m[5], m[6], m[8], m[9], m[10]], t = [m[12], m[13], m[14]];
+  return [R[0], R[3], R[6], 0, R[1], R[4], R[7], 0, R[2], R[5], R[8], 0, -(R[0] * t[0] + R[1] * t[1] + R[2] * t[2]), -(R[3] * t[0] + R[4] * t[1] + R[5] * t[2]), -(R[6] * t[0] + R[7] * t[1] + R[8] * t[2]), 1]; }
+function rotAbout(c, a, th) {
+  const [x, y, z] = a, C = Math.cos(th), Sn = Math.sin(th), t = 1 - C;
+  const R = [t * x * x + C, t * x * y + Sn * z, t * x * z - Sn * y, 0, t * x * y - Sn * z, t * y * y + C, t * y * z + Sn * x, 0, t * x * z + Sn * y, t * y * z - Sn * x, t * z * z + C, 0, 0, 0, 0, 1];
+  const p = apM(R, c); R[12] = c[0] - p[0]; R[13] = c[1] - p[1]; R[14] = c[2] - p[2]; return R;
+}
+const transM = v => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, v[0], v[1], v[2], 1];
+function postM(pos, leg) { const o = toWorld([0, 0, 0], pos, leg), x = sub(toWorld([1, 0, 0], pos, leg), o), y = sub(toWorld([0, 1, 0], pos, leg), o), z = sub(toWorld([0, 0, 1], pos, leg), o); return [x[0], x[1], x[2], 0, y[0], y[1], y[2], 0, z[0], z[1], z[2], 0, o[0], o[1], o[2], 1]; }
+const REST3 = (() => {
+  const r = {};
+  for (const sd of ['R', 'L']) {
+    const sh = MJ['sh' + sd], el = MJ['elb' + sd], wr = MJ['wri' + sd];
+    const X = norm(sub(el, sh)), Xf = norm(sub(wr, el)), med = sub(MJ['ulnP' + sd], MJ['radP' + sd]), thumb = sub(MJ['radD' + sd], MJ['ulnD' + sd]);
+    r['hum' + sd] = rigidInv(frameM(sh, X, perp(med, X)));
+    r['ulna' + sd] = rigidInv(frameM(el, Xf, perp(med, Xf)));
+    r['rad' + sd] = rigidInv(frameM(el, Xf, perp(thumb, Xf)));
+    const lat = [1, 0, 0];
+    const legs = [['fem', 'hip', 'knee'], ['tib', 'knee', 'ank'], ['foot', 'ank', 'toe']];
+    for (const [g, a, b] of legs) { const X2 = norm(sub(MJ[b + sd], MJ[a + sd])); r[g + sd] = rigidInv(frameM(MJ[a + sd], X2, perp(lat, X2))); }
+    const cx = norm(sub(MJ['clL' + sd], MJ['clM' + sd])); r['clav' + sd] = rigidInv(frameM(MJ['clM' + sd], cx, perp([0, 1, 0], cx)));
+    r['scapRest' + sd] = [MJ['scLat' + sd], MJ['scSup' + sd], MJ['scInf' + sd]];
+    // wrist axes in model space: flexion bends the hand toward the palm, radial deviation toward the thumb
+    const tm = perp(thumb, Xf), nm = norm(cross(Xf, tm));
+    const pal = typeof MJX !== 'undefined' && dot(sub(MJX['thumb' + sd], wr), nm) < 0 ? mul(nm, -1) : nm;
+    r['wax' + sd] = { w: wr, fl: norm(cross(Xf, pal)), dv: norm(cross(Xf, tm)), u: Xf, t: tm, p: pal };
+  }
+  return r;
+})();
+function triFrame(p) { const X = norm(sub(p[2], p[1])), Y = perp(sub(p[0], p[1]), X); return frameM(mul(add(add(p[0], p[1]), p[2]), 1 / 3), X, Y); }
+function legJoints(posture, sd) {
+  if (posture !== 'sit') return { hip: MJ['hip' + sd], knee: MJ['knee' + sd], ank: MJ['ank' + sd], toe: MJ['toe' + sd] };
+  const h0 = MJ['hip' + sd], P = POST.sit, sg = sd === 'R' ? -1 : 1;
+  const hip = [h0[0], P.hip, h0[2]];
+  const knee = add(hip, [sg * 0.02, 0, 0.453]), ank = add(knee, [sg * 0.01, -0.462, 0.04]), toe = add(ank, [0, -0.06, 0.2]);
+  return { hip, knee, ank, toe };
+}
+function boneMats(pose, posture, S, body) {
+  const out = {}, I = transM([0, 0, 0]), Pu = body ? I : mm(transM([0, pose.lift || 0, 0]), postM(posture, false)), Pl = body ? I : postM(posture, true);
+  const off = [0, POST[posture].hip - HIPY, 0];
+  out.torso = mm(Pu, transM(off));
+  for (const sd of ['R', 'L']) {
+    const pre = sd === 'R' ? '' : 'L', sc = (sd === 'R' ? pose.sc : pose.scL) || {};
+    out['hum' + sd] = mm(Pu, mm(frameM(S[pre + 'sh'], S[pre + 'd'], perp(S[pre + 'e'], S[pre + 'd'])), REST3['hum' + sd]));
+    out['ulna' + sd] = mm(Pu, mm(frameM(S[pre + 'elb'], S[pre + 'u'], perp(S[pre + 'e'], S[pre + 'u'])), REST3['ulna' + sd]));
+    out['rad' + sd] = mm(Pu, mm(frameM(S[pre + 'elb'], S[pre + 'u'], perp(S[pre + 't'], S[pre + 'u'])), REST3['rad' + sd]));
+    const ap = (sd === 'R' ? pose.R : pose.L) || [], wx = REST3['wax' + sd];
+    out['hand' + sd] = mm(out['rad' + sd], mm(rotAbout(wx.w, wx.dv, (ap[6] || 0) * D2R), rotAbout(wx.w, wx.fl, (ap[5] || 0) * D2R)));
+    // scapula: rest triangle (T-pose) -> current
+    const restTri = scapPts(sd, { up: UPREST }, SHY);
+    const R0 = rigidInv(triFrame(restTri)), C = triFrame(S[pre + 'scap']);
+    const modelToEngine = mm(triFrame(restTri), rigidInv(triFrame(REST3['scapRest' + sd])));
+    out['scap' + sd] = mm(Pu, mm(C, mm(R0, modelToEngine)));
+    // clavicle follows acromion shift
+    const clM = add(MJ['clM' + sd], off), clL = add(add(MJ['clL' + sd], off), [0, sc.elev || 0, (sc.pro || 0) * 0.5]);
+    const cx = norm(sub(clL, clM));
+    out['clav' + sd] = mm(Pu, mm(frameM(clM, cx, perp([0, 1, 0], cx)), REST3['clav' + sd]));
+    const J = legJoints(posture, sd), lat = [1, 0, 0];
+    for (const [g, a, b] of [['fem', 'hip', 'knee'], ['tib', 'knee', 'ank'], ['foot', 'ank', 'toe']]) { const X = norm(sub(J[b], J[a])); out[g + sd] = mm(Pl, mm(frameM(J[a], X, perp(lat, X)), REST3[g + sd])); }
+  }
+  return out;
+}
+
+
+/* ---------- muscles: attachment points carried by bone matrices ---------- */
+let MUSP = null;
+function musPrep() {
+  if (MUSP || !window.SK3D || !SK3D.geo || typeof MUS === 'undefined') return MUSP;
+  const G = {}, out = {};
+  const geo = b => G[b] || (G[b] = SK3D.geo(b));
+  const place = ([b, x, y, z, sn], r) => {
+    let p = (b === 'humR' || b === 'ulnaR' || b === 'radR') ? apM(rigidInv(REST3[b]), [x, y, z]) : [x, y, z];
+    const g = sn && geo(b);
+    if (g) {
+      const P = g.pos; let bi = 0, bd = 1e9;
+      for (let i = 0; i < P.length; i += 3) { const dx = P[i] - p[0], dy = P[i + 1] - p[1], dz = P[i + 2] - p[2], d = dx * dx + dy * dy + dz * dz; if (d < bd) { bd = d; bi = i; } }
+      p = [P[bi], P[bi + 1], P[bi + 2]];
+      if (g.nrm) p = add(p, mul([g.nrm[bi], g.nrm[bi + 1], g.nrm[bi + 2]], r * 0.9));
+    }
+    return [b, p];
+  };
+  for (const id in MUS) {
+    const D = MUS[id], k = D.f ? (D.k || 3) : 1, r = D.r * 1.5 * (D.f ? 0.62 : 1);
+    for (let i = 0; i < k; i++) {
+      const s = k > 1 ? i / (k - 1) : 0;
+      const pts = D.p.map((q, j) => {
+        if (j === 0 && D.f) return place([q[0], q[1] + (D.f[1] - q[1]) * s, q[2] + (D.f[2] - q[2]) * s, q[3] + (D.f[3] - q[3]) * s, q[4]], r);
+        if (j > 0 && j < D.p.length - 1 && D.f && D.fv) return place([q[0], q[1] + D.fv[0] * (s - 0.5), q[2] + D.fv[1] * (s - 0.5), q[3] + D.fv[2] * (s - 0.5), q[4]], r);
+        return place(q, r);
+      });
+      out[id + '#' + i] = { base: id, pts, r, L0: 0 };
+    }
+  }
+  MUSP = out;
+  const a = { R: [0, 0, 0, 5, 90], L: [0, 0, 0, 5, 90], tr: [0, 0, 0] }; a.sc = autoScap(a.R, {}); a.scL = autoScap(a.L, {});
+  const M0 = boneMats(a, 'stand', skeleton(a, 'stand'));
+  for (const id in out) out[id].L0 = musLen(out[id].pts.map(([b, p]) => apM(M0[b], p)));
+  return MUSP;
+}
+const musLen = w => { let L = 0; for (let i = 1; i < w.length; i++) L += vlen(sub(w[i], w[i - 1])); return L; };
+function musList(mats, spec) {
+  const M = musPrep(); if (!M) return [];
+  const res = [];
+  for (const id in M) {
+    const bs = M[id].base, on = spec.act.has(bs), hi = spec.hi && spec.hi.has(bs);
+    if (!on && !hi && spec.ghost === false) continue;
+    const w = M[id].pts.map(([b, p]) => apM(mats[b], p));
+    const f = Math.min(1.7, Math.max(0.65, Math.pow(M[id].L0 / musLen(w), 1.1)));
+    const anyHi = spec.hi && spec.hi.size;
+    res.push({ id, base: bs, pts: w, r: M[id].r * (hi ? f * 1.3 : on ? f * 1.12 : 0.85), st: hi ? 2 : on ? (anyHi ? 3 : 1) : 0 });
+  }
+  return res;
+}
+
+/* ---------- figure style: 'toon' (flat cartoon person) or 'skel' (3D skeleton) ---------- */
+const STYLE = { mode: (() => { try { return localStorage.getItem('figStyle') || 'toon'; } catch (e) { return 'toon'; } })() };
+function setStyle(m) { STYLE.mode = m; try { localStorage.setItem('figStyle', m); } catch (e) { } window.dispatchEvent(new Event('figstyle')); }
+const rotD = (m, v) => norm([m[0] * v[0] + m[4] * v[1] + m[8] * v[2], m[1] * v[0] + m[5] * v[1] + m[9] * v[2], m[2] * v[0] + m[6] * v[1] + m[10] * v[2]]);
+function toonData(pose, mats) {
+  const J = { torso: mats.torso };
+  for (const sd of ['R', 'L']) {
+    const wx = REST3['wax' + sd], hm = mats['hand' + sd];
+    J[sd] = {
+      sh: apM(mats['hum' + sd], MJ['sh' + sd]), elb: apM(mats['hum' + sd], MJ['elb' + sd]), wri: apM(mats['rad' + sd], MJ['wri' + sd]),
+      hu: rotD(hm, wx.u), ht: rotD(hm, wx.t), hp: rotD(hm, wx.p), tip: apM(hm, MJX['tip' + sd]), thumb: apM(hm, MJX['thumb' + sd]),
+      hip: apM(mats['fem' + sd], MJ['hip' + sd]), knee: apM(mats['fem' + sd], MJ['knee' + sd]), ank: apM(mats['tib' + sd], MJ['ank' + sd]), toe: apM(mats['foot' + sd], MJ['toe' + sd]),
+      scap: [MJ['scLat' + sd], MJ['scSup' + sd], MJ['scInf' + sd]].map(q => apM(mats['scap' + sd], q)),
+      g: (sd === 'R' ? pose.hp : pose.hpL) || HP0
+    };
+  }
+  return J;
+}
+
+/* ---------- renderer: 3D skeleton (WebGL) + SVG overlay ---------- */
+class Fig {
+  constructor(svg) {
+    this.svg = svg; this.cam = new Cam(0, 8); this.fit = null; this.test = null;
+    const cv = document.createElement('canvas'); cv.className = 'gl3d'; svg.parentNode.insertBefore(cv, svg); this.cv = cv;
+  }
+  setTest(test, poses) { this.test = test; this.poses = poses; this.cam = new Cam(test.view[0], test.view[1]); this.refit(); }
+  setView(y, p) { this.cam.yaw = y; this.cam.pitch = Math.max(-20, Math.min(85, p)); this.refit(); }
+  refit() {
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const pose of this.poses) {
+      const S = skeleton(pose, this.test.pos), W = q => toWorld(q, this.test.pos), WL = q => toWorld(q, this.test.pos, true);
+      const pts = ['sh', 'elb', 'wri', 'hand', 'Lsh', 'Lelb', 'Lwri', 'Lhand'].map(k => W(S[k]));
+      pts.push(W(add(S.head, [0, 0.14, 0])), W(add(S.head, [0, 0, -0.1])));
+      if (this.test.focus) { pts.length = 0; for (const k of this.test.focus) if (S[k]) pts.push(W(k === 'head' ? add(S.head, [0, 0.1, 0]) : S[k])); for (const w of pts) { const q = this.cam.p(w); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); } continue; }
+      if (this.focus) { pts.length = 0; for (const k of ['sh', 'elb', 'wri', 'hand', 'Lsh']) pts.push(W(S[k])); pts.push(W(add(S.head, [0, 0.12, 0])), W([0, S.hipY + 0.05, 0]), W([0.12, S.shY, -0.1]), W([0.1, S.shY, 0.18])); for (const w of pts) { const q = this.cam.p(w); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); } continue; }
+      const lj = legJoints(this.test.pos, 'R'); pts.push(WL(add(lj.knee, [0, -0.25, 0])), WL([0.2, S.hipY - 0.12, 0.12]), WL([-0.2, S.hipY - 0.12, -0.02]));
+      const pr = this.test.props || {};
+      if (pr.pulley) pts.push(add(pr.pulley, [0, 0.08, 0]));
+      if (pr.clock) pts.push(add(pr.clock, [0, 0.22, 0]), add(pr.clock, [0, -0.22, 0]));
+      for (const w of pts) { const q = this.cam.p(w); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+    }
+    const pad = this.test.focus ? 0.12 : this.test.pos === 'supine' ? 0.2 : 0.13;
+    this.fit = { x0: x0 - pad, x1: x1 + pad, y0: y0 - pad, y1: y1 + pad + (this.test.focus ? 0.08 : 0) };
+  }
+  arrowDir(a, pose, S, p0) {
+    const at = a.at || 'wri';
+    if (Array.isArray(a.d)) return norm(a.d);
+    if (a.d === 'axial' || a.d === 'Laxial') { const pre = a.d === 'Laxial' ? 'L' : ''; return norm(sub(S[pre + 'sh'], p0)); }
+    if (a.d === 'dist' || a.d === 'prox') { const pre = /^L/.test(at) ? 'L' : ''; const v = norm(sub(S[pre + 'wri'], S[pre + 'elb'])); return a.d === 'dist' ? v : mul(v, -1); }
+    const m = /^(L?)(pl|el|rot|elb|sup|wfl|wdv|vv)([+-])$/.exec(a.d);
+    const pre = m[1], idx = ['pl', 'el', 'rot', 'elb', 'sup', 'wfl', 'wdv', 'vv'].indexOf(m[2]), sg = m[3] === '+' ? 1 : -1;
+    const p2 = JSON.parse(JSON.stringify(pose)); const arm = pre ? p2.L : p2.R; arm[idx] += 4 * sg;
+    return norm(sub(lmk(skeleton(p2, this.test.pos), at, a.o), p0));
+  }
+  draw(pose, ov) {
+    const svg = this.svg, test = this.test, cam = this.cam;
+    const Wd = svg.clientWidth || 600, Ht = svg.clientHeight || 420;
+    const f = this.fit;
+    const sc = Math.min(Wd / (f.x1 - f.x0), Ht / (f.y1 - f.y0));
+    const ox = (Wd - sc * (f.x1 - f.x0)) / 2 - f.x0 * sc, oy = (Ht - sc * (f.y1 - f.y0)) / 2 - f.y0 * sc;
+    const P = w => { const q = cam.p(w); return [q[0] * sc + ox, q[1] * sc + oy, q[2]]; };
+    const S = skeleton(pose, test.pos);
+    const lift = pose.lift || 0, W = p => { const q = toWorld(p, test.pos); return lift ? [q[0], q[1] + lift, q[2]] : q; };
+    const PS = propsScene(test, S, W);
+    // ---- 3D ----
+    const mode = this.forceSkel || ov.MUS ? 'skel' : STYLE.mode, toon = mode === 'toon';
+    svg.parentNode.classList.toggle('toon', toon);
+    if (!toon && window.loadSkel) window.loadSkel();
+    const ready = window.SK3D && window.SK3D.ready && (toon || window.SK3D.skel); let musL = [];
+    if (ready) {
+      const mats = boneMats(pose, test.pos, S);
+      musL = ov.MUS ? musList(mats, ov.MUS) : [];
+      window.SK3D.render(this.cv, Wd, Ht, { yaw: cam.yaw, pitch: cam.pitch, left: -ox / sc, right: (Wd - ox) / sc, top: oy / sc, bottom: -(Ht - oy) / sc }, mats,
+        { badR: !!(pose.sc && pose.sc.bad), badL: !!(pose.scL && pose.scL.bad), boxes: PS.boxes, balls: PS.balls, floor: PS.floor, muscles: musL, plain: !!ov.MUS, toon: toon ? toonData(pose, mats) : null });
+    }
+    let h = '';
+    const fx = n => n.toFixed(1);
+    if (!ready) h += `<text x="${fx(Wd / 2)}" y="${fx(Ht / 2)}" class="loadtxt">${window.SK3D_ERR ? '3D 載入失敗：' + window.SK3D_ERR : toon ? '載入中…' : '載入 3D 骨架中…'}</text>`;
+    if (PS.clock) {
+      const c = P(PS.clock), e = P(add(PS.clock, [0.18, 0, 0])), r = Math.hypot(e[0] - c[0], e[1] - c[1]), ry = Math.abs(P(add(PS.clock, [0, 0.18, 0]))[1] - c[1]);
+      h += `<ellipse cx="${fx(c[0])}" cy="${fx(c[1])}" rx="${fx(r)}" ry="${fx(ry)}" class="clockf"/>`;
+      [[0, 0.18, '12'], [0.18, 0, '3'], [0, -0.18, '6'], [-0.18, 0, '9']].forEach(([x, y, n]) => { const q = P(add(PS.clock, [-x, y, 0])); h += `<text x="${fx(q[0])}" y="${fx(q[1] + 4)}" class="clockt">${n}</text>`; });
+    }
+    for (const l of PS.lines) { const a = P(l.a), b = P(l.b); h += `<line x1="${fx(a[0])}" y1="${fx(a[1])}" x2="${fx(b[0])}" y2="${fx(b[1])}" stroke-width="${fx(l.w * sc)}" class="${l.cls}"/>`; }
+    if (test.gh) { const g = P(W(S.nom)); h += `<circle cx="${fx(g[0])}" cy="${fx(g[1])}" r="${fx(0.045 * sc)}" class="glenoid"/>`; }
+    // thumbs
+    if (ov.MUS && ov.MUS.lab) {
+      const L = [];
+      for (const [id, num] of ov.MUS.lab) {
+        const ms = musL.filter(x => x.base === id); if (!ms.length) continue; const m = ms[Math.floor(ms.length / 2)];
+        const n = m.pts.length, w = n % 2 ? m.pts[(n - 1) / 2] : mul(add(m.pts[n / 2 - 1], m.pts[n / 2]), 0.5), a = P(w);
+        L.push({ a, x: a[0], y: a[1], num, hi: m.st === 2 });
+      }
+      const ctr = P(W(S.nom)); // push labels away from the shoulder, then apart from each other
+      for (const l of L) { let dx = l.a[0] - ctr[0], dy = l.a[1] - ctr[1]; const d = Math.hypot(dx, dy) || 1; l.x += dx / d * 34; l.y += dy / d * 34; }
+      for (let it = 0; it < 60; it++) for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
+        const A = L[i], B = L[j]; let dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy);
+        if (d < 24) { if (d < 0.01) { dx = 1; dy = 0.3; d = 1.04; } const k = (24 - d) / 2 / d; A.x -= dx * k; A.y -= dy * k; B.x += dx * k; B.y += dy * k; }
+      }
+      for (const l of L) { l.x = Math.max(12, Math.min(Wd - 12, l.x)); l.y = Math.max(12, Math.min(Ht - 12, l.y)); }
+      for (const l of L) h += `<g class="mlab${l.hi ? ' hi' : ''}"><line x1="${fx(l.a[0])}" y1="${fx(l.a[1])}" x2="${fx(l.x)}" y2="${fx(l.y)}"/><circle cx="${fx(l.a[0])}" cy="${fx(l.a[1])}" r="2.5" class="dot"/><circle cx="${fx(l.x)}" cy="${fx(l.y)}" r="10"/><text x="${fx(l.x)}" y="${fx(l.y + 3.8)}">${l.num}</text></g>`;
+    }
+    if (!ov.MUS && !toon) for (const pre of ['', 'L']) { const a = P(W(S[pre + 'thumb'])); h += `<circle cx="${fx(a[0])}" cy="${fx(a[1])}" r="${fx(Math.max(3, 0.011 * sc))}" class="thumbdot${pre ? '' : ' t'}"/>`; }
+    if (ov.trail && ov.trail.length > 1) { const pts = ov.trail.map(q => P(W(q))); h += `<polyline points="${pts.map(q => fx(q[0]) + ',' + fx(q[1])).join(' ')}" class="trail"/>`; }
+    // PT hands
+    for (const hnd of (ov.H || [])) {
+      const spec = normH(hnd); const p0 = lmk(S, spec.at, spec.o); if (!p0) continue;
+      const c = P(W(p0));
+      if (spec.palp) { h += `<circle cx="${fx(c[0])}" cy="${fx(c[1])}" r="${fx(0.04 * sc)}" class="palp"/>`; continue; }
+      const cen = [0, Math.min(Math.max(p0[1], S.hipY), S.shY), ZC];
+      let out = sub(p0, cen); out[1] *= 0.3; out = norm(out);
+      const ar = (ov.A || []).find(a => a.k !== 'pat' && (a.at || 'wri') === spec.at);
+      if (spec.from) out = norm(spec.from); else if (ar) {
+        const dv = this.arrowDir(ar, pose, S, p0), off = S.hipY - HIPY;
+        const inBody = q => { const B = bodyAt(q[1] - off); return B && Math.hypot(q[0] / B[0], (q[2] - B[1]) / B[2]) < 1.05; };
+        out = mul(dv, -1);
+        if (inBody(add(p0, mul(out, 0.08))) || inBody(add(p0, mul(out, 0.2)))) out = dv; // pulling: PT's arm on the pull side
+      }
+      const pc = add(p0, mul(out, 0.03)), c2 = P(W(pc));
+      const f2 = P(W(add(pc, mul(out, 0.24))));
+      if (toon) h += `<line x1="${fx(c2[0])}" y1="${fx(c2[1])}" x2="${fx(f2[0])}" y2="${fx(f2[1])}" stroke-width="${fx(0.062 * sc + 3)}" class="ptarmO"/>`;
+      h += `<line x1="${fx(c2[0])}" y1="${fx(c2[1])}" x2="${fx(f2[0])}" y2="${fx(f2[1])}" stroke-width="${fx(toon ? 0.062 * sc : 0.05 * sc)}" class="ptarm"/><circle cx="${fx(c2[0])}" cy="${fx(c2[1])}" r="${fx((toon ? 0.045 : 0.036) * sc)}" class="pth"/>`;
+    }
+    // arrows
+    for (const a of (ov.A || [])) {
+      const at = a.at || 'wri'; const p0 = lmk(S, at, a.o); if (!p0) continue;
+      const dv = this.arrowDir(a, pose, S, p0);
+      const Ln = (a.L || 0.16) * (1 + 0.1 * Math.sin(performance.now() / 160));
+      const wdv = dirWorld(dv, test.pos), wp = W(p0);
+      const s0 = add(wp, mul(wdv, -Ln - (a.k === 'pat' ? 0.05 : 0.03))), s1 = add(wp, mul(wdv, a.k === 'pat' ? -0.05 : -0.035));
+      const A0 = P(s0), A1 = P(s1);
+      h += `<line x1="${fx(A0[0])}" y1="${fx(A0[1])}" x2="${fx(A1[0])}" y2="${fx(A1[1])}" class="arw ${a.k === 'pat' ? 'pat' : 'pt'}" marker-end="url(#${a.k === 'pat' ? 'mPat' : 'mPt'})"/>`;
+      if (a.t) h += `<text x="${fx(A0[0])}" y="${fx(A0[1] - 6)}" class="atxt ${a.k === 'pat' ? 'pat' : 'pt'}">${a.t}</text>`;
+    }
+    for (const x of (ov.X || [])) {
+      const spec = normH(x); const p0 = lmk(S, spec.at, spec.o); if (!p0) continue;
+      const c = P(W(p0));
+      if (spec.at === 'face') { h += `<circle cx="${fx(c[0])}" cy="${fx(c[1])}" r="${fx(0.15 * sc)}" class="facering"/><text x="${fx(c[0])}" y="${fx(c[1] - 0.18 * sc)}" class="ptxt">${spec.txt || '不安／害怕'}</text>`; continue; }
+      const pu = 1 + 0.15 * Math.sin(performance.now() / 120); const r1 = 0.045 * sc * pu, r2 = 0.02 * sc * pu; let d = '';
+      for (let i = 0; i < 16; i++) { const r = i % 2 ? r2 : r1, an = i * Math.PI / 8; d += (i ? 'L' : 'M') + fx(c[0] + r * Math.cos(an)) + ',' + fx(c[1] + r * Math.sin(an)); }
+      h += `<path d="${d}Z" class="pain"/>`;
+      if (spec.txt) h += `<text x="${fx(c[0] + r1 + 4)}" y="${fx(c[1] - r1)}" class="ptxt">${spec.txt}</text>`;
+    }
+    svg.innerHTML = `<defs><marker id="mPt" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="mpt"/></marker><marker id="mPat" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="mpat"/></marker></defs>` + h;
+  }
+}
+
+const REST = [0, 6, 0, 10, 20, 0, 0, 0];
+const LREST = [0, 6, 0, 10, 20, 0, 0, 0];
+const padA = a => a && a.length < 8 ? a.concat([0, 0, 0, 0, 0, 0, 0, 0].slice(a.length)) : a;
+const HP0 = { g: 0.15, m: 0, p: 0, q: 0 };
+function prepKF(test) {
+  const out = []; let prev = { R: REST, L: LREST, tr: [0, 0, 0], sc: null, scL: null, H: [], A: [], hp: HP0, hpL: HP0 };
+  for (const k of test.kf) {
+    const n = {
+      t: k.t, R: padA(k.R) || prev.R, L: padA(k.L) || (test.bi && k.R ? padA(k.R) : prev.L), tr: k.tr || prev.tr,
+      hp: k.hp ? Object.assign({}, HP0, k.hp) : prev.hp, lift: k.lift !== undefined ? k.lift : (prev.lift || 0), hpL: k.hpL ? Object.assign({}, HP0, k.hpL) : (test.bi && k.hp ? Object.assign({}, HP0, k.hp) : prev.hpL),
+      sc: k.sc !== undefined ? k.sc : prev.sc, scL: k.scL !== undefined ? k.scL : (test.bi && k.sc !== undefined ? k.sc : prev.scL),
+      H: k.H || prev.H, A: k.A || prev.A, X: k.X || [], cap: k.cap || '', pos: !!k.pos
+    };
+    out.push(n); prev = n;
+  }
+  return out;
+}
+const ease = x => x * x * (3 - 2 * x);
+const lerp = (a, b, s) => a + (b - a) * s;
+const lerpA = (a, b, s) => a.map((v, i) => lerp(v, b[i], s));
+function autoScap(arm, sc) {
+  const el = Math.abs(arm[1]) > 0 ? arm[1] : 0;
+  const up = Math.max(0, el - 30) * 0.38;
+  const r = Object.assign({}, sc || {}); r.up = up + ((sc && sc.up) || 0); return r;
+}
+function lerpSc(a, b, s) {
+  const r = {};
+  for (const k of ['up', 'wing', 'elev', 'pro', 'tilt']) r[k] = lerp((a && a[k]) || 0, (b && b[k]) || 0, s);
+  r.bad = s < 0.5 ? a && a.bad : b && b.bad; return r;
+}
+/* plane of elevation is meaningless with the arm at the side: weight it by elevation so
+   flexion from rest stays in the sagittal plane instead of sweeping through abduction */
+function lerpArm(a, b, s) {
+  const r = lerpA(a, b, s), ea = Math.max(Math.abs(a[1]), 0.5), eb = Math.max(Math.abs(b[1]), 0.5);
+  if (Math.abs((ea > eb ? a : b)[0]) > 95) return r; // across-body / behind-back targets: keep the old path (avoids sweeping through the trunk)
+  const wa = ea * (1 - s), wb = eb * s; r[0] = (a[0] * wa + b[0] * wb) / (wa + wb || 1);
+  return r;
+}
+function poseAt(K, t) {
+  let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++;
+  const a = K[i], b = K[Math.min(i + 1, K.length - 1)];
+  const s = b.t > a.t ? ease(Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t)))) : 0;
+  const R = lerpArm(a.R, b.R, s), L = lerpArm(a.L, b.L, s);
+  const lh = (x, y) => ({ g: lerp(x.g, y.g, s), m: lerp(x.m, y.m, s), p: lerp(x.p, y.p, s), q: lerp(x.q, y.q, s) });
+  const pose = { R, L, tr: lerpA(a.tr, b.tr, s), lift: lerp(a.lift || 0, b.lift || 0, s), hp: lh(a.hp || HP0, b.hp || HP0), hpL: lh(a.hpL || HP0, b.hpL || HP0) };
+  pose.sc = autoScap(R, lerpSc(a.sc, b.sc, s));
+  pose.scL = autoScap(L, lerpSc(a.scL, b.scL, s));
+  return { pose, ov: a, idx: i };
+}
+
+function angleText(R) {
+  const [pl, el, ro, eb] = R.map(Math.round);
+  let plane;
+  if (el < -5) plane = 'Ext ' + (-el) + '°';
+  else if (el < 8) plane = '手臂在身側';
+  else if (pl <= 12) plane = 'ABD ' + el + '°';
+  else if (pl <= 50) plane = 'Scaption ' + el + '°';
+  else if (pl <= 100) plane = 'Flex ' + el + '°';
+  else plane = 'Flex ' + el + '°＋水平 ADD ' + (pl - 90) + '°';
+  if (pl < -10 && el >= 8) plane = 'ABD ' + el + '°＋水平 ABD ' + (-pl) + '°';
+  const rot = ro > 4 ? 'ER ' + ro + '°' : ro < -4 ? 'IR ' + (-ro) + '°' : '中立旋轉';
+  return [plane, rot, '肘屈 ' + eb + '°'];
+}
+
+/* ---------- elbow special tests (UE2-2 Practice) + treatment (UE2-1) ---------- */
+/* arm = [plane, elevation, rotation(ER+), elbow flex, forearm (0 sup / 90 neutral / 180 pron), wrist flex(+)/ext(-), radial dev(+), valgus(+)/varus(-)] */
+const G = {
+  tendon: '肌腱斷裂',
+  epi: 'Epicondylitis',
+  nerve: '神經',
+  inst: 'Instability',
+  plica: 'Plica',
+  tx1: '治療：關節鬆動',
+  tx2: '治療：伸展',
+  tx3: '治療：肌力'
+};
+const DN3 = [0, -1, 0], UP3 = [0, 1, 0], FW = [0, 0, 1], BK = [0, 0, -1], LAT = [-1, 0, 0], MED = [1, 0, 0];
+const ARMF = ['sh', 'elb', 'wri', 'tip', 'thumb', 'head']; // camera framing for elbow tests
+
+const TESTS = [
+  /* ===== tendon rupture ===== */
+  {
+    id: 'bicapo', g: 'tendon', name: 'Bicipital aponeurosis flex test', pos: 'sit', view: [-35, 12], focus: ARMF,
+    steps: [['病人', '坐姿，手肘屈曲 75°、前臂 supination'], ['病人', '握拳，主動屈曲手指和手腕'], ['PT', '一手可以在前臂給等長阻抗'], ['PT', '另一手依序觸診肘窩的內側、外側、中間']],
+    sign: '兩個構造之間摸到空隙（兩側比較）', ind: 'Distal biceps 肌腱斷裂（3° strain），但 bicipital aponeurosis 可能還完整',
+    more: '正常：內側摸到 aponeurosis 銳利的薄邊；外側摸到 biceps 肌腱（粗、圓）。肌腱斷了但 aponeurosis 完整時，病人還是能屈肘，容易漏掉，所以要特別摸。',
+    kf: [
+      { t: 0, R: [0, 8, 0, 75, 0], hp: { g: 0.2 }, cap: '坐姿，手肘屈曲 75°、前臂 supination' },
+      { t: 1.4, R: [0, 8, 0, 75, 0, 35], hp: { g: 1 }, A: [{ at: 'hand', d: 'wfl+', k: 'pat', t: '握拳＋屈腕' }], cap: '病人握拳，主動屈曲手指和手腕' },
+      { t: 2.8, H: ['faD'], A: [{ at: 'faD', d: 'elb-', k: 'pt', t: '阻抗' }, { at: 'hand', d: 'wfl+', k: 'pat' }], cap: 'PT 一手在前臂給等長阻抗（可選）' },
+      { t: 4.0, H: ['faD', { at: 'acfM', palp: true }], A: [], cap: '觸診肘窩內側：正常摸到 aponeurosis 銳利的薄邊' },
+      { t: 5.2, H: ['faD', { at: 'acfL', palp: true }], cap: '觸診外側：正常摸到 biceps 肌腱（粗、圓）' },
+      { t: 6.4, H: ['faD', { at: 'acf', palp: true }], X: [{ at: 'acf', txt: '空隙' }], pos: true, cap: '陽性：兩個構造之間摸到空隙 → 肌腱斷裂（兩側比較）' },
+      { t: 8.2 }
+    ], dz: ['rupt']
+  },
+  {
+    id: 'tricsq', g: 'tendon', name: 'Triceps squeeze test', pos: 'sit', view: [-125, 18], focus: ARMF,
+    props: { table: [-0.345, -0.29, 0.99, -0.26, 0.14] },
+    steps: [['病人', '坐姿，上臂靠在椅背上，手肘 90°、前臂自然垂下（也可以趴在床邊做）'], ['PT', '用雙手擠壓 triceps 肌腹']],
+    sign: '① 動作會痛 ② 完全不動，或動了但不痛', ind: '① Triceps 肌腱部分撕裂 ② Triceps 肌腱完全斷裂（3° strain）',
+    more: '正常：手肘會被動輕微伸直，而且不痛（類似小腿的 Thompson test）。',
+    kf: [
+      { t: 0, R: [0, 85, -88, 90, 90], hp: { g: 0.15 }, cap: '上臂靠在椅背，手肘 90°、前臂自然垂下' },
+      { t: 1.4, H: [{ at: 'hum3', from: [0, 1, 0] }, { at: 'hum4', from: [0, 1, 0] }], cap: 'PT 雙手擠壓 triceps 肌腹' },
+      { t: 2.6, R: [0, 85, -88, 70, 90], cap: '正常：手肘輕微伸直、不痛' },
+      { t: 3.8, R: [0, 85, -88, 90, 90], H: [], cap: '放鬆，再擠一次' },
+      { t: 4.6, H: [{ at: 'hum3', from: [0, 1, 0] }, { at: 'hum4', from: [0, 1, 0] }], R: [0, 85, -88, 80, 90], X: [{ at: 'triT', txt: '痛' }], pos: true, cap: '陽性①：會動但痛 → 肌腱部分撕裂' },
+      { t: 6.4, R: [0, 85, -88, 90, 90], X: [{ at: 'triT', txt: '沒反應' }], pos: true, cap: '陽性②：完全不動（或動了不痛）→ 肌腱完全斷裂' },
+      { t: 8.2 }
+    ], dz: ['rupt']
+  },
+  /* ===== epicondylitis ===== */
+  {
+    id: 'cozen', g: 'epi', name: "Cozen's test", alt: 'Tennis elbow test — Method I', pos: 'sit', view: [-40, 14], focus: ARMF,
+    steps: [['病人', '握拳、前臂 pronation，手腕橈偏並伸直'], ['PT', '拇指放在外上髁穩定手肘'], ['PT', '另一手阻抗手腕的動作']],
+    sign: '外上髁突然劇痛', ind: 'Lateral epicondylitis（tennis elbow）',
+    more: '阻抗的是伸腕肌群，特別是 ECRB（common extensor origin）。',
+    kf: [
+      { t: 0, R: [0, 8, 0, 85, 90], hp: { g: 0.2 }, cap: '坐姿，手肘屈曲' },
+      { t: 1.5, R: [0, 8, 0, 85, 175, -35, 15], hp: { g: 1 }, A: [{ at: 'hand', d: 'wfl-', k: 'pat', t: '伸腕＋橈偏' }], cap: '病人握拳、前臂 pronation、手腕橈偏並伸直' },
+      { t: 2.8, H: [{ at: 'epiL', palp: true }, 'hand'], A: [{ at: 'hand', d: 'wfl+', k: 'pt', t: '阻抗' }, { at: 'hand', d: 'wfl-', k: 'pat' }], cap: 'PT 拇指穩定外上髁，另一手阻抗' },
+      { t: 4.2, X: [{ at: 'epiL', txt: '突然劇痛' }], pos: true, cap: '陽性：外上髁突然劇痛 → lateral epicondylitis' },
+      { t: 6.0 }
+    ], dz: ['epi']
+  },
+  {
+    id: 'mills', g: 'epi', name: "Mill's test", alt: 'Tennis elbow test — Method II', pos: 'sit', view: [-40, 14], focus: ARMF,
+    steps: [['病人', '手肘屈曲'], ['PT', '一手觸診外上髁'], ['PT', '被動把前臂 pronation、手腕完全屈曲，再把手肘伸直']],
+    sign: '外上髁痛', ind: 'Lateral epicondylitis；也會牽拉 radial n.',
+    more: 'Radial n. 被壓迫時症狀和 tennis elbow 很像，所以 Mill\'s 陽性也要想到 radial tunnel syndrome。',
+    kf: [
+      { t: 0, R: [0, 8, 0, 90, 90], hp: { g: 0.25 }, H: [{ at: 'epiL', palp: true }, 'faD'], cap: '手肘屈曲；PT 觸診外上髁' },
+      { t: 1.6, R: [0, 8, 0, 90, 180], A: [{ at: 'faD', d: 'sup+', k: 'pt', t: 'pronation' }], cap: 'PT 被動把前臂 pronation' },
+      { t: 3.0, R: [0, 8, 0, 90, 180, 75], H: [{ at: 'epiL', palp: true }, 'hand'], A: [{ at: 'hand', d: 'wfl+', k: 'pt', t: '屈腕' }], cap: '手腕完全屈曲' },
+      { t: 4.6, R: [0, 8, 0, 4, 180, 75], A: [{ at: 'faD', d: 'elb-', k: 'pt', t: '伸肘' }], cap: '再把手肘伸直' },
+      { t: 5.6, A: [], X: [{ at: 'epiL', txt: '痛' }], pos: true, cap: '陽性：外上髁痛 → lateral epicondylitis（也拉到 radial n.）' },
+      { t: 7.4 }
+    ], dz: ['epi', 'nerve']
+  },
+  {
+    id: 'maudsley', g: 'epi', name: "Maudsley's test", alt: 'Tennis elbow test — Method III', pos: 'sit', view: [-30, 30], focus: ARMF,
+    props: { table: [-0.55, 0.15, 0.71, -0.06, 0.62] },
+    steps: [['病人', '前臂放在桌上，手指伸直'], ['PT', '阻抗第 3 指（中指）的伸直'], ['說明', '加壓在 extensor digitorum 肌肉與肌腱']],
+    sign: '① 外上髁痛 ② 不痛，但阻抗 supination 與中指伸直無力', ind: '① Lateral epicondylitis ② PIN（posterior interosseous n.）問題（PIN syndrome）',
+    more: 'PIN 是 radial n. 的運動分支，所以「無力但不痛」要想到神經，不是肌腱。',
+    kf: [
+      { t: 0, R: [40, 18, 0, 72, 178], hp: { g: 0 }, cap: '前臂 pronation 放在桌上，手指伸直' },
+      { t: 1.4, hp: { g: 0.55, m: 1 }, H: ['tip'], A: [{ at: 'tip', d: DN3, k: 'pt', t: '往下壓' }, { at: 'tip', d: UP3, k: 'pat', t: '中指往上' }], cap: 'PT 阻抗中指伸直（stress extensor digitorum）' },
+      { t: 3.0, X: [{ at: 'epiL', txt: '痛' }], pos: true, cap: '陽性①：外上髁痛 → lateral epicondylitis' },
+      { t: 4.6, X: [], pos: true, cap: '陽性②：不痛但中指伸直、supination 無力 → PIN syndrome' },
+      { t: 6.4 }
+    ], dz: ['epi', 'nerve']
+  },
+  {
+    id: 'golfer', g: 'epi', name: "Medial epicondylitis (golfer's elbow) test", pos: 'sit', view: [-20, 14], focus: ARMF,
+    steps: [['病人', '前臂 pronation、手肘屈曲'], ['PT', '觸診內上髁'], ['PT', '被動把前臂 supination，再伸直手肘和手腕']],
+    sign: '內上髁痛', ind: 'Medial epicondylitis（golfer\'s elbow）',
+    more: '牽拉的是屈腕與旋前肌群（common flexor-pronator origin，特別是 pronator teres、FCR）。',
+    kf: [
+      { t: 0, R: [0, 8, 0, 100, 180], hp: { g: 0.25 }, H: [{ at: 'epiM', palp: true }, 'faD'], cap: '前臂 pronation、手肘屈曲；PT 觸診內上髁' },
+      { t: 1.6, R: [0, 8, 0, 100, 0], A: [{ at: 'faD', d: 'sup-', k: 'pt', t: 'supination' }], cap: 'PT 被動把前臂 supination' },
+      { t: 3.0, R: [0, 8, 0, 6, 0], A: [{ at: 'faD', d: 'elb-', k: 'pt', t: '伸肘' }], cap: '伸直手肘' },
+      { t: 4.4, R: [0, 8, 0, 6, 0, -60], H: [{ at: 'epiM', palp: true }, 'hand'], A: [{ at: 'hand', d: 'wfl-', k: 'pt', t: '伸腕' }], cap: '再伸直手腕' },
+      { t: 5.6, A: [], X: [{ at: 'epiM', txt: '痛' }], pos: true, cap: '陽性：內上髁痛 → medial epicondylitis' },
+      { t: 7.4 }
+    ], dz: ['epi']
+  },
+  /* ===== nerve ===== */
+  {
+    id: 'wadsworth', g: 'nerve', name: 'Wadsworth elbow flexion test', alt: 'Ulnar nerve', pos: 'stand', view: [0, 8], bi: true,
+    steps: [['病人', '雙側：手肘完全屈曲、手腕伸直、肩胛帶外展並下壓'], ['病人', '維持 1–3 分鐘（或 3–5 分鐘）']],
+    sign: '前臂與手的 ulnar n. 分布區刺麻或感覺異常', ind: 'Cubital tunnel（ulnar n.）syndrome',
+    more: '投影片也寫「症狀應在 5 秒內出現」；考試以老師說法為準。這個姿勢（肩 ABD＋肘屈＋腕伸）讓 cubital tunnel 壓力最大。',
+    kf: [
+      { t: 0, cap: '站姿' },
+      { t: 1.8, R: [0, 70, 80, 140, 0, -50], sc: { elev: -0.015 }, hp: { g: 0 }, cap: '雙側：肩胛帶外展＋下壓、手肘完全屈曲、手腕伸直' },
+      { t: 3.0, cap: '維持 1–3（或 3–5）分鐘' },
+      { t: 4.6, X: [{ at: 'ulnH', txt: '刺麻' }], pos: true, cap: '陽性：ulnar n. 分布（小指、無名指尺側）刺麻 → cubital tunnel syndrome' },
+      { t: 6.6 }
+    ], dz: ['nerve']
+  },
+  {
+    id: 'tinel', g: 'nerve', name: "Tinel's sign (elbow)", alt: 'Ulnar nerve', pos: 'sit', view: [-25, 12], focus: ARMF,
+    steps: [['PT', '輕敲 ulnar groove（olecranon 和內上髁之間）的 ulnar n.']],
+    sign: '前臂與手的 ulnar 分布區刺麻，出現在壓迫點的遠端', ind: '神經感覺纖維再生到的位置',
+    more: '病人感覺異常的最遠端位置＝神經再生的極限。手腕的 Tinel 是測 carpal tunnel（median n.）。',
+    kf: [
+      { t: 0, R: [0, 80, 85, 95, 0], hp: { g: 0.2 }, cap: '肩外展、外轉，手肘屈曲，讓肘內側的 ulnar groove 朝向 PT' },
+      { t: 1.0, H: [{ at: 'cubT', palp: true }], A: [{ at: 'cubT', d: BK, k: 'pt', t: '敲', L: 0.09 }], cap: '輕敲 olecranon 與內上髁之間' }, { t: 1.3, A: [] }, { t: 1.6, A: [{ at: 'cubT', d: BK, k: 'pt', t: '敲', L: 0.09 }] }, { t: 1.9, A: [] }, { t: 2.2, A: [{ at: 'cubT', d: BK, k: 'pt', t: '敲', L: 0.09 }] }, { t: 2.5, A: [] },
+      { t: 2.8, A: [{ at: 'cubT', d: BK, k: 'pt', L: 0.09 }], X: [{ at: 'ulnH', txt: '刺麻往下傳' }], pos: true, cap: '陽性：刺麻往遠端（前臂、手的尺側）傳' },
+      { t: 4.6 }
+    ], dz: ['nerve']
+  },
+  {
+    id: 'pronator', g: 'nerve', name: 'Pronator compression test', alt: 'Median nerve', pos: 'sit', view: [-30, 35], focus: ARMF,
+    props: { table: [-0.55, 0.15, 0.71, -0.06, 0.62] },
+    steps: [['病人', '坐姿，前臂 supination 放在桌上'], ['PT', '壓在近端前臂掌側，pronator teres 肌腹的近端外側'], ['PT', '持續 30–60 秒']],
+    sign: 'Thenar eminence、2、3 指與第 4 指橈側半麻', ind: 'Pronator teres syndrome（median n. 在兩個 pronator teres 頭之間被壓）',
+    more: '和 carpal tunnel syndrome 很像，但不會因為手腕姿勢改變而加重。',
+    kf: [
+      { t: 0, R: [40, 18, 0, 72, 2], hp: { g: 0.15 }, cap: '前臂 supination 放在桌上' },
+      { t: 1.4, H: ['ptm'], A: [{ at: 'ptm', d: DN3, k: 'pt', t: '加壓' }], cap: 'PT 壓在近端前臂掌側（pronator teres 近端外側）' },
+      { t: 2.8, cap: '持續 30–60 秒' },
+      { t: 4.2, X: [{ at: 'thenar', txt: '麻' }, { at: 'radH' }], pos: true, cap: '陽性：thenar、2–3 指、4 指橈側半麻 → pronator teres syndrome' },
+      { t: 6.0 }
+    ], dz: ['nerve']
+  },
+  {
+    id: 'pinch', g: 'nerve', name: 'Pinch grip test', alt: 'Anterior interosseous nerve', pos: 'sit', view: [-90, 4], focus: ['elb', 'wri', 'tip', 'thumb', 'hand'],
+    steps: [['病人', '用食指指尖和拇指指尖捏在一起']],
+    sign: '指腹對指腹（pulp-to-pulp），不是正常的指尖對指尖（tip-to-tip，「OK」手勢）', ind: 'AIN 病變（被夾在 pronator teres 兩個頭之間）',
+    more: 'AIN 支配 FPL 和食指 FDP，負責拇指和食指最遠端那節屈曲，所以壞掉時捏不出圓圈。Jeanne sign：拇指 MCP 過度伸直 → adductor pollicis 無力（ulnar n.）。',
+    kf: [
+      { t: 0, R: [70, 20, 0, 95, 0], hp: { g: 0.1 }, cap: '用食指尖和拇指尖捏在一起' },
+      { t: 1.6, hp: { g: 0.05, p: 1 }, cap: '正常：指尖對指尖（tip-to-tip，像「OK」）' },
+      { t: 3.2, hp: { g: 0.1 } },
+      { t: 4.6, hp: { g: 0.05, q: 1 }, pos: true, cap: '陽性：指腹對指腹（pulp-to-pulp）→ AIN 病變' },
+      { t: 6.6 }
+    ], dz: ['nerve']
+  },
+  /* ===== instability ===== */
+  {
+    id: 'valgus', g: 'inst', name: 'Valgus stress test', pos: 'stand', view: [-15, 10], focus: ARMF,
+    steps: [['病人', '肱骨完全 ER，手肘屈曲 20–30°'], ['PT', '一手在手肘穩定，另一手放在手腕上方'], ['PT', '在前臂遠端施加 ABD／valgus 力']],
+    sign: '和健側比較：鬆、活動度減少或疼痛改變', ind: '（Anterior）MCL 不穩定',
+    more: '屈曲 20–30° 是為了讓 olecranon 離開窩，減少骨頭本身的穩定，才測得到韌帶。',
+    kf: [
+      { t: 0, R: [0, 8, 0, 25, 90], cap: '手肘屈曲 20–30°' },
+      { t: 1.4, R: [0, 8, 80, 25, 0], cap: '肱骨完全 ER' },
+      { t: 2.6, H: ['lcl', 'faD'], A: [{ at: 'faD', d: 'vv+', k: 'pt', t: 'valgus' }], cap: '一手穩定手肘，另一手在手腕上方施加 ABD／valgus 力' },
+      { t: 3.8, R: [0, 8, 80, 25, 0, 0, 0, 9], X: [{ at: 'mcl', txt: '鬆／痛' }], pos: true, cap: '陽性：和健側比較，內側較鬆或痛 → MCL（前束）不穩' },
+      { t: 5.2, R: [0, 8, 80, 25, 0, 0, 0, 0] },
+      { t: 6.4 }
+    ], dz: ['inst', 'throw']
+  },
+  {
+    id: 'movval', g: 'inst', name: 'Moving valgus stress test', pos: 'stand', view: [-20, 8], focus: ARMF,
+    steps: [['病人', '仰躺或站，手臂 ABD、手肘完全屈曲'], ['PT', '給並維持 valgus 力'], ['PT', '快速把手肘伸直']],
+    sign: '在 120°–70° 之間重現疼痛', ind: '（Anterior）MCL 部分撕裂',
+    more: '120°–70° 稱為 shear angle（疼痛區）；模擬投擲 late cocking 到 acceleration 的受力。',
+    kf: [
+      { t: 0, R: [0, 90, 80, 135, 90], H: ['humD', 'faD'], cap: '手臂 ABD、手肘完全屈曲' },
+      { t: 1.2, A: [{ at: 'faD', d: 'vv+', k: 'pt', t: 'valgus' }], cap: '給並維持 valgus 力' },
+      { t: 1.9, R: [0, 90, 80, 120, 90], X: [{ at: 'mcl', txt: '痛' }], pos: true, cap: '快速伸直手肘：120°…' },
+      { t: 2.8, R: [0, 90, 80, 70, 90], X: [{ at: 'mcl', txt: '痛' }], pos: true, cap: '陽性：在 120°–70° 之間重現疼痛 → MCL 部分撕裂' },
+      { t: 3.5, R: [0, 90, 80, 25, 90], X: [], pos: false, cap: '超過這個範圍就不痛' },
+      { t: 5.0 }
+    ], dz: ['inst', 'throw']
+  },
+  {
+    id: 'varus', g: 'inst', name: 'Varus stress test', pos: 'stand', view: [-25, 10], focus: ARMF,
+    steps: [['病人', '手肘微彎 20–30°'], ['PT', '一手穩定手肘並觸診 LCL，另一手放在手腕上方'], ['PT', '施加 ADD／varus 力，重複幾次、壓力漸增']],
+    sign: '過度鬆動，或 soft end feel', ind: '韌帶扭傷（1°、2°、3°）；3° 時合併 posterolateral 不穩（尺骨 supinate／外轉）',
+    kf: [
+      { t: 0, R: [0, 18, 0, 25, 90], cap: '手肘微彎 20–30°' },
+      { t: 1.2, H: [{ at: 'lcl', palp: true }, 'faD'], cap: '一手穩定手肘、觸診 LCL；另一手在手腕上方' },
+      { t: 2.0, R: [0, 18, 0, 25, 90, 0, 0, -3], A: [{ at: 'faD', d: 'vv-', k: 'pt', t: 'varus' }], cap: '施加 ADD／varus 力' },
+      { t: 2.6, R: [0, 18, 0, 25, 90, 0, 0, 0], A: [] },
+      { t: 3.2, R: [0, 18, 0, 25, 90, 0, 0, -5], A: [{ at: 'faD', d: 'vv-', k: 'pt', t: '加壓' }], cap: '重複幾次，壓力漸增' },
+      { t: 3.8, R: [0, 18, 0, 25, 90, 0, 0, 0], A: [] },
+      { t: 4.6, R: [0, 18, 0, 25, 90, 0, 0, -9], A: [{ at: 'faD', d: 'vv-', k: 'pt' }], X: [{ at: 'lcl', txt: '鬆' }], pos: true, cap: '陽性：過度鬆動或 soft end feel → LCL 扭傷' },
+      { t: 6.0, R: [0, 18, 0, 25, 90, 0, 0, 0], A: [] },
+      { t: 6.8 }
+    ], dz: ['inst']
+  },
+  {
+    id: 'plrd', g: 'inst', name: 'Posterolateral rotary drawer test', pos: 'supine', view: [45, 55],
+    steps: [['病人', '仰躺，受測手臂舉過頭，手肘屈曲 40°–90°'], ['PT', '像做膝的 drawer test 一樣握住前臂和上臂'], ['PT', '穩定肱骨，把橈骨和尺骨往後外側推']],
+    sign: '不安（apprehension），或出現凹陷（dimple）', ind: 'LCL 撕裂、肘 posterolateral 不穩（橈尺骨繞著完整的 MCL 轉）',
+    kf: [
+      { t: 0, R: [90, 30, 0, 60, 0], cap: '仰躺' },
+      { t: 1.8, R: [90, 170, 0, 60, 0], cap: '手臂舉過頭，手肘屈曲 40°–90°' },
+      { t: 3.0, H: ['humD', 'faP'], A: [{ at: 'faP', d: 'sup-', k: 'pt', t: '往後外推' }], cap: '穩定肱骨，把橈骨、尺骨往後外側推' },
+      { t: 4.4, X: [{ at: 'face' }, { at: 'radh', txt: '凹陷' }], pos: true, cap: '陽性：不安，或肘外側出現凹陷（dimple）→ LCL 撕裂、PLRI' },
+      { t: 6.2 }
+    ], dz: ['inst']
+  },
+  {
+    id: 'chairpu', g: 'inst', name: 'Chair push-up test', alt: '＆ (prone) push-up test', pos: 'sit', view: [-35, 10], bi: true,
+    props: { armrest: true },
+    steps: [['病人', '坐在有扶手的椅子上，雙手放在扶手；肩 ABD、手肘屈曲、前臂 supination'], ['病人', '伸直手肘把身體撐離椅子'], ['說明', '更吃力的版本：趴著做 push-up（prone push-up test）']],
+    sign: '疼痛或不安', ind: 'PLRI；chair push-up test 也測 MCL 後束',
+    kf: [
+      { t: 0, R: [-60, 60, -10, 105, 0], hp: { g: 0.1 }, cap: '雙手放在扶手；肩 ABD、手肘屈曲、前臂 supination' },
+      { t: 2.0, R: [-50, 28, -10, 45, 0], lift: 0.2, A: [{ at: 'sh', d: UP3, k: 'pat', t: '撐起' }], cap: '伸直手肘，把身體撐離椅子' },
+      { t: 3.0, A: [], X: [{ at: 'lcl', txt: '痛／不安' }, { at: 'face' }], pos: true, cap: '陽性：疼痛或不安 → PLRI' },
+      { t: 4.8, R: [-60, 60, -10, 105, 0], lift: 0, X: [], pos: false },
+      { t: 5.8 }
+    ], dz: ['inst']
+  },
+  /* ===== plica ===== */
+  {
+    id: 'plica', g: 'plica', name: 'Plica impingement tests', alt: 'Flexion-pronation／Extension-supination', pos: 'sit', view: [-40, 14], focus: ARMF,
+    steps: [['PT', '對手肘施加 valgus 負荷，同時被動活動'], ['Flexion-pronation plica test', '前臂維持 pronation，把手肘屈曲'], ['Extension-supination plica test', '前臂維持 supination，把手肘伸直']],
+    sign: '疼痛或 snapping（snapping 比較重要）', ind: 'Plica 問題（synovial fold syndrome）；flexion-pronation 測 anterior radiocapitellar plica',
+    more: '如果只有痛、沒有 snapping，比較不像 plica。Snapping 常在屈曲 90°–110° 時出現。',
+    kf: [
+      { t: 0, R: [0, 15, 0, 20, 180], hp: { g: 0.2 }, H: ['humD', 'faD'], cap: 'PT 握住上臂和前臂' },
+      { t: 0.9, R: [0, 15, 0, 20, 180, 0, 0, 4], A: [{ at: 'faD', d: 'vv+', k: 'pt', t: 'valgus' }], cap: '給 valgus 負荷' },
+      { t: 2.8, R: [0, 15, 0, 120, 180, 0, 0, 4], cap: 'Flexion-pronation：前臂 pronation 下屈曲手肘' },
+      { t: 3.6, X: [{ at: 'lcl', txt: '痛／snapping' }], pos: true, cap: '陽性：痛或 snapping（anterior radiocapitellar plica）' },
+      { t: 4.6, R: [0, 15, 0, 120, 0, 0, 0, 4], X: [], pos: false, cap: '換成前臂 supination' },
+      { t: 6.4, R: [0, 15, 0, 12, 0, 0, 0, 4], cap: 'Extension-supination：前臂 supination 下伸直手肘' },
+      { t: 7.2, X: [{ at: 'lcl', txt: '痛／snapping' }], pos: true, cap: '陽性：痛或 snapping；只有痛的話不太像 plica' },
+      { t: 9.0 }
+    ], dz: ['plica']
+  }
+];
+
+/* ---------- treatment animations (UE2-1 slides 40–45) ---------- */
+const EX = [
+  {
+    id: 'hrdist', g: 'tx1', kind: 'ex', name: 'HR distraction', alt: '肱橈關節牽引', pos: 'supine', view: [35, 50], focus: ['sh', 'elb', 'wri', 'tip', 'head'],
+    steps: [['病人', '仰躺或坐，手臂放在治療床上'], ['PT', '站在病人髖部和上肢之間；上方的手穩定肱骨'], ['PT', '下方的手用手指和 thenar 握住橈骨遠端（不要握到尺骨）'], ['施力', '把橈骨往遠端拉（長軸牽引 → 關節牽開）']],
+    sign: '只握橈骨，力量才會傳到 HR joint。', ind: '增加 HR joint 活動度；處理 pushed elbow（橈骨往近端移位）',
+    kf: [
+      { t: 0, R: [0, 12, 0, 8, 0], hp: { g: 0.15 }, H: ['humD', 'faD'], cap: '穩定肱骨，握住橈骨遠端' },
+      { t: 1.2, A: [{ at: 'faD', d: 'dist', k: 'pt', t: '往遠端拉' }], cap: '把橈骨往遠端拉' }, { t: 2.6, A: [], cap: '放鬆' },
+      { t: 3.4, A: [{ at: 'faD', d: 'dist', k: 'pt', t: '牽引' }], cap: '再拉' }, { t: 4.8, A: [] }, { t: 5.6 }
+    ]
+  },
+  {
+    id: 'hrcomp', g: 'tx1', kind: 'ex', name: 'HR compression', alt: '肱橈關節擠壓（pulled elbow 復位）', pos: 'sit', view: [-40, 14], focus: ARMF,
+    steps: [['病人', '坐或仰躺'], ['PT', '一手從後方穩定手肘（仰躺時手墊在肘下）'], ['PT', '另一手的 thenar 頂住病人的 thenar（拇指互扣）'], ['施力', '同時：伸直病人手腕、推 thenar、沿橈骨長軸擠壓，並把前臂 supination']],
+    sign: '四個動作要同時做。', ind: '把 pulled elbow（橈骨頭半脫位，常見 1–4 歲）復位',
+    kf: [
+      { t: 0, R: [0, 10, 0, 80, 170], hp: { g: 0.2 }, H: ['olec', 'hand'], cap: '一手從後方穩定手肘，另一手拇指互扣' },
+      { t: 2.2, R: [0, 10, 0, 80, 5, -40], A: [{ at: 'hand', d: 'prox', k: 'pt', t: '長軸擠壓' }, { at: 'faD', d: 'sup-', k: 'pt', t: 'supination' }], cap: '同時伸腕、沿橈骨長軸擠壓、supination' },
+      { t: 3.4, A: [], cap: '' }, { t: 4.4, R: [0, 10, 0, 80, 170], A: [] }, { t: 5.2 }
+    ]
+  },
+  {
+    id: 'mwm', g: 'tx1', kind: 'ex', name: 'Lateral elbow MWM', alt: 'Mobilization with movement（tennis elbow）', pos: 'supine', view: [35, 50], focus: ['sh', 'elb', 'wri', 'tip', 'head'],
+    steps: [['病人', '仰躺，手肘伸直、前臂 pronation'], ['PT', '穩定肱骨遠端，對近端前臂施加往外的 lateral glide'], ['病人', '維持 glide 時主動握拳或伸腕（也可以擠球）'], ['重點', '動作必須不痛；也可以用彈力帶自己做']],
+    sign: '做的時候要完全不痛，才代表 glide 方向對了。', ind: 'Lateral epicondylitis：改善不痛的握力（pain-free grip）',
+    kf: [
+      { t: 0, R: [0, 12, 0, 4, 178], hp: { g: 0.1 }, H: ['humD', { at: 'faP', from: MED }], cap: '手肘伸直、前臂 pronation' },
+      { t: 1.4, A: [{ at: 'faP', d: LAT, k: 'pt', t: 'lateral glide' }], cap: 'PT 對近端前臂施加往外的 glide' },
+      { t: 2.6, hp: { g: 1 }, R: [0, 12, 0, 4, 178, -25], cap: '維持 glide，病人握拳／伸腕（必須不痛）' },
+      { t: 4.0, hp: { g: 0.1 }, R: [0, 12, 0, 4, 178, 0] },
+      { t: 5.2, hp: { g: 1 }, R: [0, 12, 0, 4, 178, -25] },
+      { t: 6.4, hp: { g: 0.1 }, R: [0, 12, 0, 4, 178, 0], A: [] }, { t: 7.2 }
+    ]
+  },
+  {
+    id: 'wexstr', g: 'tx2', kind: 'ex', name: 'Wrist extensor self-stretch', alt: '伸腕肌自我伸展', pos: 'stand', view: [-20, 8], focus: ARMF,
+    steps: [['姿勢', '手肘伸直、前臂 pronation'], ['動作', '把手腕往下屈曲（另一手或牆壁幫忙）'], ['調整', '可以改變橈偏／尺偏的角度，伸展不同的伸腕肌']],
+    sign: '感覺到前臂背側、外上髁附近被拉，不要痛。', ind: 'Tennis elbow：增加伸腕肌的延展性',
+    kf: [
+      { t: 0, R: [70, 85, 0, 4, 178], hp: { g: 0.2 }, cap: '手臂往前抬，手肘伸直、前臂 pronation' },
+      { t: 2.0, R: [70, 85, 0, 4, 178, 70], hp: { g: 0.7 }, A: [{ at: 'hand', d: 'wfl+', k: 'pat', t: '另一手往下壓' }], cap: '把手腕往下屈曲，維持' },
+      { t: 4.4, cap: '維持（低負荷、長時間）' },
+      { t: 6.0, R: [70, 85, 0, 4, 178, 0], hp: { g: 0.2 }, A: [] }, { t: 7.0 }
+    ]
+  },
+  {
+    id: 'supstr', g: 'tx2', kind: 'ex', name: 'Forearm supination self-stretch', alt: '前臂旋後自我伸展', pos: 'sit', view: [-30, 35], focus: ARMF,
+    props: { table: [-0.55, 0.15, 0.71, -0.06, 0.62] },
+    steps: [['姿勢', '前臂放在桌上（或貼在身側），手肘維持屈曲'], ['動作', '另一手抓住橈骨遠端，把前臂轉向 supination'], ['重點', '手肘要屈曲，避免用肩膀旋轉代償；力量施在橈骨，不是手']],
+    sign: '施力在橈骨上，不要扭手腕。', ind: 'Supination 受限（例如骨折或固定後）',
+    kf: [
+      { t: 0, R: [40, 18, 0, 72, 120], hp: { g: 0.2 }, cap: '前臂放在桌上，手肘屈曲' },
+      { t: 2.2, R: [40, 18, 0, 72, 0], A: [{ at: 'faD', d: 'sup-', k: 'pat', t: '另一手轉橈骨' }], cap: '另一手抓橈骨遠端，轉到 supination 並維持' },
+      { t: 4.6 }, { t: 6.2, R: [40, 18, 0, 72, 120], A: [] }, { t: 7.0 }
+    ]
+  },
+  {
+    id: 'bicstr', g: 'tx2', kind: 'ex', name: 'Biceps self-stretch', alt: '二頭肌自我伸展（站姿）', pos: 'stand', view: [-80, 6],
+    steps: [['姿勢', '站姿（也可以仰躺讓手臂垂在床邊）'], ['動作', '肩 extension、手肘伸直、前臂 pronation'], ['說明', '同時拉到跨肩關節的長頭']],
+    sign: '要感覺到上臂前側被拉。', ind: '增加 biceps 肌肉肌腱單位的延展性',
+    kf: [
+      { t: 0, R: [-90, 5, 0, 10, 90], cap: '站姿' },
+      { t: 2.2, R: [-90, 45, 0, 0, 180], A: [{ at: 'hand', d: 'el+', k: 'pat', t: '往後' }], cap: '肩往後伸、手肘伸直、前臂 pronation，維持' },
+      { t: 4.6, A: [] }, { t: 6.2, R: [-90, 5, 0, 10, 90] }, { t: 7.0 }
+    ]
+  },
+  {
+    id: 'tristr', g: 'tx2', kind: 'ex', name: 'Triceps self-stretch', alt: '三頭肌自我伸展', pos: 'stand', view: [-120, 10],
+    steps: [['姿勢', '手臂舉過頭（肩完全屈曲）'], ['動作', '手肘完全屈曲，另一手把手肘往後、往下拉'], ['說明', '肩屈曲同時拉到跨肩關節的長頭']],
+    sign: '感覺到上臂後側被拉。', ind: '增加 triceps 肌肉肌腱單位的延展性',
+    kf: [
+      { t: 0, R: [90, 20, 0, 20, 90], cap: '站姿' },
+      { t: 2.0, R: [90, 168, 0, 150, 90], cap: '手臂舉過頭、手肘完全屈曲' },
+      { t: 3.0, A: [{ at: 'elb', d: 'el+', k: 'pat', t: '另一手拉' }], cap: '另一手把手肘往後拉，維持' },
+      { t: 5.2, A: [] }, { t: 6.8, R: [90, 20, 0, 20, 90] }, { t: 7.6 }
+    ]
+  },
+  {
+    id: 'wexdb', g: 'tx3', kind: 'ex', name: 'Wrist extensor strengthening', alt: '啞鈴伸腕（或彈力帶）', pos: 'sit', view: [-40, 18], focus: ARMF, wt: 'R',
+    steps: [['姿勢', '坐姿，前臂支撐、前臂 pronation'], ['動作', '拿啞鈴把手腕往上伸直，再慢慢放下'], ['變化', '用彈力帶不用握（減少握力負擔）']],
+    sign: '慢慢放下（離心）是重點。', ind: 'Tennis elbow 的漸進負荷（progressive loading）',
+    kf: [
+      { t: 0, R: [0, 8, 0, 85, 178, 25], hp: { g: 1 }, cap: '手握啞鈴，手腕自然下垂' },
+      { t: 1.6, R: [0, 8, 0, 85, 178, -45], A: [{ at: 'hand', d: 'wfl-', k: 'pat', t: '伸腕' }], cap: '把手腕往上伸直' },
+      { t: 3.6, R: [0, 8, 0, 85, 178, 25], A: [], cap: '慢慢放下（離心）' },
+      { t: 5.0, R: [0, 8, 0, 85, 178, -45] }, { t: 7.0, R: [0, 8, 0, 85, 178, 25] }, { t: 7.8 }
+    ]
+  },
+  {
+    id: 'prosup', g: 'tx3', kind: 'ex', name: 'Pronation／supination with weighted bar', alt: '不對稱重量棒', pos: 'sit', view: [-30, 30], focus: ARMF, wt: 'R',
+    props: { table: [-0.55, 0.15, 0.71, -0.06, 0.62] },
+    steps: [['姿勢', '前臂放在桌上，手肘 90°'], ['動作', '握住一端加重的棒子，慢慢轉向 pronation、再轉向 supination'], ['說明', '握的位置越遠離重量，負荷越大']],
+    sign: '動作慢、控制好，不要用肩膀代償。', ind: '強化 pronator 與 supinator',
+    kf: [
+      { t: 0, R: [40, 18, 0, 72, 90], hp: { g: 1 }, cap: '握住棒子，前臂中立' },
+      { t: 1.8, R: [40, 18, 0, 72, 170], cap: '慢慢轉到 pronation' },
+      { t: 3.6, R: [40, 18, 0, 72, 90] },
+      { t: 5.4, R: [40, 18, 0, 72, 10], cap: '再轉到 supination' },
+      { t: 7.2, R: [40, 18, 0, 72, 90] }, { t: 8.0 }
+    ]
+  },
+  {
+    id: 'triext', g: 'tx3', kind: 'ex', name: 'Resisted elbow extension (overhead)', alt: '過頭三頭肌伸肘', pos: 'sit', view: [-110, 10], wt: 'R',
+    steps: [['姿勢', '坐姿，手臂舉過頭'], ['動作', '從手肘屈曲（triceps 長頭被拉長）開始，把手肘伸直'], ['動作', '慢慢放回']],
+    sign: '上臂維持不動，只有手肘在動。', ind: '強化 triceps（從長頭被拉長的位置開始）',
+    kf: [
+      { t: 0, R: [90, 165, 0, 145, 90], hp: { g: 1 }, cap: '手臂舉過頭，手肘屈曲' },
+      { t: 1.6, R: [90, 165, 0, 10, 90], A: [{ at: 'hand', d: 'elb-', k: 'pat', t: '伸肘' }], cap: '把手肘伸直' },
+      { t: 3.6, R: [90, 165, 0, 145, 90], A: [], cap: '慢慢放回' },
+      { t: 5.2, R: [90, 165, 0, 10, 90] }, { t: 7.2, R: [90, 165, 0, 145, 90] }, { t: 8.0 }
+    ]
+  },
+  {
+    id: 'roller', g: 'tx3', kind: 'ex', name: 'Wrist roller', alt: '捲線器', pos: 'stand', view: [-15, 10], bi: true, props: { wand: true },
+    steps: [['姿勢', '站姿，雙手往前伸、握住棒子（中間綁繩子和重物）'], ['動作', '兩手輪流伸腕／屈腕，把繩子捲起來，再慢慢放下'], ['變化', '手肘屈曲或前臂 supination，可加強屈肘肌或內上髁的肌群']],
+    sign: '肩胛帶和手肘要穩住。', ind: '強化握力與伸腕肌',
+    kf: [
+      { t: 0, R: [90, 85, 0, 8, 178], hp: { g: 1 }, cap: '雙手往前伸，握住棒子' },
+      { t: 0.8, R: [90, 85, 0, 8, 178, -40], L: [90, 85, 0, 8, 178, 30], cap: '兩手輪流伸腕，把繩子捲起來' },
+      { t: 1.6, R: [90, 85, 0, 8, 178, 30], L: [90, 85, 0, 8, 178, -40] },
+      { t: 2.4, R: [90, 85, 0, 8, 178, -40], L: [90, 85, 0, 8, 178, 30] },
+      { t: 3.2, R: [90, 85, 0, 8, 178, 30], L: [90, 85, 0, 8, 178, -40] },
+      { t: 4.0, R: [90, 85, 0, 8, 178], L: [90, 85, 0, 8, 178], cap: '再慢慢放下' }, { t: 5.0 }
+    ]
+  },
+  {
+    id: 'l3d', g: 'tx2', kind: 'ex', name: 'Low load–long duration (L3D) stretch', alt: '低負荷長時間伸展（collagen creep）', pos: 'supine', view: [35, 50], wt: 'R', focus: ['sh', 'elb', 'wri', 'tip', 'head'],
+    steps: [['姿勢', '仰躺，上臂放在床上、前臂伸出床緣'], ['動作', '手腕綁輕重量（或彈力帶），讓手肘慢慢被拉向伸直'], ['重點', '低負荷、長時間（也叫 collagen creep／plastic flow stretch）']],
+    sign: '重量要輕到可以放很久、不會痛。', ind: '改善屈曲攣縮（elbow flexion contracture），增加伸直角度',
+    kf: [
+      { t: 0, R: [0, 12, 0, 35, 0], hp: { g: 0.3 }, cap: '前臂伸出床緣，手腕掛輕重量' },
+      { t: 4.0, R: [0, 12, 0, 10, 0], A: [{ at: 'hand', d: 'elb-', k: 'pat', t: '重量往下拉' }], cap: '手肘被慢慢拉向伸直，維持很久' },
+      { t: 6.0 }
+    ]
+  }
+];
+TESTS.push(...EX);
+
+/* ---------- clinical reasoning (elbow): suspect → what to test ---------- */
+const DXR = [
+  { id: 'latepi', name: 'Lateral epicondylitis（tennis elbow）', grp: '肌腱',
+    hx: ['約 35 歲左右、慣用側', '外上髁附近漸進性疼痛，在大量手腕、手部活動後加重', '抓握（伸腕肌要收縮穩住手腕）時痛；球拍運動、重複的前臂／手腕工作'],
+    ex: { Observation: '—', AROM: '伸腕、握拳時痛；手肘伸直下抓握最痛', PROM: '被動屈腕＋前臂 pronation＋伸肘（拉長伸腕肌）時痛', Resisted: '<b>阻抗伸腕（特別是 ECRB）、伸中指痛</b>；握力因痛下降', Palpation: '<b>外上髁（common extensor origin）局部壓痛</b>' },
+    tests: [['cozen', '阻抗伸腕＋橈偏，最直接'], ['mills', '被動拉長伸腕肌；也會拉到 radial n.'], ['maudsley', '阻抗中指伸直；無力不痛要想到 PIN']],
+    ddx: '<b>Radial tunnel syndrome</b>（最痛點在外上髁<b>遠端約 4 橫指</b>、阻抗 supination 痛）、PIN syndrome、頸椎 C7 轉移痛、PLRI、plica' },
+  { id: 'medepi', name: "Medial epicondylitis（golfer's elbow）", grp: '肌腱',
+    hx: ['慣用側', '重複屈腕與抓握', '高爾夫、投擲'],
+    ex: { Observation: '—', AROM: '屈腕、pronation 時痛', PROM: '被動 supination＋伸肘＋伸腕（拉長屈腕旋前肌）時痛', Resisted: '<b>阻抗屈腕、pronation 痛</b>', Palpation: '<b>內上髁（common flexor-pronator origin）壓痛</b>' },
+    tests: [['golfer', '被動拉長屈腕旋前肌'], ['valgus', '排除 MCL 問題'], ['tinel', '排除 ulnar n.（同一區）']],
+    ddx: 'MCL sprain／valgus instability、ulnar n. entrapment、pronator teres syndrome' },
+  { id: 'cubital', name: 'Ulnar n. entrapment（cubital tunnel syndrome）', grp: '神經',
+    hx: ['男性、重複屈肘、肘內側直接受壓、cubitus valgus 增加', '手肘骨折或脫位後', '前臂與手的尺側痛或麻，可能往上傳到手肘甚至肩膀；手笨拙、抽筋'],
+    ex: { Observation: '嚴重時手內在肌萎縮', AROM: '重複屈伸、肩 ABD＋肘屈＋腕伸時症狀加重', PROM: '—', Resisted: '<b>手指交叉困難</b>、捏力／握力下降（interossei 無力）', Palpation: 'Ulnar groove 壓痛' },
+    tests: [['wadsworth', '肩 ABD＋肘完全屈曲＋腕伸，讓 cubital tunnel 壓力最大'], ['tinel', '敲 ulnar groove，看刺麻往遠端傳']],
+    ddx: '頸椎（C8–T1）神經根、thoracic outlet syndrome、腕部 Guyon\'s canal；<b>double crush</b>（不只一個地方被壓）' },
+  { id: 'radtun', name: 'Radial tunnel syndrome', grp: '神經',
+    hx: ['工作需要重複伸肘或前臂旋轉', '前臂近端前外側（橈骨頸附近）痛，很像 tennis elbow', '伸肘＋pronation 時痛'],
+    ex: { Observation: '—', AROM: '伸肘＋前臂 pronation 痛', PROM: '—', Resisted: '<b>阻抗 supination 痛</b>；阻抗中指伸直痛', Palpation: '<b>最痛點在外上髁遠端約 4 橫指</b>（不是外上髁本身）' },
+    tests: [['mills', '同時拉到 radial n.'], ['maudsley', '阻抗中指伸直'], ['cozen', '和 tennis elbow 比較壓痛位置']],
+    ddx: 'Lateral epicondylitis（壓痛在外上髁）、PIN syndrome（以無力為主）' },
+  { id: 'pin', name: 'PIN syndrome', grp: '神經',
+    hx: ['在 radial tunnel（Arcade of Frohse 等處）被夾', '手指、手腕伸直變弱，痛不一定明顯'],
+    ex: { Observation: '手腕伸直時往<b>橈側</b>偏（ECU 麻痺）', AROM: '手指伸直無力', PROM: '正常', Resisted: '<b>伸指、伸腕無力</b>，阻抗 supination 無力', Palpation: '—' },
+    tests: [['maudsley', '無力但不痛 → PIN'], ['mills', '比較有沒有 tennis elbow 的痛']],
+    ddx: 'Radial tunnel syndrome、肌腱斷裂、頸椎 C7' },
+  { id: 'wart', name: 'Wartenberg syndrome（radial sensory n.）', grp: '神經',
+    hx: ['外傷、太緊的石膏或錶帶、前臂遠端腫脹', '前臂遠端橈側痛，合併手背橈側麻'],
+    ex: { Observation: '—', AROM: '—', PROM: '—', Resisted: '—', Palpation: '<b>RSN 上 Tinel (+)</b>、局部壓痛' },
+    tests: [['tinel', '改敲前臂遠端橈側的 RSN']],
+    ddx: '理學檢查和 <b>de Quervain tenosynovitis</b> 很像；頸椎 C6' },
+  { id: 'pronator', name: 'Pronator teres syndrome（median n.）', grp: '神經',
+    hx: ['職業性勞損：提購物袋、彈吉他、放導管', '前臂近端掌側痠痛、沉重、容易累', '重複肘部動作加重'],
+    ex: { Observation: '—', AROM: '重複肘部動作誘發', PROM: '—', Resisted: 'Pronator teres 本身正常；其他 median n. 支配的肌肉受影響', Palpation: 'Pronator teres 附近壓痛' },
+    tests: [['pronator', '壓迫 30–60 秒'], ['pinch', '排除 AIN']],
+    ddx: '<b>Carpal tunnel syndrome</b>（會因手腕姿勢改變而加重；pronator teres syndrome 不會）、頸椎 C6–C7' },
+  { id: 'ain', name: 'Anterior interosseous syndrome', grp: '神經',
+    hx: ['直接外傷、前臂骨折、肘窩抽血或注射', '發作前有用力出力', '<b>純運動神經</b>：理論上沒有感覺症狀'],
+    ex: { Observation: '捏東西的手形不對（pinch deformity）', AROM: '拇指、食指末節屈曲無力', PROM: '正常', Resisted: 'FPL、食指 FDP、pronator quadratus 無力', Palpation: '—' },
+    tests: [['pinch', '指腹對指腹 → AIN'], ['pronator', '和 pronator teres syndrome 比較（有沒有麻）']],
+    ddx: 'FPL 肌腱斷裂、pronator teres syndrome' },
+  { id: 'mcl', name: 'MCL sprain／valgus instability', grp: '不穩定',
+    hx: ['投擲類運動員（棒壘球、標槍、網球、四分衛）', '投擲時肘內側急性痛，可能有「啵」一聲', '或漸進性內側痛，合併控球、耐力、球速下降'],
+    ex: { Observation: '可能有屈曲攣縮', AROM: '常有屈曲攣縮；肩 GIRD 明顯', PROM: '—', Resisted: '屈腕旋前肌無力或耐力不足；握力弱（ulnar n.）', Palpation: '<b>MCL 壓痛</b>' },
+    tests: [['valgus', '肘屈 20–30°、肱骨 ER，比較兩側'], ['movval', '120°–70° 痛 → 部分撕裂'], ['chairpu', 'Chair push-up 也測 MCL 後束'], ['tinel', '慢性 valgus 會牽拉 ulnar n.']],
+    ddx: 'Medial epicondylitis、ulnar n. 病變、little leaguer\'s elbow（骨骼未成熟）、capitellum OCD（外側擠壓）',
+    note: '嚴重度：扭傷＝痛但不鬆；部分撕裂＝痛＋輕微鬆（年輕運動員）；完全斷裂＝明顯鬆。臨床上不容易分。' },
+  { id: 'plri', name: 'Posterolateral rotatory instability（PLRI）', grp: '不穩定',
+    hx: ['FOOSH，合併 varus 與 supination 力量', '<b>最常見的慢性手肘不穩</b>', 'Clunking、clicking、手肘不穩的感覺'],
+    ex: { Observation: '—', AROM: '<b>通常不會失去 ROM</b>', PROM: '—', Resisted: '<b>握力通常正常</b>', Palpation: '肘外側痛、壓痛（特別是 RCL）' },
+    tests: [['plrd', '像膝的 drawer；不安或 dimple'], ['chairpu', '撐起身體時痛或不安'], ['varus', '3° 扭傷時合併 posterolateral 不穩']],
+    ddx: 'Lateral epicondylitis、plica、radial head 骨折。<b>Terrible triad</b>：脫位＋LCL 斷裂＋radial head 與 coronoid 骨折',
+    note: '保守治療很少有效，通常轉介手術；術後復發率可達 25%。' },
+  { id: 'plica', name: 'Elbow synovial fold syndrome（plica）', grp: '關節內',
+    hx: ['直接撞擊、重複屈伸（投擲、高爾夫）、扭轉力拉到 plica', '肘外側痛，之後才出現 locking／catching'],
+    ex: { Observation: '—', AROM: '<b>屈曲 90°–110° 時 snapping</b>；伸直受限', PROM: '伸直末端可能卡（olecranon impingement）', Resisted: '—', Palpation: 'Radiocapitellar 關節線壓痛' },
+    tests: [['plica', 'Flexion-pronation／extension-supination；snapping 比痛重要']],
+    ddx: 'Lateral epicondylitis、loose body、radiocapitellar chondromalacia、PLRI' },
+  { id: 'bicrupt', name: 'Distal biceps 肌腱斷裂', grp: '肌腱',
+    hx: ['突然離心負荷（例如搬重物時被往下拉）', '肘前方痛、瘀青'],
+    ex: { Observation: '<b>Popeye sign</b>（肌腹往上縮成一團）', AROM: '屈肘、supination 變弱', PROM: '—', Resisted: '<b>屈肘、supination 無力</b>', Palpation: '肘窩摸不到肌腱' },
+    tests: [['bicapo', 'Aponeurosis 完整時也要找出肌腱斷裂']],
+    ddx: '部分撕裂、bicipitoradial bursitis' },
+  { id: 'tricrupt', name: 'Triceps 肌腱斷裂', grp: '肌腱',
+    hx: ['跌倒時手撐地、手肘被迫屈曲', '肘後方痛、伸肘無力'],
+    ex: { Observation: '肘後方腫、瘀青', AROM: '伸肘無力或無法對抗重力', PROM: '—', Resisted: '<b>伸肘無力</b>', Palpation: 'Olecranon 上方摸到凹陷' },
+    tests: [['tricsq', '擠壓 triceps：痛＝部分；不動＝完全斷裂']],
+    ddx: 'Olecranon bursitis、olecranon 骨折' }
+];
+
+/* ---------- page config: elbow ---------- */
+const PAGE = {
+  joint: 'elbow', first: 'cozen', reason0: 'latepi',
+  dzn: { epi: 'Tendinopathy（epicondylitis）', nerve: 'Neural entrapment', throw: 'Throwing injuries', inst: 'Dislocation & instability', plica: 'Synovial fold syndrome', rupt: '肌腱斷裂' },
+  hero: ['cozen', 'mills', 'valgus', 'pinch', 'wadsworth', 'plrd'],
+  lq: [
+    ['肘關節正常的 carrying angle 大約是？', ['5°–25°（女 > 男）', '0°–5°', '25°–40°', '男 > 女'], 0, '女性比男性大、慣用側比非慣用側大；棒球投手常見 cubitus valgus。'],
+    ['肘伸直時，olecranon 和內外上髁排成什麼？', ['一直線', '等腰三角形', '正方形', '倒三角形'], 0, '伸直：一直線；屈曲：三點成等腰三角形（triangle sign）。'],
+    ['MCL（UCL）哪一束是抵抗 valgus 的主要結構？', ['Anterior bundle', 'Posterior bundle', 'Transverse bundle', 'Annular ligament'], 0, '投影片 UCL 的 ant. 標紅；在 20°–120° 屈曲時繃緊。'],
+    ['哪條肌肉最能限制過度 valgus？', ['Flexor carpi ulnaris', 'Brachioradialis', 'ECRB', 'Anconeus'], 0, '屈腕旋前肌的近端纖維限制 valgus，最主要是 FCU。'],
+    ['Tennis elbow 主要是哪條肌肉的起點？', ['ECRB', 'ECU', 'Brachioradialis', 'Supinator'], 0, 'Common wrist extensor origin，特別是 ECRB。Golfer\'s elbow 則是 pronator teres、FCR。'],
+    ['Radial tunnel syndrome 的最痛點通常在哪裡？', ['外上髁遠端約 4 橫指', '外上髁正上方', '內上髁', '肘窩中央'], 0, '和 tennis elbow 很像，但最痛點比外上髁遠。'],
+    ["Maudsley's test 無力但不痛，代表？", ['PIN syndrome', 'Lateral epicondylitis', 'Pronator teres syndrome', 'MCL sprain'], 0, 'PIN 是 radial n. 的運動分支；痛的話比較像 tennis elbow。'],
+    ['Pinch grip test 陽性（pulp-to-pulp）代表哪條神經？', ['Anterior interosseous n.', 'Ulnar n.', 'Radial sensory n.', 'Posterior interosseous n.'], 0, 'AIN 支配 FPL 和食指 FDP；被夾在 pronator teres 兩頭之間。'],
+    ['Pronator teres syndrome 和 carpal tunnel syndrome 最大的差別？', ['不會因手腕姿勢改變而加重', '一定有夜間麻', '只有運動症狀', '一定影響小指'], 0, '兩者都在 median n. 分布，但 pronator teres syndrome 和手腕姿勢無關。'],
+    ['Saturday night palsy 是 radial n. 在哪裡被壓？', ['Spiral（radial）groove', 'Arcade of Frohse', 'Cubital tunnel', '肘窩'], 0, '手臂掛在椅子扶手上睡著，壓在肱骨的 spiral groove → 垂腕。'],
+    ['手肘最常見的神經壓迫是？', ['Ulnar n.（cubital tunnel）', 'Median n.', 'Radial n.', 'Musculocutaneous n.'], 0, 'Cubital tunnel 伸肘時寬、屈肘時窄；肩 ABD＋肘屈＋腕伸壓力最大。'],
+    ['Moving valgus stress test 陽性時，疼痛出現在幾度之間？', ['120°–70°', '0°–30°', '30°–60°', '140°–120°'], 0, '120°–70° 是 shear angle；代表 MCL 前束部分撕裂。'],
+    ['最常見的慢性手肘不穩定是？', ['Posterolateral rotatory instability', 'Valgus instability', 'Varus instability', 'Anterior instability'], 0, 'PLRI：RCL 斷裂、radial head 往後外側半脫位；FOOSH＋varus＋supination。'],
+    ['Terrible triad 不包括哪一個？', ['MCL 斷裂', '手肘脫位', 'Radial head 骨折', 'Coronoid 骨折'], 0, 'Terrible triad：脫位＋LCL 斷裂＋radial head 與 coronoid 骨折。'],
+    ['手肘是全身第幾常脫位的關節？', ['第 2', '第 1', '第 3', '第 5'], 0, '最常見的保守治療併發症是脫位後僵硬；復位後沒有不穩可在第一週開始復健。'],
+    ['Plica impingement test 哪個表現最重要？', ['Snapping', '只有痛', '無力', '麻'], 0, '只有痛、沒有 snapping 的話不太像 plica；snapping 常在屈曲 90°–110°。'],
+    ['HR compression 的適應症是？', ['Pulled elbow（橈骨頭半脫位）復位', 'Pushed elbow', 'Tennis elbow', '屈曲攣縮'], 0, '同時伸腕、推 thenar、沿橈骨長軸擠壓並 supination。HR distraction 才處理 pushed elbow。'],
+    ['Tennis elbow 保守治療多久沒改善要轉介？', ['6–12 個月', '2 週', '1 個月', '3 年'], 0, '大部分一年內完全緩解；類固醇注射短期可能有效但長期可能有害。'],
+    ['肘關節整體的 capsular pattern 是？', ['屈曲受限多於伸直', '伸直受限多於屈曲', 'Supination 最受限', '各方向相同'], 0, '（課本）Magee：flexion > extension。'],
+    ['正常肘屈曲的 end feel 是？', ['Tissue approximation', 'Bone-to-bone', 'Tissue stretch', 'Empty'], 0, '（課本）伸直是 bone-to-bone；瘦的人屈曲也可能 bone-to-bone。']
+  ]
+};
+
+/* ---------- app ---------- */
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const DZN = PAGE.dzn;
+const ORDER = Object.keys(G).flatMap(g => TESTS.filter(t => t.g === g));
+
+/* ---------- lesion tabs ---------- */
+const arts = [...document.querySelectorAll('#dzwrap .dz')];
+$('#dztabs').innerHTML = arts.map(a => `<button role="tab" data-dz="${a.id}">${esc(a.querySelector('h3').textContent.replace(/（.*）|\(.*\)/, ''))}</button>`).join('');
+function showDz(id) {
+  arts.forEach(a => a.hidden = a.id !== id);
+  document.querySelectorAll('#dztabs button').forEach(b => { const on = b.dataset.dz === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+}
+showDz(arts[0].id);
+$('#dztabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showDz(b.dataset.dz); });
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#dz-"]'); if (!a) return;
+  e.preventDefault(); showDz(a.getAttribute('href').slice(1));
+  $('#lesions').scrollIntoView({ behavior: 'smooth' });
+});
+
+/* chips in lesion cards */
+document.querySelectorAll('.chips[data-dz]').forEach(el => {
+  const ts = TESTS.filter(t => (t.dz || []).includes(el.dataset.dz));
+  el.innerHTML = '<span>相關測試</span>' + ts.map(t => `<button class="chip" data-test="${t.id}">${esc(t.name)} ▸</button>`).join('');
+});
+
+/* ---------- toc highlight ---------- */
+const tocLinks = [...document.querySelectorAll('#toc a')];
+const io = new IntersectionObserver(es => {
+  es.forEach(en => { if (en.isIntersecting) tocLinks.forEach(l => l.classList.toggle('cur', l.getAttribute('href') === '#' + en.target.id)); });
+}, { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('main > section').forEach(s => io.observe(s));
+
+/* ---------- list ---------- */
+const tl = $('#tlist');
+let cur = null, K = null, T = 1, t = 0, playing = false, last = 0, spd = 1, CAPS = [];
+function renderList(f) {
+  f = (f || '').toLowerCase();
+  let h = '';
+  for (const g of Object.keys(G)) {
+    const ts = TESTS.filter(x => x.g === g && (!f || (x.name + ' ' + (x.alt || '') + ' ' + x.ind + ' ' + (x.dz || []).map(d => DZN[d]).join(' ')).toLowerCase().includes(f)));
+    if (!ts.length) continue;
+    h += `<p class="gl">${esc(G[g])}<span>${ts.length}</span></p>` + ts.map(x => `<button class="ti${cur && cur.id === x.id ? ' on' : ''}" data-id="${x.id}">${esc(x.name)}</button>`).join('');
+  }
+  tl.innerHTML = h || '<p class="muted">找不到符合的測試</p>';
+}
+$('#tsel').innerHTML = Object.keys(G).map(g => `<optgroup label="${esc(G[g])}">${TESTS.filter(x => x.g === g).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
+$('#tsel').addEventListener('change', e => load(e.target.value, true));
+$('#q').addEventListener('input', e => renderList(e.target.value));
+tl.addEventListener('click', e => { const b = e.target.closest('.ti'); if (b) load(b.dataset.id, true); });
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-test]'); if (!c) return;
+  load(c.dataset.test, true); $('#tests').scrollIntoView({ behavior: 'smooth' });
+});
+const step = d => { const i = ORDER.findIndex(x => x.id === cur.id); load(ORDER[(i + d + ORDER.length) % ORDER.length].id, true); };
+$('#prevT').addEventListener('click', () => step(-1));
+$('#nextT').addEventListener('click', () => step(1));
+
+$('#gjump').innerHTML = Object.keys(G).map(g => { const f = TESTS.find(x => x.g === g); const n = TESTS.filter(x => x.g === g).length; return `<button class="gj${g.startsWith('ex') || g.startsWith('tx') ? ' ex' : ''}" data-test="${f.id}">${esc(G[g].replace('運動：', '').replace('治療：', ''))}<span>${n}</span></button>`; }).join('');
+
+/* ---------- player ---------- */
+const svg = $('#figSvg');
+const fig = new Fig(svg);
+const VIEWS = { front: [0, 8], back: [180, 8], side: [90, 6], top: [0, 75] };
+function load(id, autoplay) {
+  const tt = TESTS.find(x => x.id === id); if (!tt) return;
+  cur = tt; K = prepKF(tt); T = K[K.length - 1].t;
+  const samples = []; for (let i = 0; i <= 16; i++) samples.push(poseAt(K, T * i / 16).pose);
+  fig.setTest(tt, samples);
+  $('#tg').textContent = G[tt.g];
+  $('#tn').textContent = tt.name;
+  $('#ta').textContent = tt.alt || '';
+  $('#tsel').value = tt.id;
+  $('#steps').innerHTML = tt.steps.map(s => `<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('');
+  const isEx = tt.kind === 'ex';
+  $('#signH').textContent = isEx ? '重點／注意' : '陽性表現（+）';
+  $('#indH').textContent = isEx ? '目的／作用' : '代表 Indication';
+  $('#sign').textContent = tt.sign;
+  $('#ind').textContent = tt.ind;
+  $('#more').textContent = tt.more || '';
+  $('#dzlinks').innerHTML = (tt.dz || []).length ? '回到正課：' + tt.dz.map(d => `<a href="#dz-${d}">${esc(DZN[d])}</a>`).join('、') : '';
+  CAPS = K.map((k, i) => ({ i, t: k.t, cap: k.cap, pos: k.pos })).filter(k => k.cap);
+  $('#marks').innerHTML = CAPS.map((c, j) => `<button class="mk${c.pos ? ' pos' : ''}" style="left:${(c.t / T * 100).toFixed(2)}%" data-t="${c.t}" aria-label="第 ${j + 1} 步"></button>`).join('');
+  $('#phases').innerHTML = CAPS.map((c, j) => `<li><button data-t="${c.t}" class="${c.pos ? 'pos' : ''}"><span>${j + 1}</span>${esc(c.cap)}</button></li>`).join('');
+  renderList($('#q').value);
+  selfQuiz(tt);
+  t = 0; render();
+  if (autoplay) { try { history.replaceState(null, '', '#' + tt.id); } catch (e) {} }
+  playing = !!autoplay; updBtn(); last = performance.now();
+}
+function trailPts(idx) {
+  const a = K[idx], b = K[idx + 1]; if (!b) return null;
+  const pts = []; const n = 14;
+  for (let i = 0; i <= n; i++) {
+    const tt = a.t + (Math.min(t, b.t) - a.t) * i / n;
+    pts.push(skeleton(poseAt(K, tt).pose, cur.pos).hand);
+  }
+  return vlen(sub(pts[0], pts[pts.length - 1])) > 0.03 ? pts : null;
+}
+function render() {
+  const { pose, ov, idx } = poseAt(K, t);
+  fig.draw(pose, Object.assign({}, ov, { trail: trailPts(idx) }));
+  $('#scrub').value = Math.round(t / T * 1000);
+  $('#clock').textContent = t.toFixed(1) + 's';
+  let ci = -1; CAPS.forEach((c, j) => { if (c.t <= t + 1e-6) ci = j; });
+  $('#cap').textContent = ci >= 0 ? CAPS[ci].cap : '';
+  $('#posTag').classList.toggle('on', !!ov.pos);
+  $('#hud').innerHTML = angleText(pose.R).map(x => `<span>${esc(x)}</span>`).join('');
+  document.querySelectorAll('#marks .mk').forEach((m, j) => m.classList.toggle('on', j <= ci));
+  document.querySelectorAll('#phases button').forEach((m, j) => m.classList.toggle('on', j === ci));
+}
+function stageVisible() { const r = $('#tests').getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
+function loop(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (cur && playing) {
+    t += dt * spd;
+    if (t >= T) { if ($('#loop').checked) t = 0; else { t = T; playing = false; updBtn(); } }
+  }
+  if (cur && stageVisible()) render();
+  heroTick(dt);
+  gTick(dt);
+  mTick(dt);
+  requestAnimationFrame(loop);
+}
+function updBtn() { const b = $('#play'); b.textContent = playing ? '❚❚' : '▶'; b.setAttribute('aria-label', playing ? '暫停' : '播放'); }
+$('#play').addEventListener('click', () => { if (t >= T) t = 0; playing = !playing; updBtn(); });
+$('#scrub').addEventListener('input', e => { playing = false; updBtn(); t = e.target.value / 1000 * T; });
+const jump = e => { const m = e.target.closest('[data-t]'); if (!m) return; playing = false; updBtn(); t = +m.dataset.t + 0.001; };
+$('#marks').addEventListener('click', jump);
+$('#phases').addEventListener('click', jump);
+$('#spd').addEventListener('change', e => spd = +e.target.value);
+document.querySelector('.views').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !cur) return;
+  const v = b.dataset.v === 'def' ? cur.view : VIEWS[b.dataset.v];
+  fig.setView(v[0], v[1]);
+});
+let drag = null;
+svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw: fig.cam.yaw, pitch: fig.cam.pitch }; svg.setPointerCapture(e.pointerId); svg.classList.add('grab'); });
+svg.addEventListener('pointermove', e => { if (!drag) return; fig.setView(drag.yaw - (e.clientX - drag.x) * 0.5, drag.pitch + (e.clientY - drag.y) * 0.3); });
+const endDrag = () => { drag = null; svg.classList.remove('grab'); };
+svg.addEventListener('pointerup', endDrag); svg.addEventListener('pointercancel', endDrag);
+document.addEventListener('keydown', e => {
+  if (!cur || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || !stageVisible()) return;
+  if (e.key === ' ') { e.preventDefault(); $('#play').click(); }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault(); playing = false; updBtn();
+    const cs = CAPS.map(c => c.t);
+    if (e.key === 'ArrowRight') { const n = cs.find(x => x > t + 0.01); t = n !== undefined ? n + 0.001 : T; }
+    else { const p = cs.filter(x => x < t - 0.05).pop(); t = p !== undefined ? p + 0.001 : 0; }
+  }
+});
+
+/* ---------- hero loop ---------- */
+const hfig = new Fig($('#heroSvg'));
+const HERO = PAGE.hero;
+let hi = -1, hK = null, hT = 1, ht = 0;
+function heroNext() {
+  hi = (hi + 1) % HERO.length; const tt = TESTS.find(x => x.id === HERO[hi]);
+  hK = prepKF(tt); hT = hK[hK.length - 1].t; ht = 0;
+  const s = []; for (let i = 0; i <= 12; i++) s.push(poseAt(hK, hT * i / 12).pose);
+  hfig.setTest(tt, s);
+  $('#heroName').textContent = tt.name;
+}
+heroNext();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function heroTick(dt) {
+  if ($('#heroSvg').getBoundingClientRect().bottom < 0) return;
+  if (!reduce) ht += dt;
+  if (ht > hT) heroNext();
+  const tt = reduce ? hT * 0.6 : ht;
+  const { pose, ov } = poseAt(hK, tt);
+  hfig.draw(pose, ov);
+  let c = ''; for (const k of hK) if (k.t <= tt && k.cap) c = k.cap;
+  $('#heroCap').textContent = c;
+}
+
+/* ---------- quizzes ---------- */
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const QT = TESTS.filter(x => x.kind !== 'ex');
+function qInd(tt) {
+  const pool = shuffle(QT.filter(x => x.ind !== tt.ind && x.id !== tt.id)).reduce((acc, x) => { if (!acc.includes(x.ind)) acc.push(x.ind); return acc; }, []).slice(0, 3);
+  return { q: `<b>${esc(tt.name)}</b> 陽性代表什麼？`, opts: shuffle([tt.ind, ...pool]), ans: tt.ind, ex: `陽性表現：${tt.sign}`, test: tt.id };
+}
+function qSign(tt) {
+  const pool = shuffle(QT.filter(x => x.id !== tt.id && x.g === tt.g)).concat(shuffle(QT.filter(x => x.g !== tt.g))).slice(0, 3).map(x => x.name);
+  return { q: `哪一個測試的陽性表現是：「${esc(tt.sign)}」？`, opts: shuffle([tt.name, ...pool]), ans: tt.name, ex: `代表：${tt.ind}`, test: tt.id };
+}
+const LQ = PAGE.lq.map(([q, o, a, ex]) => ({ q: esc(q), opts: o.slice(), ans: o[a], ex }));
+let score = 0, tot = 0;
+function renderQ(box, Q, count) {
+  box.innerHTML = `<p class="qq">${Q.q}</p><div class="opts">${Q.opts.map((o, i) => `<button class="opt" data-i="${i}"><span>${'ABCD'[i]}</span>${esc(o)}</button>`).join('')}</div><p class="qex"></p>`;
+  delete box.dataset.done;
+  box.querySelector('.opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b || box.dataset.done) return;
+    box.dataset.done = 1;
+    const ok = Q.opts[+b.dataset.i] === Q.ans;
+    box.querySelectorAll('.opt').forEach((x, i) => { if (Q.opts[i] === Q.ans) x.classList.add('right'); });
+    if (!ok) b.classList.add('wrong');
+    box.querySelector('.qex').innerHTML = `<b class="${ok ? 'ok' : 'no'}">${ok ? '答對了！' : '再想想。'}</b> ` + esc(Q.ex) + (Q.test && count ? ` <button class="chip" data-test="${Q.test}">看動畫 ▸</button>` : '');
+    if (count) { tot++; if (ok) score++; $('#qscore').textContent = `答對 ${score}／${tot}`; }
+  });
+}
+function selfQuiz(tt) {
+  const box = $('#selfq');
+  if (tt.kind === 'ex') { box.innerHTML = ''; return; }
+  box.innerHTML = '<h4>考考自己</h4><div></div>';
+  renderQ(box.lastElementChild, qInd(tt), false);
+}
+$('#qnext').addEventListener('click', () => {
+  let Q;
+  if (Math.random() < 0.5) { const tt = QT[Math.floor(Math.random() * QT.length)]; Q = Math.random() < 0.5 ? qInd(tt) : qSign(tt); }
+  else { const b = LQ[Math.floor(Math.random() * LQ.length)]; Q = Object.assign({}, b, { opts: shuffle(b.opts.slice()) }); }
+  renderQ($('#qarea'), Q, true);
+});
+
+
+
+/* ---------- clinical reasoning ---------- */
+{
+  const TB = Object.fromEntries(TESTS.map(x => [x.id, x]));
+  const grps = [...new Set(DXR.map(d => d.grp))];
+  $('#rlist').innerHTML = grps.map(g => `<p class="gl">${esc(g)}</p>` + DXR.filter(d => d.grp === g).map(d => `<button role="tab" data-r="${d.id}">${esc(d.name)}</button>`).join('')).join('');
+  const plain = s => String(s).replace(/<[^>]+>/g, '');
+  $('#rsel').innerHTML = grps.map(g => `<optgroup label="${esc(g)}">${DXR.filter(d => d.grp === g).map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}</optgroup>`).join('');
+  $('#rsel').addEventListener('change', e => showR(e.target.value));
+  function showR(id) {
+    const d = DXR.find(x => x.id === id);
+    $('#rsel').value = id;
+    document.querySelectorAll('#rlist button').forEach(b => { const on = b.dataset.r === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    const exRows = Object.entries(d.ex).map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+    const tl = d.tests.map(([tid, why], i) => { const t = TB[tid]; return `<li><div class="rt"><span class="rn">${i + 1}</span><button class="chip" data-test="${tid}">${esc(t.name)} ▸</button></div><p class="rwhy">${esc(why)}</p><p class="rpos"><b>(+)</b> ${esc(t.sign)}</p></li>`; }).join('');
+    const soap = ['O：'].concat(Object.entries(d.ex).filter(([, v]) => v !== '—').map(([k, v]) => `- ${k}：＿＿＿（預期：${plain(v)}）`))
+      .concat(['- Special tests：' + d.tests.map(([tid]) => TB[tid].name + ' (＋／－)').join('、')]).join('\n');
+    $('#rpanel').innerHTML = `<h3>${esc(d.name)}</h3>
+      <div class="rgrid">
+        <div><h4>病史線索（S）</h4><ul>${d.hx.map(h => `<li>${h}</li>`).join('')}</ul>
+          <h4>理學檢查預期會看到</h4><table class="mini"><thead><tr><th>項目</th><th>預期</th></tr></thead><tbody>${exRows}</tbody></table></div>
+        <div><h4>建議的 special tests（依序）</h4><ol class="rtests">${tl}</ol>
+          ${d.note ? `<p class="tip">${d.note}</p>` : ''}
+          <h4>要鑑別／排除</h4><p>${d.ddx}</p></div>
+      </div>
+      <div class="soap"><div class="soaph"><h4>SOAP：O 範本</h4><button class="chip" id="soapCopy">複製</button></div><pre id="soapTxt">${esc(soap)}</pre><p class="muted sm2">＿＿＿ 填入實際結果；括號內是這個診斷「預期」會看到的，寫報告時要刪掉。</p></div>`;
+    $('#soapCopy').addEventListener('click', () => {
+      const txt = $('#soapTxt').textContent;
+      navigator.clipboard.writeText(txt).then(() => { $('#soapCopy').textContent = '已複製'; }).catch(() => {
+        const r = document.createRange(); r.selectNodeContents($('#soapTxt')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#soapCopy').textContent = '已選取，請按複製';
+      });
+    });
+  }
+  $('#rlist').addEventListener('click', e => { const b = e.target.closest('button[data-r]'); if (b) showR(b.dataset.r); });
+  showR(PAGE.reason0);
+}
+
+/* ---------- guess-the-test ---------- */
+const gfig = new Fig($('#gSvg'));
+let gTest = null, gK = null, gT = 1, gt = 0, gPlay = true, gScore = 0, gTot = 0, gDone = false, gOpts = [];
+const strip = K0 => K0.map(k => Object.assign({}, k, {
+  cap: '', pos: false,
+  A: (k.A || []).map(x => Object.assign({}, x, { t: undefined })),
+  X: (k.X || []).map(x => { const sp = typeof x === 'string' ? { at: x } : (Array.isArray(x) ? { at: x[0], o: x[1] } : Object.assign({}, x)); sp.txt = sp.at === 'face' ? ' ' : undefined; return sp; })
+}));
+function gNew() {
+  let tt; do { tt = QT[Math.floor(Math.random() * QT.length)]; } while (gTest && tt.id === gTest.id);
+  gTest = tt; gK = strip(prepKF(tt)); gT = gK[gK.length - 1].t; gt = 0; gDone = false;
+  const s = []; for (let i = 0; i <= 14; i++) s.push(poseAt(gK, gT * i / 14).pose);
+  gfig.setTest(tt, s);
+  const hard = $('#ghard').checked;
+  const same = shuffle(QT.filter(x => x.g === tt.g && x.id !== tt.id));
+  const other = shuffle(QT.filter(x => x.g !== tt.g));
+  const pool = (hard ? same.concat(other) : shuffle(same.concat(other))).slice(0, 3);
+  gOpts = shuffle([tt, ...pool]);
+  $('#gopts').innerHTML = gOpts.map((o, i) => `<button class="opt" data-i="${i}"><span>${'ABCD'[i]}</span>${esc(o.name)}</button>`).join('');
+  $('#gex').innerHTML = '';
+  gPlay = true; $('#gplay').textContent = '❚❚';
+}
+$('#gopts').addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b || gDone) return;
+  gDone = true; const pick = gOpts[+b.dataset.i]; const ok = pick.id === gTest.id;
+  $('#gopts').querySelectorAll('.opt').forEach((x, i) => { if (gOpts[i].id === gTest.id) x.classList.add('right'); });
+  if (!ok) b.classList.add('wrong');
+  gTot++; if (ok) gScore++; $('#gscore').textContent = `答對 ${gScore}／${gTot}`;
+  $('#gex').innerHTML = `<b class="${ok ? 'ok' : 'no'}">${ok ? '答對了！' : '答案是 ' + esc(gTest.name) + '。'}</b> 陽性：${esc(gTest.sign)} → ${esc(gTest.ind)} <button class="chip" data-test="${gTest.id}">看完整步驟 ▸</button>`;
+});
+$('#gnext').addEventListener('click', gNew);
+$('#gplay').addEventListener('click', () => { gPlay = !gPlay; $('#gplay').textContent = gPlay ? '❚❚' : '▶'; });
+$('#gscrub').addEventListener('input', e => { gPlay = false; $('#gplay').textContent = '▶'; gt = e.target.value / 1000 * gT; });
+document.querySelector('.gviews').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !gTest) return;
+  const v = b.dataset.gv === 'def' ? gTest.view : VIEWS[b.dataset.gv]; gfig.setView(v[0], v[1]);
+});
+{ let gd = null; const gs = $('#gSvg');
+  gs.addEventListener('pointerdown', e => { gd = { x: e.clientX, y: e.clientY, yaw: gfig.cam.yaw, pitch: gfig.cam.pitch }; gs.setPointerCapture(e.pointerId); });
+  gs.addEventListener('pointermove', e => { if (gd) gfig.setView(gd.yaw - (e.clientX - gd.x) * 0.5, gd.pitch + (e.clientY - gd.y) * 0.3); });
+  gs.addEventListener('pointerup', () => gd = null); gs.addEventListener('pointercancel', () => gd = null); }
+function gTick(dt) {
+  if (!gTest) return;
+  const r = $('#gSvg').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  if (gPlay) { gt += dt; if (gt > gT) gt = 0; }
+  const { pose, ov } = poseAt(gK, gt);
+  gfig.draw(pose, ov);
+  $('#gscrub').value = Math.round(gt / gT * 1000);
+}
+gNew();
+
+/* ---------- SHR widget ---------- */
+let shr = () => {};
+if ($('#shrSvg')) {
+const sfig = new Fig($('#shrSvg'));
+const STEST = { pos: 'stand', view: [180, 6], kf: [] };
+const shrPose = d => { const R = [0, d, d > 90 ? Math.min(90, (d - 90) * 1.2) : 0, 4, 0]; return { R, L: LREST.slice(), tr: [0, 0, 0], sc: autoScap(R, null), scL: autoScap(LREST, null) }; };
+sfig.setTest(STEST, [shrPose(0), shrPose(180)]);
+shr = function () {
+  const d = +$('#shrRange').value;
+  const st = Math.max(0, d - 30) / 3, gh = d - st;
+  $('#shrDeg').textContent = d + '°';
+  $('#shrGH').style.width = (gh / 180 * 100) + '%'; $('#shrST').style.width = (st / 180 * 100) + '%';
+  $('#shrGHv').textContent = Math.round(gh) + '°'; $('#shrSTv').textContent = Math.round(st) + '°';
+  $('#shrPhase').textContent = d < 30 ? 'Phase 1：主要是肱骨在動，肩胛 setting、幾乎不動。' : d <= 90 ? 'Phase 2：GH：ST ≈ 2:1；肩胛 posterior tilt、ext. rot.，鎖骨上抬約 15°。' : 'Phase 3：GH：ST ≈ 2:1；肱骨需 ER 約 90° 才能避開肩峰；鎖骨再上抬並後旋。';
+  const arc = $('#shrArc');
+  if (d >= 60 && d <= 120) { arc.textContent = 'Painful arc 60–120°：subacromial impingement'; arc.className = 'arc on'; }
+  else if (d >= 160) { arc.textContent = '最後 10–20°：AC joint 疼痛區'; arc.className = 'arc on'; }
+  else { arc.textContent = '　'; arc.className = 'arc'; }
+  const p = shrPose(d); p.sc = { up: st };
+  sfig.draw(p, { H: [], A: [], X: d >= 60 && d <= 120 ? ['acr'] : d >= 160 ? [{ at: 'acr', o: [0.02, 0.01, 0] }] : [] });
+}
+$('#shrRange').addEventListener('input', shr);
+new ResizeObserver(shr).observe($('#shrSvg'));
+
+}
+
+renderList('');
+const h0 = location.hash.slice(1);
+const fromHash = TESTS.some(x => x.id === h0);
+load(fromHash ? h0 : PAGE.first, false);
+if (fromHash) $('#tests').scrollIntoView();
+if (h0.startsWith('dz-') && document.getElementById(h0)) { showDz(h0); $('#lesions').scrollIntoView(); }
+
+let mTick = () => {}, mRender = () => {};
+if ($('#mSvg') && typeof MACT !== 'undefined') {
+/* ---------- muscles × actions (Table 5.16) ---------- */
+const mfig = new Fig($('#mSvg')); mfig.focus = true;
+let mMode = 'act', mSel = MACT[0], mK = null, mT = 1, mt = 0, mPlay = true, mHi = null, mPin = null, mRows = [], mTest = null, mTimes = null;
+const mStr = name => MG[name] || [];
+function mChips() {
+  if (mMode === 'act') {
+    const grp = [['flex', 'ext', 'hadd', 'habd', 'abd', 'add', 'ir', 'er'], ['selev', 'sdep', 'spro', 'sret', 'sup', 'sdown'], ['eflex', 'eext']];
+    $('#mchips').innerHTML = grp.map(g => g.map(id => { const a = MACT.find(x => x.id === id); return `<button data-m="${id}" class="${a === mSel ? 'on' : ''}">${esc(a.zh)}<small>${esc(a.en)}</small></button>`; }).join('')).join('<span class="msep"></span>');
+  } else {
+    $('#mchips').innerHTML = MNERVE.map((n, i) => `<button data-n="${i}" class="${n === mSel ? 'on' : ''}">${esc(n.n.replace(/（.*）/, ''))}<small>${esc(n.n.match(/（(.*)）/)?.[1] || '')}</small></button>`).join('');
+  }
+}
+function mLoad(sel) {
+  mSel = sel; mPin = null; mHi = null;
+  let kf, view;
+  if (mMode === 'act') {
+    const [, R0, s0] = sel.kf[0], [d, R1, s1] = sel.kf[1];
+    mTimes = [0.5, 0.5 + d, 1.3 + d, 1.3 + 2 * d];
+    kf = [{ t: 0, R: R0, sc: s0 || null }, { t: mTimes[0], R: R0, sc: s0 || null }, { t: mTimes[1], R: R1, sc: s1 || null }, { t: mTimes[2], R: R1, sc: s1 || null }, { t: mTimes[3], R: R0, sc: s0 || null }, { t: mTimes[3] + 0.4 }];
+    view = sel.view;
+    mRows = sel.m.map(([mu, nv, rt]) => ({ mu, nv, rt, s: mStr(mu) }));
+    $('#mtitle').textContent = sel.en + '｜' + sel.zh;
+    $('#mnote').textContent = sel.note || '';
+  } else {
+    mTimes = null;
+    kf = [{ t: 0, R: [0, 20, 0, 30, 90] }, { t: 1 }];
+    view = [35, 10];
+    mRows = sel.m.map(mu => ({ mu, nv: sel.n.replace(/（.*）/, ''), rt: sel.r, s: mStr(mu) }));
+    $('#mtitle').textContent = sel.n;
+    $('#mnote').textContent = sel.tip ? '臨床：' + sel.tip : '';
+  }
+  mTest = { pos: 'stand', view, props: {}, kf };
+  mK = prepKF(mTest); mT = mK[mK.length - 1].t; mt = 0;
+  const samples = []; for (let i = 0; i <= 10; i++) samples.push(poseAt(mK, mT * i / 10).pose);
+  mfig.setTest(mTest, samples);
+  $('#mbody').innerHTML = mRows.map((r, i) => `<tr class="mr" data-i="${i}"><td><span class="num">${i + 1}</span></td><td class="mn">${esc(r.mu)}</td><td>${esc(r.nv)}</td><td class="mrt">${esc(r.rt)}</td></tr>`).join('');
+  $('#mplay').hidden = mMode !== 'act'; $('#mscrub').hidden = mMode !== 'act';
+  mChips(); mRender();
+}
+mRender = function () {
+  if (!mK) return;
+  const { pose } = poseAt(mK, mt);
+  const act = new Set(mRows.flatMap(r => r.s));
+  const lab = mRows.map((r, i) => [r.s[Math.floor(r.s.length / 2)], i + 1]).filter(x => x[0]);
+  const hi = mPin !== null ? new Set(mRows[mPin].s) : mHi;
+  mfig.draw(pose, { H: [], A: [], X: [], MUS: { act, hi, lab, ghost: $('#mghost').checked } });
+  if (mTimes) {
+    $('#mscrub').value = Math.round(mt / mT * 1000);
+    $('#mcap').textContent = mt < mTimes[0] ? '起始姿勢' : mt < mTimes[1] ? mSel.zh + '：紅色肌肉收縮（向心）' : mt < mTimes[2] ? '維持' : '回到起始（同一群肌肉離心控制）';
+  } else $('#mcap').textContent = mSel.n + '：' + mRows.map(r => r.mu).join('、');
+  document.querySelectorAll('#mbody tr').forEach((tr, i) => tr.classList.toggle('hi', i === mPin));
+}
+function mVisible() { const r = $('#muscles').getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
+mTick = function (dt) {
+  if (!mK || !mVisible()) return;
+  if (mPlay && mTimes) { mt += dt; if (mt >= mT) mt = 0; }
+  mRender();
+}
+document.querySelector('.mtabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  mMode = b.dataset.mm; document.querySelectorAll('.mtabs button').forEach(x => x.classList.toggle('on', x === b));
+  mLoad(mMode === 'act' ? MACT[0] : MNERVE[0]);
+});
+$('#mchips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  mLoad(b.dataset.m ? MACT.find(x => x.id === b.dataset.m) : MNERVE[+b.dataset.n]);
+});
+$('#mbody').addEventListener('mouseover', e => { const tr = e.target.closest('tr'); mHi = tr ? new Set(mRows[+tr.dataset.i].s) : null; });
+$('#mbody').addEventListener('mouseleave', () => { mHi = null; });
+$('#mbody').addEventListener('click', e => { const tr = e.target.closest('tr'); if (!tr) return; const i = +tr.dataset.i; mPin = mPin === i ? null : i; mRender(); });
+$('#mplay').addEventListener('click', () => { mPlay = !mPlay; $('#mplay').textContent = mPlay ? '❚❚' : '▶'; $('#mplay').setAttribute('aria-label', mPlay ? '暫停' : '播放'); });
+$('#mscrub').addEventListener('input', e => { mPlay = false; $('#mplay').textContent = '▶'; mt = e.target.value / 1000 * mT; mRender(); });
+$('#mghost').addEventListener('change', mRender);
+$('#mviews').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const v = b.dataset.v === 'def' ? mTest.view : VIEWS[b.dataset.v]; mfig.setView(v[0], v[1]); mRender(); });
+{ const ms = $('#mSvg'); let md = null;
+  ms.addEventListener('pointerdown', e => { md = { x: e.clientX, y: e.clientY, yaw: mfig.cam.yaw, pitch: mfig.cam.pitch }; ms.setPointerCapture(e.pointerId); });
+  ms.addEventListener('pointermove', e => { if (md) { mfig.setView(md.yaw - (e.clientX - md.x) * 0.5, md.pitch + (e.clientY - md.y) * 0.3); if (!mPlay) mRender(); } });
+  const up = () => { md = null; }; ms.addEventListener('pointerup', up); ms.addEventListener('pointercancel', up); }
+mLoad(MACT[0]);
+
+}
+window.addEventListener('sk3d-ready', () => { shr(); mRender(); render(); });
+/* ---------- figure style switch ---------- */
+function styleBtns() { document.querySelectorAll('.stylesw button').forEach(b => { const on = b.dataset.s === STYLE.mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
+document.querySelectorAll('.stylesw').forEach(w => w.addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b) setStyle(b.dataset.s); }));
+window.addEventListener('figstyle', () => { styleBtns(); render(); shr(); });
+styleBtns();
+requestAnimationFrame(loop);
+}
+
+    </script>
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+    <script type="module">
+    import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+try {
+  const R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  R.setPixelRatio(1); R.setClearColor(0x000000, 0); R.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 80);
+  scene.add(cam);
+  scene.add(new THREE.HemisphereLight(0xfff8ee, 0x24393e, 1.35));
+  const key = new THREE.DirectionalLight(0xffffff, 1.9); key.position.set(0.5, 0.9, 1); cam.add(key);
+  const rim = new THREE.DirectionalLight(0x9fe3ea, 1.0); rim.position.set(-1, 0.4, -0.8); cam.add(rim);
+  const matBone = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, metalness: 0 });
+  const matTest = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0, color: 0xfff1e0, emissive: 0x3a2410 });
+  const matBad = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0, color: 0xff7a8c, emissive: 0x401018 });
+  const matFurn = new THREE.MeshStandardMaterial({ color: 0x2b5158, roughness: 0.9, transparent: true, opacity: 0.85 });
+  const matWall = new THREE.MeshStandardMaterial({ color: 0x1f444b, roughness: 1, transparent: true, opacity: 0.55 });
+  const matFloor = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.25, depthWrite: false });
+  const matBall = new THREE.MeshStandardMaterial({ color: 0xffb347, roughness: 0.5 });
+  const groups = {};
+  const TEST = ['humR', 'ulnaR', 'radR', 'handR'];
+  const extra = new THREE.Group(); scene.add(extra); let extraKey = '';
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(0.42, 40), matFloor); floor.rotation.x = -Math.PI / 2; floor.position.y = 0.002; scene.add(floor);
+  function syncExtra(o) {
+    const k = JSON.stringify([o.boxes, o.balls]); floor.visible = !!o.floor;
+    if (k === extraKey) return; extraKey = k;
+    extra.clear();
+    for (const b of o.boxes) { const [x0, x1, y0, y1, z0, z1] = b.b; const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), b.k === 'wall' ? matWall : matFurn); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); extra.add(m); }
+  }
+  const ballMeshes = [];
+  function syncBalls(balls, tf) {
+    while (ballMeshes.length < balls.length) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), matBall); scene.add(m); ballMeshes.push(m); }
+    ballMeshes.forEach((m, i) => { const b = balls[i]; m.visible = !!b; if (b) { m.position.set(b.c[0], b.c[1], b.c[2]); m.scale.setScalar(b.r); } });
+  }
+  /* ---- muscles: tapered tubes along a Catmull-Rom path ---- */
+  const MSEG = 26, MRING = 10, musMeshes = [];
+  const MCOL = [[0xb8c2c4, 0.32, 0x000000], [0xd23b33, 0.96, 0x3a0805], [0x2ee6a0, 1, 0x0b5a3a], [0xc8584f, 0.4, 0x000000]];
+  function musMesh() {
+    const g = new THREE.BufferGeometry(), n = (MSEG + 1) * MRING;
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    const idx = [];
+    for (let i = 0; i < MSEG; i++) for (let j = 0; j < MRING; j++) { const a = i * MRING + j, b = i * MRING + (j + 1) % MRING, c = a + MRING, d = b + MRING; idx.push(a, c, b, b, c, d); }
+    g.setIndex(idx);
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0, transparent: true }));
+    m.frustumCulled = false; scene.add(m); return m;
+  }
+  const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vN = new THREE.Vector3();
+  function syncMuscles(list) {
+    while (musMeshes.length < list.length) musMeshes.push(musMesh());
+    musMeshes.forEach((m, k) => {
+      const ms = list[k]; m.visible = !!ms; if (!ms) return;
+      const st = MCOL[ms.st || 0]; m.material.color.setHex(st[0]); m.material.opacity = st[1]; m.material.emissive.setHex(st[2]);
+      m.material.depthWrite = st[1] > 0.5; m.renderOrder = ms.st === 2 ? 5 : st[1] > 0.5 ? 0 : 2; m.material.depthTest = ms.st !== 2; m.material.opacity = ms.st === 2 ? 0.92 : st[1];
+      const curve = new THREE.CatmullRomCurve3(ms.pts.map(p => new THREE.Vector3(p[0], p[1], p[2])), false, 'centripetal');
+      const fr = curve.computeFrenetFrames(MSEG, false), P = m.geometry.attributes.position.array, N = m.geometry.attributes.normal.array;
+      for (let i = 0; i <= MSEG; i++) {
+        const s = i / MSEG; curve.getPointAt(s, vA);
+        const r = ms.r * (0.28 + 0.72 * Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, (s - 0.04) / 0.92))), 0.7));
+        for (let j = 0; j < MRING; j++) {
+          const a = j / MRING * Math.PI * 2;
+          vN.copy(fr.normals[i]).multiplyScalar(Math.cos(a)).addScaledVector(fr.binormals[i], Math.sin(a));
+          const o = (i * MRING + j) * 3; vB.copy(vA).addScaledVector(vN, r);
+          P[o] = vB.x; P[o + 1] = vB.y; P[o + 2] = vB.z; N[o] = vN.x; N[o + 1] = vN.y; N[o + 2] = vN.z;
+        }
+      }
+      m.geometry.attributes.position.needsUpdate = true; m.geometry.attributes.normal.needsUpdate = true;
+    });
+  }
+
+  /* ---- cartoon person (flat colours + outline), driven by the same bone matrices ---- */
+  const TOON = new THREE.Group(); scene.add(TOON);
+  const skelRoot = new THREE.Group(); scene.add(skelRoot);
+  const TC = { skin: 0xc89567, shirt: 0x4f5d94, shirtD: 0x3b477a, pants: 0x34405e, hair: 0x231c19, shoe: 0x2b2b35, line: 0x242a40, eye: 0x1b1b22, bad: 0xe0484f };
+  const gradTex = new THREE.DataTexture(new Uint8Array([170, 170, 170, 255, 235, 235, 235, 255, 255, 255, 255, 255]), 3, 1);
+  gradTex.minFilter = gradTex.magFilter = THREE.NearestFilter; gradTex.needsUpdate = true;
+  const tmat = c => new THREE.MeshToonMaterial({ color: c, gradientMap: gradTex });
+  const M = { skin: tmat(TC.skin), shirt: tmat(TC.shirt), pants: tmat(TC.pants), hair: tmat(TC.hair), shoe: tmat(TC.shoe), eye: new THREE.MeshBasicMaterial({ color: TC.eye }), scap: tmat(0x8494cc), bad: tmat(TC.bad) };
+  M.scap.side = THREE.DoubleSide; M.bad.side = THREE.DoubleSide;
+  const outMat = new THREE.MeshBasicMaterial({ color: TC.line, side: THREE.BackSide });
+  outMat.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', 'vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.0); mvPosition.xyz += normalize(normalMatrix * normal) * 0.0065; gl_Position = projectionMatrix * mvPosition;'); };
+  const mk = (geo, mat, line = true) => {
+    const g = new THREE.Group(); g.matrixAutoUpdate = false;
+    const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; g.add(m);
+    if (line) { const o = new THREE.Mesh(geo, outMat); o.frustumCulled = false; g.add(o); }
+    g.userData.m = m; TOON.add(g); return g;
+  };
+  const CYL = new THREE.CylinderGeometry(1, 1, 1, 18, 1, true), SPH = new THREE.SphereGeometry(1, 22, 16);
+  const vY = new THREE.Vector3(0, 1, 0), tv = new THREE.Vector3(), tv2 = new THREE.Vector3(), tq = new THREE.Quaternion(), ts = new THREE.Vector3(), tmx = new THREE.Matrix4();
+  const V = a => new THREE.Vector3(a[0], a[1], a[2]);
+  function seg(g, a, b, r) { // cylinder from a to b with radius r
+    tv.subVectors(b, a); const L = Math.max(1e-4, tv.length()); tq.setFromUnitVectors(vY, tv.multiplyScalar(1 / L));
+    tv2.addVectors(a, b).multiplyScalar(0.5); g.matrix.compose(tv2, tq, ts.set(r, L, r)); g.visible = true;
+  }
+  function ball(g, c, r) { g.matrix.compose(c, tq.identity(), ts.set(r, r, r)); g.visible = true; }
+  function frame(g, c, x, y, z, sx = 1, sy = 1, sz = 1) { tmx.makeBasis(x, y, z); tq.setFromRotationMatrix(tmx); g.matrix.compose(c, tq, ts.set(sx, sy, sz)); g.visible = true; }
+  const P = {};
+  const part = (k, geo, mat, line) => (P[k] = mk(geo, mat, line));
+  part('torso', new RoundedBoxGeometry(0.35, 0.5, 0.22, 4, 0.07), M.shirt);
+  part('pelvis', new RoundedBoxGeometry(0.33, 0.17, 0.2, 4, 0.06), M.pants);
+  part('neck', CYL, M.skin); part('head', SPH, M.skin);
+  part('hair', new THREE.SphereGeometry(1, 22, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), M.hair);
+  part('eyeR', SPH, M.eye, false); part('eyeL', SPH, M.eye, false); part('mouth', new THREE.BoxGeometry(0.034, 0.006, 0.006), M.eye, false);
+  part('earR', SPH, M.skin); part('earL', SPH, M.skin);
+  const scapGeo = sd => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3)); g.setIndex([0, 1, 2]); return g; };
+  for (const sd of ['R', 'L']) {
+    part('sleeve' + sd, CYL, M.shirt); part('cap' + sd, SPH, M.shirt);
+    part('ua' + sd, CYL, M.skin); part('elb' + sd, SPH, M.skin); part('fa' + sd, CYL, M.skin); part('wr' + sd, SPH, M.skin);
+    part('palm' + sd, new RoundedBoxGeometry(0.08, 0.09, 0.03, 3, 0.012), M.skin);
+    for (let f = 0; f < 5; f++) for (let j = 0; j < 2; j++) { part(`f${sd}${f}${j}`, CYL, M.skin); part(`k${sd}${f}${j}`, SPH, M.skin, false); }
+    part('thigh' + sd, CYL, M.pants); part('knee' + sd, SPH, M.pants); part('shin' + sd, CYL, M.pants); part('ank' + sd, SPH, M.pants);
+    part('foot' + sd, new RoundedBoxGeometry(0.1, 0.07, 0.24, 3, 0.03), M.shoe);
+    const sg = new THREE.Mesh(scapGeo(), M.scap); sg.frustumCulled = false; TOON.add(sg); P['scap' + sd] = sg;
+  }
+  const tl = (m, p) => { const e = m; return new THREE.Vector3(e[0] * p[0] + e[4] * p[1] + e[8] * p[2] + e[12], e[1] * p[0] + e[5] * p[1] + e[9] * p[2] + e[13], e[2] * p[0] + e[6] * p[1] + e[10] * p[2] + e[14]); };
+  const td = (m, v) => new THREE.Vector3(m[0] * v[0] + m[4] * v[1] + m[8] * v[2], m[1] * v[0] + m[5] * v[1] + m[9] * v[2], m[2] * v[0] + m[6] * v[1] + m[10] * v[2]).normalize();
+  const rotTo = (u, p, a) => u.clone().multiplyScalar(Math.cos(a)).addScaledVector(p, Math.sin(a)).normalize(); // rotate u toward p by a
+  function hand(sd, J, bad) {
+    const w = V(J.wri), u = V(J.hu), t = V(J.ht), p = V(J.hp), g = J.g;
+    const zx = t.clone().cross(u).normalize(); // keeps a right-handed basis
+    frame(P['palm' + sd], w.clone().addScaledVector(u, 0.052).addScaledVector(p, -0.002), t, u, zx.dot(p) > 0 ? zx : zx.negate());
+    const D = Math.PI / 180, kn = w.clone().addScaledVector(u, 0.095);
+    const fingers = [[0.028, 0.048, 0.036], [0.009, 0.052, 0.04], [-0.01, 0.048, 0.036], [-0.028, 0.038, 0.03]];
+    const tips = [];
+    fingers.forEach(([off, l1, l2], f) => {
+      let a1 = 88 * g.g, a2 = 100 * g.g;
+      if (f === 0) { a1 = a1 * (1 - g.p - g.q) + 48 * g.p + 62 * g.q; a2 = a2 * (1 - g.p - g.q) + 78 * g.p - 8 * g.q; }
+      if (f === 1 && g.m) { a1 *= 1 - g.m; a2 *= 1 - g.m; }
+      const b0 = kn.clone().addScaledVector(t, off).addScaledVector(u, f === 1 ? 0.004 : f === 3 ? -0.008 : 0);
+      const d1 = rotTo(u, p, a1 * D), b1 = b0.clone().addScaledVector(d1, l1);
+      const d2 = rotTo(d1, rotTo(p, u, -a1 * D), a2 * D), b2 = b1.clone().addScaledVector(d2, l2);
+      seg(P[`f${sd}${f}0`], b0, b1, 0.0095); seg(P[`f${sd}${f}1`], b1, b2, 0.009);
+      ball(P[`k${sd}${f}0`], b1, 0.0095); ball(P[`k${sd}${f}1`], b2, 0.009); tips.push(b2);
+    });
+    // thumb
+    const tb = w.clone().addScaledVector(u, 0.028).addScaledVector(t, 0.03);
+    let tipT = V(J.thumb);
+    const fist = tb.clone().addScaledVector(u, 0.075).addScaledVector(p, 0.045).addScaledVector(t, -0.01);
+    tipT.lerp(fist, g.g); const pin = Math.min(1, g.p + g.q); if (pin) tipT.lerp(tips[0].clone().addScaledVector(t, 0.004), pin);
+    const mid = tb.clone().lerp(tipT, 0.5).addScaledVector(t, 0.018 * (1 - g.g)).addScaledVector(p, -0.008 + 0.012 * g.q);
+    seg(P[`f${sd}40`], tb, mid, 0.011); seg(P[`f${sd}41`], mid, tipT, 0.0095); ball(P[`k${sd}40`], mid, 0.011); ball(P[`k${sd}41`], tipT, 0.0095);
+  }
+  function syncToon(J, o) {
+    TOON.visible = true; skelRoot.visible = false;
+    const T = J.torso, up = td(T, [0, 1, 0]), fw = td(T, [0, 0, 1]), rt = td(T, [1, 0, 0]);
+    frame(P.torso, tl(T, [0, 1.235, 0.05]), rt, up, fw);
+    frame(P.pelvis, tl(T, [0, 0.95, 0.045]), rt, up, fw);
+    const hd = tl(T, [0, 1.635, 0.1]);
+    seg(P.neck, tl(T, [0, 1.46, 0.05]), tl(T, [0, 1.58, 0.08]), 0.042); ball(P.head, hd, 0.105);
+    tmx.makeBasis(rt, up, fw); tq.setFromRotationMatrix(tmx).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -0.42));
+    P.hair.matrix.compose(hd.clone().addScaledVector(up, 0.006), tq, ts.set(0.112, 0.112, 0.112)); P.hair.visible = true;
+    ball(P.eyeR, hd.clone().addScaledVector(fw, 0.098).addScaledVector(rt, -0.034).addScaledVector(up, 0.012), 0.011);
+    ball(P.eyeL, hd.clone().addScaledVector(fw, 0.098).addScaledVector(rt, 0.034).addScaledVector(up, 0.012), 0.011);
+    frame(P.mouth, hd.clone().addScaledVector(fw, 0.1).addScaledVector(up, -0.035), rt, up, fw);
+    ball(P.earR, hd.clone().addScaledVector(rt, -0.103), 0.022); ball(P.earL, hd.clone().addScaledVector(rt, 0.103), 0.022);
+    for (const sd of ['R', 'L']) {
+      const j = J[sd], sh = V(j.sh), el = V(j.elb), wr = V(j.wri);
+      seg(P['sleeve' + sd], sh, sh.clone().lerp(el, 0.42), 0.058); ball(P['cap' + sd], sh, 0.062);
+      seg(P['ua' + sd], sh, el, 0.039); ball(P['elb' + sd], el, 0.041); seg(P['fa' + sd], el, wr, 0.033); ball(P['wr' + sd], wr, 0.03);
+      hand(sd, j);
+      const hp = V(j.hip), kn = V(j.knee), an = V(j.ank), toe = V(j.toe);
+      seg(P['thigh' + sd], hp, kn, 0.066); ball(P['knee' + sd], kn, 0.06); seg(P['shin' + sd], kn, an, 0.05); ball(P['ank' + sd], an, 0.045);
+      const fz = toe.clone().sub(an).normalize(), fx = new THREE.Vector3().crossVectors(up.clone().lerp(V(j.knee).sub(an).normalize(), 0.5).normalize(), fz).normalize(), fy = new THREE.Vector3().crossVectors(fz, fx);
+      frame(P['foot' + sd], an.clone().lerp(toe, 0.45).addScaledVector(fy, -0.03), fx, fy, fz);
+      // scapula plate on the back (shows winging / upward rotation)
+      const sg = P['scap' + sd], pa = sg.geometry.attributes.position.array, back = fw.clone().multiplyScalar(-0.072);
+      j.scap.forEach((q, i) => { pa[i * 3] = q[0] + back.x; pa[i * 3 + 1] = q[1] + back.y; pa[i * 3 + 2] = q[2] + back.z; });
+      sg.geometry.attributes.position.needsUpdate = true; sg.geometry.computeVertexNormals();
+      sg.material = (sd === 'R' ? o.badR : o.badL) ? M.bad : M.scap; sg.visible = true;
+    }
+  }
+  const q = new THREE.Quaternion(), eul = new THREE.Euler();
+  function render(cv, W, H, cp, mats, o) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.max(1, Math.round(W * dpr)), h = Math.max(1, Math.round(H * dpr));
+    if (R.domElement.width !== w || R.domElement.height !== h) R.setSize(w, h, false);
+    cam.left = cp.left; cam.right = cp.right; cam.top = cp.top; cam.bottom = cp.bottom; cam.updateProjectionMatrix();
+    eul.set(-cp.pitch * Math.PI / 180, -cp.yaw * Math.PI / 180, 0, 'YXZ'); q.setFromEuler(eul);
+    cam.quaternion.copy(q); cam.position.set(0, 0, 30).applyQuaternion(q); cam.updateMatrixWorld(true);
+    if (o.toon) syncToon(o.toon, o); else { TOON.visible = false; skelRoot.visible = true; }
+    for (const n in groups) { const m = mats[n]; if (m) groups[n].matrix.fromArray(m); }
+    if (groups.scapR) groups.scapR.children[0].material = o.badR ? matBad : matBone;
+    if (groups.scapL) groups.scapL.children[0].material = o.badL ? matBad : matBone;
+    for (const n of TEST) if (groups[n]) groups[n].children[0].material = o.plain ? matBone : matTest;
+    syncExtra(o); syncBalls(o.balls || []); syncMuscles(o.muscles || []);
+    matFloor.color.setHex(o.toon ? 0x7a4b52 : 0x000000); matFloor.opacity = o.toon ? 0.13 : 0.25;
+    matFurn.color.setHex(o.toon ? 0xc9b8a6 : 0x2b5158); matWall.color.setHex(o.toon ? 0xd9cfc4 : 0x1f444b);
+    R.render(scene, cam);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, w, h); ctx.drawImage(R.domElement, 0, 0);
+  }
+  const onLoad = g => {
+    const meshes = [];
+    g.scene.traverse(ob => { if (ob.isMesh) meshes.push(ob); });
+    for (const ob of meshes) {
+      const name = ob.name || (ob.parent && ob.parent.name);
+      const wrap = new THREE.Group(); wrap.matrixAutoUpdate = false; skelRoot.add(wrap);
+      ob.removeFromParent(); ob.position.set(0, 0, 0); ob.rotation.set(0, 0, 0); ob.scale.set(1, 1, 1);
+      ob.material = TEST.includes(name) ? matTest : matBone; ob.frustumCulled = false;
+      wrap.add(ob); groups[name] = wrap;
+    }
+    window.SK3D.skel = true;
+    window.dispatchEvent(new Event('sk3d-ready'));
+  };
+  const onErr = err => { window.SK3D_ERR = String(err && err.message || err); };
+  const loader = new GLTFLoader();
+  window.SK3D = { ready: true, skel: false, render, geo: n => groups[n] && { pos: groups[n].children[0].geometry.attributes.position.array, nrm: groups[n].children[0].geometry.attributes.normal.array } };
+  let skelReq = false;
+  const parseSkel = () => { const s = atob(window.SKEL_B64), u8 = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u8[i] = s.charCodeAt(i); loader.parse(u8.buffer, '', onLoad, onErr); };
+  window.loadSkel = () => {
+    if (skelReq) return; skelReq = true;
+    if (window.SKEL_B64) return parseSkel();
+    const sc = document.createElement('script'); sc.src = 'skel.js'; sc.onload = () => window.SKEL_B64 ? parseSkel() : onErr('skel.js'); sc.onerror = () => onErr('無法下載 skel.js'); document.head.appendChild(sc);
+  };
+  window.dispatchEvent(new Event('sk3d-ready'));
+} catch (e) { window.SK3D_ERR = String(e && e.message || e); }
+
+    </script>
+    </body></html>
