@@ -452,6 +452,15 @@ ul.mini{padding-left:1.2em}
 .toc .stylesw button.on{background:var(--teal);color:#fff}
 .hstage.toon{background:radial-gradient(ellipse 75% 65% at 50% 40%,#fff7f5,#f0dcd8 92%);border-radius:24px}
 .hstage.toon .hcap{color:#5a3e46}
+
+.dg.symloc .arm path{fill:none;stroke:#242a40;stroke-width:34;stroke-linecap:round;stroke-linejoin:round}
+.dg.symloc .arm path.skin{stroke:#d9a77a;stroke-width:28}
+.dg.symloc .arm .hand{fill:#d9a77a;stroke:#242a40;stroke-width:3}
+.dg.symloc .zl{fill:#9b59b6;fill-opacity:.35;stroke:#7d3c98;stroke-width:2.5}
+.dg.symloc .za{fill:#e74c3c;fill-opacity:.32;stroke:#c0392b;stroke-width:2.5}
+.dg.symloc .zm{fill:#2e86c1;fill-opacity:.32;stroke:#1f6aa5;stroke-width:2.5}
+.dg.symloc .zg{fill:#27ae60;fill-opacity:.3;stroke:#1e8449;stroke-width:2.5}
+.dg.symloc .tl{fill:#7d3c98}.dg.symloc .ta{fill:#c0392b}.dg.symloc .tm{fill:#1f6aa5}.dg.symloc .tg{fill:#1e8449}
 </style>
     <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
     </head><body>
@@ -885,18 +894,29 @@ ul.mini{padding-left:1.2em}
   <div class="grid2">
     <div class="card">
       <h3>症狀位置（投影片 36）</h3>
-      <figure class="dgf"><svg class="dg" viewBox="0 0 560 250" role="img" aria-label="肘部症狀位置與可能診斷">
-<g><text x="120" y="18" class="lb" text-anchor="middle">前面觀（右手、手掌朝前）</text>
-<path d="M120 30 L120 120 L135 230" class="bonel thick2 faint2"/>
-<ellipse cx="95" cy="122" rx="26" ry="34" fill="#9b59b6" opacity=".25" stroke="#9b59b6" stroke-width="2"/><text x="20" y="80" class="lb" style="fill:#7d3c98">外側</text>
-<ellipse cx="122" cy="122" rx="18" ry="30" fill="#e46a5e" opacity=".25" stroke="#e46a5e" stroke-width="2"/><text x="108" y="176" class="lb" style="fill:#c0392b">前方</text>
-<ellipse cx="150" cy="124" rx="24" ry="32" fill="#2e86c1" opacity=".22" stroke="#2e86c1" stroke-width="2"/><text x="182" y="80" class="lb" style="fill:#1f6aa5">內側</text></g>
-<g transform="translate(280,0)"><text x="120" y="18" class="lb" text-anchor="middle">後面觀</text>
-<path d="M120 30 L120 120 L110 230" class="bonel thick2 faint2"/>
-<ellipse cx="120" cy="70" rx="22" ry="40" fill="#27ae60" opacity=".22" stroke="#27ae60" stroke-width="2"/><text x="150" y="62" class="lb" style="fill:#1e8449">triceps</text>
-<circle cx="120" cy="124" r="16" fill="#e46a5e" opacity=".25" stroke="#e46a5e" stroke-width="2"/><text x="146" y="128" class="lb" style="fill:#c0392b">olecranon</text>
-<circle cx="120" cy="124" r="7" fill="#2e86c1" opacity=".35"/></g>
-</svg></figure>
+      <figure class="dgf"><svg class="dg symloc" viewBox="0 0 760 330" role="img" aria-label="肘部症狀位置與可能診斷：前面觀與後面觀">
+<text x="236" y="20" class="lb" text-anchor="middle">前面觀（右手、手掌朝前）</text>
+<g class="arm"><path d="M230 36 L236 160 L256 292"/><path d="M230 36 L236 160 L256 292" class="skin"/>
+<ellipse cx="260" cy="306" rx="20" ry="16" class="hand"/></g>
+<text x="206" y="58" class="lb sm" text-anchor="end">上臂</text><text x="280" y="250" class="lb sm">前臂</text>
+<text x="234" y="314" class="lb sm" text-anchor="end">拇指側</text><text x="286" y="318" class="lb sm">小指側</text>
+<ellipse cx="208" cy="162" rx="22" ry="34" class="zl"/>
+<ellipse cx="237" cy="166" rx="16" ry="30" class="za"/>
+<ellipse cx="266" cy="162" rx="22" ry="34" class="zm"/>
+<line x1="188" y1="150" x2="168" y2="112" class="ld"/><text x="6" y="60" class="lb tl">外側</text><text x="6" y="78" class="lb sm">Lateral epicondylalgia</text><text x="6" y="94" class="lb sm">PLRI、OCD</text><text x="6" y="110" class="lb sm">Internal derangement</text><text x="6" y="126" class="lb sm">Synovial fold syndrome</text>
+<line x1="230" y1="196" x2="168" y2="236" class="ld"/><text x="6" y="226" class="lb ta">前方</text><text x="6" y="244" class="lb sm">Biceps pathology</text><text x="6" y="260" class="lb sm">Pronator pathology</text><text x="6" y="276" class="lb sm">Capsular stiffness</text>
+<line x1="286" y1="150" x2="306" y2="112" class="ld"/><text x="310" y="60" class="lb tm">內側</text><text x="310" y="78" class="lb sm">UCL sprain／valgus instability</text><text x="310" y="94" class="lb sm">Medial epicondylalgia</text><text x="310" y="110" class="lb sm">Flexor-pronator syndrome</text><text x="310" y="126" class="lb sm">Medial apophysitis</text>
+<line x1="500" y1="20" x2="500" y2="320" class="ld" stroke-dasharray="3 5"/>
+<text x="616" y="20" class="lb" text-anchor="middle">後面觀</text>
+<g class="arm"><path d="M620 36 L616 160 L606 292"/><path d="M620 36 L616 160 L606 292" class="skin"/>
+<ellipse cx="604" cy="306" rx="20" ry="16" class="hand"/></g>
+<ellipse cx="619" cy="98" rx="20" ry="50" class="zg"/>
+<circle cx="616" cy="166" r="20" class="za"/>
+<circle cx="616" cy="166" r="8" class="zm"/>
+<line x1="638" y1="92" x2="660" y2="80" class="ld"/><text x="664" y="78" class="lb tg">Triceps</text><text x="664" y="94" class="lb sm">pathology</text>
+<line x1="634" y1="172" x2="660" y2="190" class="ld"/><text x="664" y="186" class="lb ta">Olecranon</text><text x="664" y="202" class="lb sm">bursitis</text>
+<line x1="610" y1="172" x2="572" y2="226" class="ld"/><text x="584" y="244" class="lb tm" text-anchor="end">Osteoarthritis</text>
+</svg><figcaption>用「痛在哪裡」先縮小範圍：外側多半是伸腕肌、LCL／PLRI 或關節內問題；內側是 MCL、屈腕旋前肌、ulnar n.；前方是 biceps、pronator；後方是 triceps、olecranon。</figcaption></figure>
       <table class="stack mini">
         <thead><tr><th>位置</th><th>可能的診斷</th></tr></thead>
         <tbody>
